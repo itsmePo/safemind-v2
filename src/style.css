@@ -59,7 +59,7 @@ main{width:100%;max-width:840px;margin:auto;padding:20px var(--edge) 118px;min-w
 .greeting-copy{flex:1;min-width:0}
 .greeting-copy h1{font-size:clamp(1.7em,7vw,2.7em);margin-bottom:7px}
 .greeting-copy p:last-child{margin:0;max-width:37ch}
-.today-date{font-size:.8em;text-transform:capitalize;margin-bottom:8px}
+.today-date{font-size:.8em;margin-bottom:8px}
 .hero-companion{width:clamp(100px,33vw,180px);aspect-ratio:1;display:grid;place-items:center;background:transparent;border:0;padding:0;flex-shrink:0;position:relative}
 .hero-companion::before{content:'';position:absolute;inset:20% 5% 7%;border-radius:50%;background:var(--tint);z-index:-1}
 .hero-companion .avatar{width:100%;height:100%}
@@ -74,10 +74,10 @@ main{width:100%;max-width:840px;margin:auto;padding:20px var(--edge) 118px;min-w
 .mood-button small{font-weight:600;font-size:.78em;text-align:center}
 .mood-current,.quiet-note{font-size:.9em}
 .mood-detail{margin-top:12px;background:var(--card);border:1px solid var(--soft-border);border-radius:var(--radius);padding:12px}
-.emotion-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:7px;margin:8px 0 12px}
+.emotion-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:7px;margin:8px 0 12px}
 .emotion-grid button{aspect-ratio:1;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:4px;line-height:1.1}
 .emotion-grid button span{font-size:1.5em}
-.emotion-grid button small{font-size:.72em;text-align:center}
+.emotion-grid button small{font-size:.72em;overflow-wrap:normal;word-break:normal;text-align:center}
 .section-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .section-title h2,.section-title h3{margin:0}
 .text-button{border:0;background:transparent;color:var(--text);font-size:.85em;padding:8px 0}
@@ -186,5 +186,10 @@ main{width:100%;max-width:840px;margin:auto;padding:20px var(--edge) 118px;min-w
 @media(forced-colors:active){.swatches span{forced-color-adjust:none}button[aria-pressed=true],nav button[aria-current=page]{outline:2px solid Highlight}}
 .calendar-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.78em;margin-bottom:16px}.calendar-legend>span{display:inline-flex;align-items:center;gap:4px}
 .profile-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.profile-options button{text-align:left;font-size:.9em}.exercise-list{display:grid;gap:6px}.exercise-list .panel{display:flex;align-items:center;margin:0;padding:8px;gap:6px;box-shadow:none}.exercise-open{flex:1;background:transparent;border:0;text-align:left}.calm-library{margin-top:24px}.calm-library>button{margin-bottom:10px}
-.global-feedback{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:12;pointer-events:none;font-size:.8em}.global-feedback span{display:block;color:var(--on);background:var(--accent);border-radius:24px;padding:7px 12px;box-shadow:var(--surface-shadow)}
+.global-feedback{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:max(12px,calc((100vw - 840px)/2));z-index:12;pointer-events:none;font-size:.8em}.global-feedback span{display:block;color:var(--on);background:var(--accent);border-radius:24px;padding:7px 12px;box-shadow:var(--surface-shadow)}
 .app[data-contrast=true][data-theme=night] .mood-face svg{filter:invert(1)}.app[data-contrast=true][data-low=true] .mood-face svg{filter:none}
+
+.app[data-nav=true] .global-feedback{bottom:calc(var(--nav-height) + 18px + env(safe-area-inset-bottom))}
+.app[data-position=left] .global-feedback{left:auto;right:max(12px,calc((100vw - 840px)/2))}
+@media(min-width:850px){.app[data-nav=true] .global-feedback{bottom:18px}}
+@media(max-width:350px){.emotion-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
