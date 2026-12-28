@@ -229,3 +229,17 @@ header,main{padding-left:max(var(--edge),env(safe-area-inset-left,0px));padding-
 .cycle-symptoms{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:7px}.cycle-symptoms label{position:relative;display:grid;justify-items:center;align-content:center;min-height:75px;border:1px solid var(--border);border-radius:var(--control-radius);padding:6px;gap:3px;background:var(--card);text-align:center;cursor:pointer;margin:0}.cycle-symptoms label:has(input:checked){outline:2px solid var(--accent);background:var(--tint)}.cycle-symptoms input{position:absolute;top:3px;left:3px;width:14px;height:14px}.cycle-symptoms label span{font-size:1.4em}
 .app[data-low=true] .cycle-day,.app[data-contrast=true] .cycle-day{background:var(--card);color:var(--text)}
 .backup-export button{margin:5px 5px 5px 0}
+
+/* Companion remains a recognizable character beyond Home, not just a tiny avatar. */
+.app:not([data-page=home]) .help-companion{display:flex;flex-direction:column;gap:0;min-width:72px;padding:3px 6px 6px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:24px;box-shadow:var(--surface-shadow)}
+.app:not([data-page=home]) .help-companion .avatar{width:60px;height:60px;background:transparent;border-radius:0}
+.app[data-companion-size=small]:not([data-page=home]) .help-companion .avatar{width:44px;height:44px}
+.app[data-companion-size=large]:not([data-page=home]) .help-companion .avatar{width:76px;height:76px}
+.app[data-nav=true]:not([data-page=home]) main{padding-bottom:calc(var(--nav-height) + 128px + env(safe-area-inset-bottom,0px))}
+.cycle-current{text-align:center;padding:20px 12px}.cycle-current strong{display:block;font-size:1.55em;line-height:1.25}.cycle-current small{margin-top:5px}
+.cycle-full{display:block;width:100%;margin:8px 0}
+.cycle-day{position:relative}.cycle-day-event{position:absolute;top:2px;right:4px;font-weight:bold}
+.cycle-dialog{width:min(440px,calc(100% - 24px));max-width:calc(100% - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius);padding:16px;overflow:auto;overscroll-behavior:contain}
+.cycle-dialog::backdrop{background:#0007}.cycle-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.cycle-dialog-head h2{flex:1;text-align:center;margin:0}
+.cycle-event-grid,.cycle-option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.cycle-event-grid button{position:relative;display:grid;place-items:center;gap:3px;min-height:64px;padding:8px;font-size:.95em}.cycle-event-grid button>span:not(.cycle-check){font-size:1.35em}.cycle-check{position:absolute;right:5px;top:3px;color:var(--accent)}.cycle-option-grid button{min-height:54px}.cycle-dialog-actions{display:grid;gap:8px;margin-top:12px}
+.app[data-low=true] .cycle-event-grid button>span:not(.cycle-check){display:none}

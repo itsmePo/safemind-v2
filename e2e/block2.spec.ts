@@ -11,7 +11,7 @@ test('todos los módulos, cronómetro recuperable, calendario, estadísticas, ex
  await finishSetup(page,phrase);
  await go(page,'Emociones');await page.getByRole('button',{name:'Nuevo registro'}).click();await page.getByLabel('Título',{exact:true}).fill('Emoción de prueba');await page.getByLabel('Cómo te encuentras').fill('4');await page.getByRole('button',{name:'Guardar',exact:true}).click();await expect(page.getByText('Emoción de prueba')).toBeVisible();
  for(const [module,title] of [['Ciclo menstrual','Ciclo de prueba'],['Descanso','Descanso de prueba'],['Hábitos','Hábito de prueba'],['Diario','Diario de prueba']] as const){
-  await page.getByRole('button',{name:'Inicio',exact:true}).click();await go(page,module);await page.getByRole('button',{name:'Nuevo registro'}).click();await page.getByLabel('Título',{exact:true}).fill(title);
+  await page.getByRole('button',{name:'Inicio',exact:true}).click();await go(page,module);if(module==='Ciclo menstrual')await page.getByText('Historial y edición avanzada',{exact:true}).click();await page.getByRole('button',{name:'Nuevo registro'}).click();await page.getByLabel('Título',{exact:true}).fill(title);
   if(module==='Ciclo menstrual')await page.getByLabel('Flujo (opcional)').selectOption('Ligero');
   if(module==='Descanso')await page.getByLabel('Minutos de sueño').fill('450');
   if(module==='Hábitos')await page.getByLabel('Hecho',{exact:true}).check();

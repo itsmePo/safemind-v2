@@ -4,7 +4,7 @@ export const cycleSymptoms=[['🌧️','Cólicos'],['💧','Hinchazón'],['🌙'
 export function shiftDay(day:string,n:number){const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
 export function dayDifference(a:string,b:string){return Math.round((Date.parse(b+'T12:00:00Z')-Date.parse(a+'T12:00:00Z'))/86400000);}
 export function cycleOverview(data:Data,today=localDate()){
- const history=cycleHistory(data),last=history[0]?.period,range=periodWindow(data,today);
+ const history=cycleHistory(data),last=history[0]?.period,range=(data.prefs.cycleMode&&data.prefs.cycleMode!=='regular'||data.prefs.pillPlan?.enabled)?null:periodWindow(data,today);
  const lengths=history.flatMap(h=>h.cycleDays===null?[]:[h.cycleDays]),bleeding=history.flatMap(h=>h.bleedingDays===null?[]:[h.bleedingDays]);
  const avg=(ns:number[])=>ns.length?Math.round(ns.reduce((a,b)=>a+b,0)/ns.length*10)/10:null;
  const predicted=range&&today<=range.end?range:null;

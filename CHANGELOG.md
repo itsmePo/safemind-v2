@@ -18,4 +18,7 @@ Primera versión pública de Kodama con su propia identidad.
 - T19: almacenamiento persistente solicitado, reparación segura de la réplica, copias cifradas compartibles, confirmación y recordatorios.
 - T20: calendario menstrual, ventana orientativa y retrasos, fases opcionales, síntomas, estadísticas, informes y avisos genéricos del dispositivo cuando Kodama está abierto.
 
+- Registro menstrual por ventanas sucesivas desde cada día o el botón inferior; resumen compacto, registro de sangrado, flujo vaginal, emociones, síntomas y anticonceptivos; modo SOP opcional.
+- Companion flotante reconocible en todos los módulos, con tamaño configurable y modo de baja estimulación.
+
 El historial de desarrollo anterior se conserva en Git. Mental Health es el proyecto original independiente; sus créditos permanecen en su repositorio.

@@ -1,3 +1,4 @@
+import {pillDue} from './cycle-events';
 import {cycleAlert} from './cycle';
 import {useState} from 'react';
 import {type Data,type Entry,type Kind,localDate,names,emojis,saveEntry,removeEntry} from './model';
@@ -34,6 +35,7 @@ export function Home({data,now,busy,save,navigate,openEntry,openHelp}:{data:Data
  {!privateHome&&prefs.quickMood!==false&&prefs.modules.includes('mood')&&<DailyMood data={data} busy={busy} save={save}/>}
  {data.activeCrisis&&<button className="primary" onClick={()=>navigate('crisis')}>{privateHome?'Continuar actividad':'Continuar cronómetro de crisis'}</button>}
  {!privateHome&&<section className="day-section"><div className="section-title"><h2>Tu día</h2><button className="text-button" aria-label="Abrir calendario de hoy" onClick={()=>navigate('calendar')}>Calendario <span aria-hidden="true">›</span></button></div>{entries.length?<div className="day-timeline">{entries.slice(-5).reverse().map(e=><button key={e.id} onClick={()=>openEntry(e)}><span className="timeline-icon"><Icon name={e.kind}/></span><span><strong>{e.title}</strong><small>{names[e.kind]}</small></span><span aria-hidden="true">›</span></button>)}</div>:<p className="quiet-note">Aún no hay registros de hoy. Puedes añadir algo cuando quieras.</p>}</section>}
+ {!privateHome&&!prefs.lowStim&&pillDue(data,now)&&<button className="pause-action" onClick={()=>navigate('cycle')}>Tienes un recordatorio de toma ›</button>}
  {!privateHome&&!prefs.lowStim&&cycleNotice&&<button className="pause-action" onClick={()=>navigate("cycle")}><Icon name="cycle"/> {cycleNotice} <span aria-hidden="true">›</span></button>}
  {!privateHome&&favorites.length>0&&<section><h2>Mis favoritos</h2><div className="favorites-grid">{favorites.map(k=><button key={k} onClick={()=>navigate(k)}><Icon name={k}/>{names[k]}</button>)}</div></section>}
  {!privateHome&&prefs.homeLayout==='list'&&<section><h2>Mis herramientas</h2><div className="home-list">{prefs.modules.map(k=><button key={k} onClick={()=>navigate(k)}>{names[k]}</button>)}</div></section>}

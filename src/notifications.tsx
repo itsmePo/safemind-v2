@@ -1,3 +1,4 @@
+import {pillDue} from './cycle-events';
 import {useEffect,useRef,useState} from 'react';
 import {type Data,localDate} from './model';
 import {backupDue} from './backup-tools';
@@ -7,7 +8,7 @@ export function useLocalNotifications(data:Data|undefined,now:Date){
  const pending=useRef(false);
  useEffect(()=>{
   if(!data?.prefs.systemNotifications||data.prefs.lowStim||data.prefs.privateHome||typeof Notification==='undefined'||Notification.permission!=='granted'||!document.hasFocus()||pending.current)return;
-  if(!reminderDue(data,now)&&!backupDue(data,localDate(now))&&!cycleAlert(data,localDate(now)))return;
+  if(!reminderDue(data,now)&&!backupDue(data,localDate(now))&&!cycleAlert(data,localDate(now))&&!pillDue(data,now))return;
   const key='kodama-notification-day',today=localDate(now);
   try{if(localStorage.getItem(key)===today)return;}catch{return;}
   pending.current=true;

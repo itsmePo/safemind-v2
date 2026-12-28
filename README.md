@@ -61,6 +61,10 @@ Todos son opcionales. No existen rachas, necesidades de mantenimiento ni penaliz
 
 No requiere cuenta de Apple Developer ni App Store. Si ya tienes datos en el navegador, exporta una copia cifrada antes de instalar: la app de inicio puede tener almacenamiento separado. No borres la instalación anterior para actualizarla.
 
+## Registro menstrual rápido
+
+Pulsa una fecha del calendario menstrual para abrir sus eventos, o usa Registrar evento debajo del calendario. El asistente muestra una categoría cada vez y permite guardar sin completar las demás. El seguimiento de anticonceptivos orales y el modo de ciclos irregulares/SOP son opcionales; se suspenden las estimaciones del ciclo cuando esos modos están activos. No es una guía de dosificación ni anticoncepción. Los recordatorios siguen limitados a la app abierta.
+
 ## Conservación de datos
 
 En Ajustes → Privacidad y datos puedes generar una copia cifrada del espacio y compartirla o guardarla en Archivos. Confirma la copia solo después de comprobar el archivo. Kodama puede recordártelo cada 7, 15 o 30 días y solicita almacenamiento persistente cuando el navegador lo permite. La réplica interna no evita el borrado completo de datos del sitio. No se envían registros fuera del dispositivo automáticamente.
