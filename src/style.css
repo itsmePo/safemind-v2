@@ -118,3 +118,7 @@
 .beta-notice p{font-size:.88em;margin:4px 0 0}
 @media(min-width:701px){.main-nav{position:sticky;top:10px;align-self:start;max-height:calc(100dvh - 20px);overflow-y:auto}}
 @media(max-width:700px){.beta-notice{margin-bottom:14px;padding:10px 12px}}
+
+.feedback-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid var(--accent);border-radius:var(--control-radius,10px);color:var(--on);text-decoration:none;font-weight:650;max-width:100%;text-align:center;overflow-wrap:anywhere}
+.feedback-note{font-size:.9em;margin:12px 0 0}
+.feedback-address{overflow-wrap:anywhere;user-select:all}

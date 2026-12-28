@@ -8,9 +8,9 @@
 
 Una aplicación de bienestar emocional, privada, personalizable y que funciona sin conexión.
 
-**2.0.0-beta.2 · Beta pública de pruebas · Offline-first · Castellano**
+**2.0.0-beta.3 · Beta pública de pruebas · Offline-first · Castellano**
 
-[**Abrir Kodama**](https://itsmepo.github.io/safemind-v2/) — usa únicamente datos ficticios.
+[**Abrir Kodama**](https://itsmepo.github.io/safemind-v2/) — instalación vacía, sin datos de ejemplo.
 
 </div>
 
@@ -61,9 +61,13 @@ Todos son opcionales. No existen rachas, necesidades de mantenimiento ni penaliz
 
 Kodama no es una herramienta clínica ni sustituye la atención profesional. Conserva una copia cifrada fuera del navegador: el almacenamiento local puede eliminarse y una frase de acceso olvidada no se puede recuperar.
 
+## Comentarios y sugerencias
+
+En Ajustes → Enviar sugerencias puedes abrir un correo dirigido al autor. No se envían automáticamente datos, registros ni adjuntos.
+
 ## Desarrollo
 
-La beta de Kodama 2.0 está publicada en [GitHub Pages](https://itsmepo.github.io/safemind-v2/). **Utiliza exclusivamente datos ficticios**: no introduzcas datos de salud reales, contactos reales ni frases reutilizadas. El alojamiento comparte origen con otras aplicaciones y aún requiere una revisión independiente de seguridad. AWS queda fuera de esta fase.
+La beta de Kodama 2.0 está publicada en [GitHub Pages](https://itsmepo.github.io/safemind-v2/). Explora sus funciones desde cero, sin datos precargados. Evita información de salud sensible, contactos reales y frases reutilizadas mientras finaliza la revisión de seguridad. El alojamiento comparte origen con otras aplicaciones y aún requiere una revisión independiente de seguridad. AWS queda fuera de esta fase.
 
 **Tecnologías:** React, TypeScript, Vite, IndexedDB, Web Crypto y Service Worker.
 

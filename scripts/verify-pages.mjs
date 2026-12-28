@@ -16,7 +16,7 @@ try{
   if(i===11)throw Error('La beta publicada no está disponible todavía');
   await new Promise(resolve=>setTimeout(resolve,5000));
  }
- if(!await page.getByText('Beta pública · Solo datos ficticios',{exact:true}).isVisible())throw Error('Falta el aviso de datos ficticios');
+ if(!await page.getByText('Beta pública · En pruebas',{exact:true}).isVisible())throw Error('Falta el aviso de datos ficticios');
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
  await page.reload();if(!await page.evaluate(()=>!!navigator.serviceWorker.controller))throw Error('Service worker sin control');
  await context.setOffline(true);await page.reload();

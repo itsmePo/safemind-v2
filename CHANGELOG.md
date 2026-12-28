@@ -2,6 +2,11 @@
 
 Se utilizan versiones semánticas (mayor.menor.parche). Una versión con sufijo beta es una candidata de pruebas; no implica que esté publicada.
 
+## 2.0.0-beta.3 (2026-12-28)
+
+- Acceso a comentarios y sugerencias desde Ajustes, por correo voluntario, sin recopilación ni adjuntos.
+- Aviso de privacidad de beta más breve; el espacio sigue iniciando vacío.
+
 ## 2.0.0-beta.2 — candidata para Pages (2026-12-28)
 
 - Beta pública con aviso de uso exclusivo de datos ficticios y base de datos independiente.
