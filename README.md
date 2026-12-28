@@ -10,6 +10,8 @@ Una aplicación de bienestar emocional, privada, personalizable y que funciona s
 
 **2.0.0-beta.2 · Beta pública de pruebas · Offline-first · Castellano**
 
+[**Abrir Kodama**](https://itsmepo.github.io/safemind-v2/) — usa únicamente datos ficticios.
+
 </div>
 
 ## Un espacio para ti
@@ -61,7 +63,7 @@ Kodama no es una herramienta clínica ni sustituye la atención profesional. Con
 
 ## Desarrollo
 
-La beta de Kodama 2.0 se prepara para GitHub Pages. **Utiliza exclusivamente datos ficticios**: no introduzcas datos de salud reales, contactos reales ni frases reutilizadas. El alojamiento comparte origen con otras aplicaciones y aún requiere una revisión independiente de seguridad. AWS queda fuera de esta fase.
+La beta de Kodama 2.0 está publicada en [GitHub Pages](https://itsmepo.github.io/safemind-v2/). **Utiliza exclusivamente datos ficticios**: no introduzcas datos de salud reales, contactos reales ni frases reutilizadas. El alojamiento comparte origen con otras aplicaciones y aún requiere una revisión independiente de seguridad. AWS queda fuera de esta fase.
 
 **Tecnologías:** React, TypeScript, Vite, IndexedDB, Web Crypto y Service Worker.
 
