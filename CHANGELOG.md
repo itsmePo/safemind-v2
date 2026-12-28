@@ -1,13 +1,14 @@
-# Rediseño en desarrollo (sin publicar)
+# Cambios de Kodama
+
+## 2.0.0-beta.4 — rediseño (2026-12-28)
 
 - Navegación inferior móvil, Inicio despejado y Momo integrado si se elige.
 - CSS único, paletas nocturnas renovadas y respuesta táctil opcional.
 - Ánimo diario con emociones propias persistentes y deshacer; calendario con indicadores de módulos.
 - Bienvenida gradual, acceso opcional con PIN o contraseña; preservación de registros existentes.
 
-# Cambios de Kodama
-
-Se utilizan versiones semánticas (mayor.menor.parche). Una versión con sufijo beta es una candidata de pruebas; no implica que esté publicada.
+- Biblioteca de calma, frases personales, ajustes de perfil y seguimiento menstrual ampliado.
+- 45 pruebas unitarias y 12 de navegador, incluyendo las 16 paletas y funcionamiento offline.
 
 ## 2.0.0-beta.3 (2026-12-28)
 
