@@ -8,9 +8,9 @@
 
 Una aplicación de bienestar emocional, privada, personalizable y que funciona sin conexión.
 
-**Rama de desarrollo · Rediseño de Kodama · Offline-first · Castellano**
+**2.0.0-beta.4 · Beta de pruebas · Offline-first · Castellano**
 
-[**Abrir Kodama**](https://itsmepo.github.io/safemind-v2/) — beta publicada anterior, no incluye los cambios de esta rama.
+[**Abrir Kodama**](https://itsmepo.github.io/safemind-v2/) — empieza directamente o personaliza tu espacio con el tutorial.
 
 </div>
 
@@ -20,9 +20,9 @@ Kodama nace para facilitar el seguimiento de cómo te encuentras y ofrecer herra
 
 | Tu espacio | Qué puedes hacer |
 | --- | --- |
-| Emociones y diario | Registrar cómo te sientes y escribir tus pensamientos. |
+| Emociones y diario | Registrar tu ánimo diario, crear emociones propias y escribir tus pensamientos. |
 | Crisis y calma | Utilizar un cronómetro voluntario, ejercicios de respiración, anclaje y un plan de apoyo. |
-| Ciclo menstrual | Registrar periodos y síntomas, consultar fechas e historial real. |
+| Ciclo menstrual | Registrar periodos y síntomas, consultar el historial y, si hay suficientes registros, una orientación opcional del próximo periodo. |
 | Descanso y hábitos | Llevar tus propios registros sin objetivos obligatorios. |
 | Calendario y evolución | Consultar tus registros y exportar informes PDF o CSV. |
 
@@ -55,11 +55,11 @@ Todos son opcionales. No existen rachas, necesidades de mantenimiento ni penaliz
 ## Privacidad y funcionamiento offline
 
 - No hay cuentas, servidores ni recopilación de datos personales.
-- Los registros se guardan cifrados en tu dispositivo.
+- Los registros se guardan localmente; el bloqueo de acceso es opcional (PIN o contraseña). Sin bloqueo, cualquiera con acceso al mismo perfil del navegador puede abrir tu espacio.
 - Puedes crear y restaurar copias cifradas, exportar tus registros o borrarlos.
 - Una vez descargados los recursos, la PWA funciona sin conexión.
 
-Kodama no es una herramienta clínica ni sustituye la atención profesional. Conserva una copia cifrada fuera del navegador: el almacenamiento local puede eliminarse y una frase de acceso olvidada no se puede recuperar.
+Kodama no es una herramienta clínica ni sustituye la atención profesional. Conserva una copia cifrada fuera del navegador: el almacenamiento local puede eliminarse y una credencial olvidada puede impedir recuperar el espacio si no tienes una copia accesible.
 
 ## Comentarios y sugerencias
 
