@@ -1,0 +1,17 @@
+# Pruebas manuales de Kodama beta
+
+Usar solo datos inventados y una frase exclusiva de prueba. No limpiar almacenamiento de una instalación con datos que se quieran conservar. Registrar dispositivo, navegador, versión de Kodama y resultado.
+
+| Prueba | Pasos y resultado esperado |
+|---|---|
+| Android | Abrir en Chrome, elegir Instalar aplicación o Añadir a pantalla de inicio si se ofrece; abrir desde el icono. |
+| iOS/iPadOS | Abrir en Safari, Compartir → Añadir a pantalla de inicio; comprobar apertura y tamaño. |
+| Escritorio | Abrir en navegador compatible, instalar desde su menú si está disponible; comprobar teclado y ventana redimensionada. |
+| Sin conexión | Esperar disponibilidad offline, activar modo avión, cerrar y abrir, crear un registro ficticio, bloquear y desbloquear; comprobar que persiste. |
+| Actualización | Guardar copia cifrada de prueba, aplicar nueva versión cuando esté disponible y comprobar los registros previos. |
+| Accesibilidad | Probar lector de pantalla, teclado, tamaño de texto, contraste, 16 paletas, baja estimulación, ayuda y companion desactivado. |
+| Copias | Exportar copia cifrada, restaurarla en otro perfil de pruebas, comprobar frase incorrecta y registros sin usar datos reales. |
+| Crisis y calma | Comprobar cronómetro persistente, pausa/fin, plan ficticio, acceso ayuda sin companion y acciones voluntarias. |
+| Privacidad | Revisar tráfico con herramientas del navegador: sin peticiones a otros orígenes durante el recorrido ordinario; evitar enlaces externos en modo avión. |
+
+Las pruebas físicas no se sustituyen por simulaciones de tamaño en Chromium. Las capacidades de instalación y recordatorios dependen del navegador y sistema. La beta de Pages no está destinada a datos sensibles reales.

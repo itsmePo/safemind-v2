@@ -2,6 +2,13 @@
 
 Se utilizan versiones semánticas (mayor.menor.parche). Una versión con sufijo beta es una candidata de pruebas; no implica que esté publicada.
 
+## 2.0.0-beta.2 — candidata para Pages (2026-12-28)
+
+- Beta pública con aviso de uso exclusivo de datos ficticios y base de datos independiente.
+- Navegación con foco, desplazamiento y mejoras adaptativas.
+- División de paquetes, presupuesto de caché y pruebas de tamaños de pantalla y accesibilidad.
+- Despliegue de Pages con validación automatizada previa y comprobación HTTPS offline posterior.
+
 ## 2.0.0-beta.1 — desarrollo interno (2026-12-28)
 
 - Preparación de beta del proyecto 2.0: seis módulos de seguimiento, calendario, calma, apoyo, informes, cifrado y copias locales, PWA offline.

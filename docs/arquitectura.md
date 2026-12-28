@@ -1,6 +1,6 @@
 # Kodama 2.0 — arquitectura y criterios de verificación
 
-Proyecto independiente de Po ([@itsmePo](https://github.com/itsmePo)). Versión 2.0 en desarrollo; nombre de publicación pendiente. Este repositorio contiene exclusivamente el desarrollo de la versión 2.0. El [proyecto original, versión 1.0](https://github.com/itsmePo/Mental-Health), permanece intacto como antecedente histórico. La 2.0 no conecta con su API ni con MongoDB.
+Proyecto independiente de Po ([@itsmePo](https://github.com/itsmePo)). Kodama 2.0, beta pública de pruebas. Este repositorio contiene exclusivamente el desarrollo de la versión 2.0. El [proyecto original, versión 1.0](https://github.com/itsmePo/Mental-Health), permanece intacto como antecedente histórico. La 2.0 no conecta con su API ni con MongoDB.
 
 ## Arranque
 ```sh
@@ -57,7 +57,7 @@ Referencias de orientación general para las herramientas de calma (contenido re
 - Instalación desde el diálogo del navegador cuando está disponible; guía manual para Android, iOS/iPadOS (Safari → Compartir → Añadir a pantalla de inicio) y escritorio. Requiere HTTPS y primera visita completa; disponibilidad según navegador.
 - Recordatorio diario opcional, genérico, solo en Inicio mientras la aplicación está abierta y desbloqueada, a partir de la hora local elegida. No solicita permiso de notificaciones, no usa push ni promete alertas con la aplicación cerrada. Se descarta hasta el día siguiente y se omite en baja estimulación.
 - CSP de producción restrictiva para scripts, recursos, conexiones y formularios; no protege contra código de confianza comprometido ni contra otras apps del mismo origen.
-- GitHub Pages: workflow manual `.github/workflows/v2-pages.yml` con comprobaciones antes de subir exclusivamente `dist`. Seleccionar GitHub Actions en Settings → Pages cuando se apruebe publicar. No ejecutar el workflow hasta aprobación de publicación. La ruta relativa permite alojar bajo la subruta del repositorio. Antes de usar datos reales, elegir un origen exclusivo; los repositorios Pages del mismo usuario comparten origen.
+- GitHub Pages: workflow manual y lanzamiento inicial al actualizar su definición `.github/workflows/v2-pages.yml` con comprobaciones antes de subir exclusivamente `dist`. La publicación beta de pruebas está autorizada; GitHub Actions es el origen de Pages. El build público usa VITE_PUBLIC_BETA=1 y una base de datos distinta, con aviso de datos ficticios. No es una frontera de seguridad. La ruta relativa permite alojar bajo la subruta del repositorio. Antes de usar datos reales, elegir un origen exclusivo; los repositorios Pages del mismo usuario comparten origen.
 - Presupuesto automatizado: artefacto offline inferior a 3 MB, JS inicial inferior a 650 kB y todos los recursos incluidos en precaché.
 
 ## Verificación
@@ -73,4 +73,4 @@ Los datos locales pueden perderse si el navegador elimina el almacenamiento; gua
 Antes de publicar una versión estable: pruebas e2e en Chromium y móvil, confirmar caché/offline, revisar accesibilidad y seguridad, y rotar cualquier credencial válida históricamente expuesta de la API anterior. No se debe desplegar esa API como está.
 
 ### Identidad y companions (Kodama, nombre de desarrollo)
-Nueve companions originales: Nox, Momo, Boo, Musgo, Luna, Pipo, Koda, Ryū y Nami. Se pueden cambiar o desactivar en Ajustes; la ayuda sigue accesible. Posición izquierda/derecha, accesorios libres, animaciones optativas y mensajes locales por personaje. No existen rachas, mantenimiento ni consecuencias por inactividad. Baja estimulación y la preferencia del sistema de movimiento reducido prevalecen sobre los efectos visuales. Todas las preferencias permanecen en la bóveda cifrada y los recursos visuales están incluidos en la caché offline. El nombre es provisional para publicación y no se cambia el identificador de instalación ni la base de datos.
+Nueve companions originales: Nox, Momo, Boo, Musgo, Luna, Pipo, Koda, Ryū y Nami. Se pueden cambiar o desactivar en Ajustes; la ayuda sigue accesible. Posición izquierda/derecha, accesorios libres, animaciones optativas y mensajes locales por personaje. No existen rachas, mantenimiento ni consecuencias por inactividad. Baja estimulación y la preferencia del sistema de movimiento reducido prevalecen sobre los efectos visuales. Todas las preferencias permanecen en la bóveda cifrada y los recursos visuales están incluidos en la caché offline. El nombre definitivo de desarrollo es Kodama; se conserva el identificador de instalación y la base de datos local anterior; la beta pública usa una bóveda separada.

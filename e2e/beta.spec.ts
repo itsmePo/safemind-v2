@@ -1,6 +1,8 @@
 import {test,expect} from '@playwright/test';
 import {demoData,demoPhrase} from '../tests/fixtures/demo';
 import {createVault} from '../src/vault';
+import {readFileSync} from 'node:fs';
+const {version}=JSON.parse(readFileSync('package.json','utf8'));
 test('beta: recursos gráficos correctos, ayuda antes de terminar el inicio y ejemplos aislados',async({page,context,browser})=>{
  test.setTimeout(90000);page.setDefaultTimeout(10000);
  await page.goto('/');await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await page.reload();await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
@@ -20,7 +22,7 @@ test('beta: recursos gráficos correctos, ayuda antes de terminar el inicio y ej
   await sample.getByLabel('Frase de acceso de la copia').fill('incorrecta');await sample.getByRole('button',{name:'Restaurar',exact:true}).click();await expect(sample.getByRole('alert')).toContainText('No se han sustituido datos');await sample.getByRole('button',{name:'Cerrar aviso'}).click();
   await sample.getByLabel('Frase de acceso de la copia').fill(demoPhrase);await sample.getByRole('button',{name:'Restaurar',exact:true}).click();await expect(sample.getByRole('heading',{name:'Hola, Datos de ejemplo'})).toBeVisible();
   await sample.getByRole('button',{name:'Historial',exact:true}).click();for(const title of ['Emoción','Momento difícil','Diario','Ciclo','Descanso','Hábito'])await expect(sample.getByText('Ejemplo: '+title,{exact:true})).toBeVisible();await expect(sample.getByText('Registro de otro espacio')).toHaveCount(0);
-  await sample.getByRole('button',{name:'Ajustes',exact:true}).click();await expect(sample.getByText('Kodama 2.0.0-beta.1',{exact:true})).toBeVisible();await sample.getByRole('button',{name:'Buscar actualizaciones'}).click();await expect(sample.getByText('La búsqueda de actualizaciones necesita conexión.',{exact:false})).toBeVisible();
+  await sample.getByRole('button',{name:'Ajustes',exact:true}).click();await expect(sample.getByText('Kodama '+version,{exact:true})).toBeVisible();await sample.getByRole('button',{name:'Buscar actualizaciones'}).click();await expect(sample.getByText('La búsqueda de actualizaciones necesita conexión.',{exact:false})).toBeVisible();
   await sample.getByRole('button',{name:'Bloquear'}).click();await sample.reload();await sample.getByLabel('Frase de acceso',{exact:true}).fill(demoPhrase);await sample.getByRole('button',{name:'Abrir',exact:true}).click();await expect(sample.getByRole('heading',{name:'Hola, Datos de ejemplo'})).toBeVisible();
  }finally{await demo.close();}
  await page.getByRole('button',{name:'Historial',exact:true}).click();await expect(page.getByText('Registro de otro espacio',{exact:true})).toBeVisible();await expect(page.getByText('Ejemplo: Diario',{exact:true})).toHaveCount(0);

@@ -8,7 +8,7 @@
 
 Una aplicación de bienestar emocional, privada, personalizable y que funciona sin conexión.
 
-**2.0.0-beta.1 · Desarrollo interno · Offline-first · Castellano**
+**2.0.0-beta.2 · Beta pública de pruebas · Offline-first · Castellano**
 
 </div>
 
@@ -61,7 +61,7 @@ Kodama no es una herramienta clínica ni sustituye la atención profesional. Con
 
 ## Desarrollo
 
-Kodama 2.0 está en desarrollo; todavía no está publicado. La prioridad es una versión local y accesible antes de plantear servicios en la nube.
+La beta de Kodama 2.0 se prepara para GitHub Pages. **Utiliza exclusivamente datos ficticios**: no introduzcas datos de salud reales, contactos reales ni frases reutilizadas. El alojamiento comparte origen con otras aplicaciones y aún requiere una revisión independiente de seguridad. AWS queda fuera de esta fase.
 
 **Tecnologías:** React, TypeScript, Vite, IndexedDB, Web Crypto y Service Worker.
 
@@ -78,7 +78,7 @@ npm run preview
 ```
 
 [Arquitectura, seguridad, instalación y pruebas →](docs/arquitectura.md)
-[Lista de verificación de la beta →](docs/beta-checklist.md) · [Historial de cambios →](CHANGELOG.md)
+[Pruebas manuales →](docs/pruebas-manuales.md) · [Lista de verificación de la beta →](docs/beta-checklist.md) · [Historial de cambios →](CHANGELOG.md)
 
 ## Autoría
 

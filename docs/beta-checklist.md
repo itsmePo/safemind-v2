@@ -1,6 +1,6 @@
 # Lista de verificación antes de publicar
 
-**Estado: beta interna. No activar GitHub Pages hasta aprobación expresa.**
+**Estado: beta pública de pruebas autorizada; únicamente datos ficticios.** Las comprobaciones manuales de dispositivos físicos y la revisión independiente siguen pendientes.
 
 ## Pruebas automatizadas (la ejecución de CI es la fuente de verdad)
 - [ ] `npm ci`, pruebas unitarias, compilación y presupuesto de recursos offline.

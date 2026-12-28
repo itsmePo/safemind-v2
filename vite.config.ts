@@ -6,6 +6,11 @@ import { join } from 'node:path';
 
 export default defineConfig({
   base: './',
+  build:{rollupOptions:{output:{manualChunks(id){
+    if(id.includes('/node_modules/react/')||id.includes('/node_modules/react-dom/')||id.includes('/node_modules/scheduler/'))return 'react-vendor';
+    if(id.includes('/node_modules/dexie/')||id.includes('/node_modules/zod/'))return 'data-vendor';
+  }}}},
+
   plugins: [react(), {
     name: 'offline-static-assets',
     apply: 'build',
