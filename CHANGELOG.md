@@ -15,4 +15,7 @@ Primera versión pública de Kodama con su propia identidad.
 
 - Instalación guiada para iPhone/iPad desde Ajustes, icono opaco adaptado, zonas seguras y formularios sin zoom automático en iOS.
 
+- T19: almacenamiento persistente solicitado, reparación segura de la réplica, copias cifradas compartibles, confirmación y recordatorios.
+- T20: calendario menstrual, ventana orientativa y retrasos, fases opcionales, síntomas, estadísticas, informes y avisos genéricos del dispositivo cuando Kodama está abierto.
+
 El historial de desarrollo anterior se conserva en Git. Mental Health es el proyecto original independiente; sus créditos permanecen en su repositorio.

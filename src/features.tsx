@@ -9,7 +9,7 @@ const formatDate=(d:string)=>new Date(d+'T12:00:00').toLocaleDateString('es-ES',
 export function EntryDetails({entry}:{entry:Entry}){
  return <><small>{entry.date} · {names[entry.kind]}</small>{measurement(entry)&&<p>{measurement(entry)}</p>}
  {([['Etiquetas',entry.tags],['Síntomas',entry.symptoms],['Desencadenantes',entry.triggers],['Estrategias',entry.strategies]] as const).map(([label,values])=>values?.length?<small key={label}>{label}: {values.join(', ')}</small>:null)}
- {entry.notes&&<p className="notes">{entry.notes}</p>}</>;
+ {entry.kind==='cycle'&&<>{entry.temperature!==undefined&&<small>Temperatura basal: {entry.temperature} °C</small>}{entry.ovulationTest&&entry.ovulationTest!=='Sin registrar'&&<small>Prueba de ovulación: {entry.ovulationTest}</small>}{entry.sexualActivity&&entry.sexualActivity!=='Sin registrar'&&<small>Actividad sexual: {entry.sexualActivity}</small>}{entry.contraception&&<small>Anticoncepción: {entry.contraception}</small>}</>}{entry.notes&&<p className="notes">{entry.notes}</p>}</>;
 }
 export function Calendar({data,openEntry}:{data:Data;openEntry:(entry:Entry)=>void}){
  const [anchor,setAnchor]=useState(localDate()),[selected,setSelected]=useState(localDate()),[view,setView]=useState<CalendarView>('month'),[filter,setFilter]=useState<Kind[]>(data.prefs.modules);

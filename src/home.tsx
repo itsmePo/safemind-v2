@@ -1,3 +1,4 @@
+import {cycleAlert} from './cycle';
 import {useState} from 'react';
 import {type Data,type Entry,type Kind,localDate,names,emojis,saveEntry,removeEntry} from './model';
 import {Avatar,characters} from './companions';
@@ -27,13 +28,13 @@ export function DailyMood({data,busy,save}:{data:Data;busy:boolean;save:(d:Data)
 export function Home({data,now,busy,save,navigate,openEntry,openHelp}:{data:Data;now:Date;busy:boolean;save:(d:Data)=>Promise<boolean>;navigate:(k:string)=>void;openEntry:(e:Entry)=>void;openHelp:()=>void}){
  const prefs=data.prefs,today=localDate(now),privateHome=prefs.privateHome,low=prefs.lowStim,companion=!low&&!privateHome&&prefs.companion!=='none'?prefs.companion:null;
  const entries=data.entries.filter(e=>e.date===today&&prefs.modules.includes(e.kind)).sort((a,b)=>a.createdAt.localeCompare(b.createdAt));
- const favorites=favoriteModules(prefs);const window=prefs.cycleReminder&&prefs.modules.includes("cycle")?periodWindow(data,today):null;
+ const favorites=favoriteModules(prefs);const cycleNotice=cycleAlert(data,today);
  return <div className="home-flow">
  <div className="home-greeting"><div className="greeting-copy"><p className="today-date">{new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long'}).format(now)}</p><h1>{!privateHome&&prefs.name?'Hola, '+prefs.name:'Tu espacio'}</h1><p>{companion?characters[companion].greeting:prefs.profile?.needs.includes('Pausas breves')?'Si quieres, puedes hacer una pequeña pausa.':prefs.profile?.language==='feminine'?'Bienvenida, a tu ritmo.':prefs.profile?.language==='masculine'?'Bienvenido, a tu ritmo.':'A tu ritmo, sin prisas.'}</p></div>{companion&&<button className="hero-companion" onClick={openHelp} aria-label={'Saludar a '+characters[companion].name}><Avatar id={companion}/></button>}</div>
  {!privateHome&&prefs.quickMood!==false&&prefs.modules.includes('mood')&&<DailyMood data={data} busy={busy} save={save}/>}
  {data.activeCrisis&&<button className="primary" onClick={()=>navigate('crisis')}>{privateHome?'Continuar actividad':'Continuar cronómetro de crisis'}</button>}
  {!privateHome&&<section className="day-section"><div className="section-title"><h2>Tu día</h2><button className="text-button" aria-label="Abrir calendario de hoy" onClick={()=>navigate('calendar')}>Calendario <span aria-hidden="true">›</span></button></div>{entries.length?<div className="day-timeline">{entries.slice(-5).reverse().map(e=><button key={e.id} onClick={()=>openEntry(e)}><span className="timeline-icon"><Icon name={e.kind}/></span><span><strong>{e.title}</strong><small>{names[e.kind]}</small></span><span aria-hidden="true">›</span></button>)}</div>:<p className="quiet-note">Aún no hay registros de hoy. Puedes añadir algo cuando quieras.</p>}</section>}
- {!privateHome&&window&&today<=window.end&&today>=new Date(new Date(window.start+"T12:00:00Z").getTime()-3*86400000).toISOString().slice(0,10)&&<button className="pause-action" onClick={()=>navigate("cycle")}><Icon name="cycle"/> Tu periodo podría acercarse <span aria-hidden="true">›</span></button>}
+ {!privateHome&&!prefs.lowStim&&cycleNotice&&<button className="pause-action" onClick={()=>navigate("cycle")}><Icon name="cycle"/> {cycleNotice} <span aria-hidden="true">›</span></button>}
  {!privateHome&&favorites.length>0&&<section><h2>Mis favoritos</h2><div className="favorites-grid">{favorites.map(k=><button key={k} onClick={()=>navigate(k)}><Icon name={k}/>{names[k]}</button>)}</div></section>}
  {!privateHome&&prefs.homeLayout==='list'&&<section><h2>Mis herramientas</h2><div className="home-list">{prefs.modules.map(k=><button key={k} onClick={()=>navigate(k)}>{names[k]}</button>)}</div></section>}
  <button className="pause-action" onClick={()=>navigate('calm')}><Icon name="calm"/> Necesito una pausa <span aria-hidden="true">›</span></button>

@@ -1,0 +1,17 @@
+import {test,expect} from '@playwright/test';
+import {beginSetup,modulesStep,finishSetup,go} from './onboarding';
+import {localDate} from '../src/model';
+import {shiftDay} from '../src/cycle';
+test('ciclo y copias externas: registro, predicción, exportación y restauración en un espacio vacío',async({page,context,browser})=>{
+ test.setTimeout(120000);
+ await page.goto('/');await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await page.reload();await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);await context.setOffline(true);
+ await beginSetup(page);await modulesStep(page);await page.getByRole('button',{name:'Ciclo menstrual',exact:true}).click();await finishSetup(page,'copia de prueba menstrual');
+ await go(page,'Ciclo menstrual');const today=localDate();
+ for(const offset of [-105,-77,-49,-21]){await page.getByRole('button',{name:'Registrar periodo',exact:true}).click();await page.getByLabel('Inicio del periodo').fill(shiftDay(today,offset));await page.getByLabel('Fin del periodo (opcional)').fill(shiftDay(today,offset+3));await page.getByRole('button',{name:'Guardar periodo'}).click();await expect(page.getByRole('button',{name:'Registrar periodo',exact:true})).toBeVisible();}
+ await page.getByLabel('Mostrar intervalo orientativo en mi espacio').check();await expect(page.getByText('Podría empezar en 7 días',{exact:true})).toBeVisible();await page.getByLabel(/Mostrar posibles fases/).check();await expect(page.getByText(/Posible ovulación:/)).toBeVisible();
+ await page.getByRole('button',{name:'Nuevo registro'}).click();await page.getByLabel('Título',{exact:true}).fill('Registro de prueba ciclo');await page.getByLabel('Cólicos').check();await page.getByText('Datos íntimos opcionales',{exact:true}).click();await page.getByLabel('Temperatura basal (°C)').fill('36.5');await page.getByRole('button',{name:'Guardar',exact:true}).click();await expect(page.getByText('Registro de prueba ciclo',{exact:true})).toBeVisible();
+ await go(page,'Ajustes');await page.getByLabel('Recordarme guardar una copia').selectOption('7');const pending=page.waitForEvent('download');await page.getByRole('button',{name:'Exportar copia cifrada'}).click();const download=await pending;await expect(page.getByRole('button',{name:'Confirmo que he guardado la copia'})).toBeVisible();await page.getByRole('button',{name:'Confirmo que he guardado la copia'}).click();await expect(page.getByText('Has confirmado que tienes una copia externa.')).toBeVisible();
+ const fresh=await browser.newContext();try{const other=await fresh.newPage();await other.goto('http://127.0.0.1:4173/');await other.evaluate(async()=>{await navigator.serviceWorker.ready;});await other.reload();await fresh.setOffline(true);await other.getByText('Ya tengo una copia de Kodama',{exact:true}).click();
+ await other.getByLabel('Archivo de copia').setInputFiles(await download.path());await other.getByLabel('Frase de acceso de la copia').fill('copia de prueba menstrual');await other.getByRole('button',{name:'Restaurar',exact:true}).click();await expect(other.getByRole('navigation',{name:'Navegación principal'})).toBeVisible();await go(other,'Ciclo menstrual');await expect(other.getByText('Registro de prueba ciclo',{exact:true})).toBeVisible();await expect(other.getByText('Temperatura basal: 36.5 °C')).toBeVisible();await expect(other.getByText('Duración registrada: 4 días')).toHaveCount(4);
+ }finally{await fresh.close();}
+});

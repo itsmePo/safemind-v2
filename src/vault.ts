@@ -59,6 +59,17 @@ export class VaultDB extends Dexie {
   async readAccess():Promise<AccessConfig>{const row=await this.vault.get('vault')??await this.mirror.get('vault');return row?.access?accessSchema.parse(row.access):{mode:'phrase'};}
   async readMirror():Promise<Envelope|undefined>{return (await this.mirror.get('vault'))?.envelope;}
   async hasMirror():Promise<boolean>{return !!(await this.readMirror());}
+  async ensureMirror(session:Session):Promise<boolean>{
+    const primary=await this.vault.get('vault');
+    if(!primary||primary.envelope.revision!==session.revision||primary.envelope.salt!==session.salt||primary.envelope.ciphertext!==session.stamp)return false;
+    const replica=await this.mirror.get('vault');
+    if(JSON.stringify(replica)===JSON.stringify(primary))return true;
+    try{const e=parseEnvelope(primary.envelope);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(e.iv),additionalData:auth(e)},session.key,unb64(e.ciphertext));dataSchema.parse(JSON.parse(decoder.decode(plain)));}catch{return false;}
+    return this.transaction('rw',this.vault,this.mirror,async()=>{
+      if(JSON.stringify(await this.vault.get('vault'))!==JSON.stringify(primary))return false;
+      await this.mirror.put(primary);return true;
+    });
+  }
   async recover(password:string):Promise<Session>{
     const primary=await this.read(),backupRow=await this.mirror.get('vault'),backup=backupRow?.envelope;
     if(!backup)throw Error('No hay copia local de recuperación.');

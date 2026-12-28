@@ -16,7 +16,7 @@ export function reportRows(data:Data,options:ReportOptions):string[][] {
   const rows=selectEntries(data,options.start,options.end,options.modules).map(entry=>[
     entry.date,names[entry.kind],entry.title,measurement(entry),
     ...(options.includeDetails?[entry.tags,entry.symptoms,entry.triggers,entry.strategies].map(items=>items?.join('; ')??''):['','','','']),
-    options.includeNotes?entry.notes:''
+    [options.includeNotes?entry.notes:'',options.includeDetails&&entry.kind==='cycle'?[entry.temperature!==undefined?'Temperatura: '+entry.temperature+' °C':'',entry.ovulationTest&&entry.ovulationTest!=='Sin registrar'?'Prueba de ovulación: '+entry.ovulationTest:'',entry.sexualActivity&&entry.sexualActivity!=='Sin registrar'?'Actividad sexual: '+entry.sexualActivity:'',entry.contraception?'Anticoncepción: '+entry.contraception:''].filter(Boolean).join(' · '):''].filter(Boolean).join(' · ')
   ]);
   if(options.modules.includes('cycle'))for(const p of data.periods??[]){const end=p.end??localDate();if(p.start<=options.end&&end>=options.start){const from=p.start<options.start?options.start:p.start,to=end>options.end?options.end:end;rows.push([from,names.cycle,'Periodo registrado','Tramo seleccionado: '+from+' — '+to+(p.end?'':' (sin fecha final)'),'','','','',options.includeNotes?p.notes:'']);}}
   return rows.sort((a,b)=>a[0]!.localeCompare(b[0]!));

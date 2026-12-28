@@ -218,3 +218,14 @@ header,main{padding-left:max(var(--edge),env(safe-area-inset-left,0px));padding-
 .install-steps li>div{flex:1;min-width:0}
 .install-step-icon{display:grid;place-items:center;min-width:36px;height:36px;background:var(--tint);border-radius:10px;font-size:1.2em}
 .install-steps small{margin-top:4px}
+
+.cycle-highlight{background:var(--tint);padding:12px;border-radius:var(--control-radius);margin:12px 0}
+.cycle-day[data-cycle=period],.cycle-legend i[data-cycle=period]{background:#e8c7d2;color:#632941}
+.cycle-day[data-cycle=expected],.cycle-legend i[data-cycle=expected]{border:2px dashed #b06b89}
+.cycle-day[data-cycle=ovulation],.cycle-legend i[data-cycle=ovulation]{background:#c9dcf4;color:#234669}
+.cycle-day[data-cycle=fertile],.cycle-legend i[data-cycle=fertile]{background:#e0e7ca;color:#354b22}
+.cycle-day[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:1px}
+.cycle-legend{display:flex;flex-wrap:wrap;gap:8px;font-size:.8em;margin:12px 0}.cycle-legend span{display:inline-flex;align-items:center;gap:5px}.cycle-legend i{display:inline-block;width:14px;height:14px;border:1px solid var(--border);border-radius:3px}
+.cycle-symptoms{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:7px}.cycle-symptoms label{position:relative;display:grid;justify-items:center;align-content:center;min-height:75px;border:1px solid var(--border);border-radius:var(--control-radius);padding:6px;gap:3px;background:var(--card);text-align:center;cursor:pointer;margin:0}.cycle-symptoms label:has(input:checked){outline:2px solid var(--accent);background:var(--tint)}.cycle-symptoms input{position:absolute;top:3px;left:3px;width:14px;height:14px}.cycle-symptoms label span{font-size:1.4em}
+.app[data-low=true] .cycle-day,.app[data-contrast=true] .cycle-day{background:var(--card);color:var(--text)}
+.backup-export button{margin:5px 5px 5px 0}
