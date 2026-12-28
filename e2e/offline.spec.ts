@@ -1,3 +1,4 @@
+import {go,beginSetup,modulesStep,finishSetup,defaultSetup} from './onboarding';
 import {test,expect} from '@playwright/test';
 test('instala recursos, crea, registra, bloquea y restaura en modo avión',async({page,context})=>{
   await page.goto('/');
@@ -7,13 +8,11 @@ test('instala recursos, crea, registra, bloquea y restaura en modo avión',async
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByText('Sin conexión',{exact:true})).toBeVisible();
-  await page.getByLabel('Frase de acceso',{exact:true}).first().fill('frase de prueba offline 2026');
-  await page.getByLabel('Repetir frase de acceso').fill('frase de prueba offline 2026');
-  await page.getByRole('button',{name:'Crear espacio'}).click();
+  await beginSetup(page);await modulesStep(page);
   await expect(page.getByText('¿Qué te gustaría utilizar?')).toBeVisible();
-  await page.getByRole('button',{name:'Diario',exact:false}).click();
-  await page.getByRole('button',{name:'Continuar'}).click();
-  await page.getByRole('button',{name:'Diario'}).click();
+  await go(page,'Diario');
+  await finishSetup(page,'frase de prueba offline 2026');
+  await go(page,'Diario');
   await page.getByRole('button',{name:'Nuevo registro'}).click();
   await page.getByLabel('Título').fill('Prueba offline');
   await page.getByLabel('Notas (opcional)').fill('Texto local');
@@ -26,9 +25,9 @@ test('instala recursos, crea, registra, bloquea y restaura en modo avión',async
   await expect(page.getByRole('alert')).toContainText('incorrecta');
   await page.getByLabel('Frase de acceso',{exact:true}).fill('frase de prueba offline 2026');
   await page.getByRole('button',{name:'Abrir',exact:true}).click();
-  await page.getByRole('button',{name:'Historial'}).click();
+  await go(page,'Historial');
   await expect(page.getByText('Prueba offline')).toBeVisible();
-  await page.getByRole('button',{name:'Ajustes'}).click();
+  await go(page,'Ajustes');
   const download=page.waitForEvent('download');
   await page.getByRole('button',{name:'Exportar copia cifrada'}).click();
   const file=await download;
@@ -38,7 +37,7 @@ test('instala recursos, crea, registra, bloquea y restaura en modo avión',async
   await page.getByLabel('Frase de acceso de la copia').fill('frase de prueba offline 2026');
   page.once('dialog',async dialog=>{await dialog.accept();});
   await page.getByRole('button',{name:'Restaurar',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Historial'})).toBeVisible();
-  await page.getByRole('button',{name:'Historial'}).click();
+  await expect(page.getByRole('button',{name:'Más'})).toBeVisible();
+  await go(page,'Historial');
   await expect(page.getByText('Prueba offline')).toBeVisible();
 });

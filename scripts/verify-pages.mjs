@@ -11,19 +11,21 @@ try{
  page.on('request',req=>{const target=new URL(req.url());if(['http:','https:'].includes(target.protocol)&&target.origin!==base.origin)external.push(req.url());});
  // CDN propagation may briefly serve an old deployment. Use a fresh context and bounded retries.
  for(let i=0;i<12;i++){
-  try{const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:15000});if(response?.ok()){await page.getByText('Kodama '+version,{exact:true}).waitFor({timeout:5000});break;}}
+  try{const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:15000});if(response?.ok()){await page.getByRole('heading',{name:'Un pequeño refugio para ti.'}).waitFor({timeout:5000});break;}}
   catch(e){if(i===11)throw e;}
   if(i===11)throw Error('La beta publicada no está disponible todavía');
   await new Promise(resolve=>setTimeout(resolve,5000));
  }
- if(!await page.getByText('Beta pública · En pruebas',{exact:true}).isVisible())throw Error('Falta el aviso de datos ficticios');
+ if(await page.locator('.app').getAttribute('data-public-beta')!=='true')throw Error('No es la compilación beta pública');
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
  await page.reload();if(!await page.evaluate(()=>!!navigator.serviceWorker.controller))throw Error('Service worker sin control');
  await context.setOffline(true);await page.reload();
  await page.getByText('Sin conexión',{exact:true}).waitFor();
- const phrase='frase ficticia de prueba automatizada';await page.getByLabel('Frase de acceso',{exact:true}).first().fill(phrase);await page.getByLabel('Repetir frase de acceso').fill(phrase);await page.getByRole('button',{name:'Crear espacio'}).click();await page.getByRole('button',{name:'Explorar por mi cuenta'}).click();
- await page.getByRole('button',{name:'Diario',exact:true}).click();await page.getByRole('button',{name:'Nuevo registro'}).click();await page.getByLabel('Título',{exact:true}).fill('Registro sintético Pages');await page.getByRole('button',{name:'Guardar',exact:true}).click();await page.getByText('Registro sintético Pages',{exact:true}).waitFor();
- await page.getByRole('button',{name:'Bloquear'}).click();await page.reload();await page.getByLabel('Frase de acceso',{exact:true}).fill(phrase);await page.getByRole('button',{name:'Abrir',exact:true}).click();await page.getByRole('button',{name:'Diario',exact:true}).click();await page.getByText('Registro sintético Pages',{exact:true}).waitFor();
+ const phrase='frase ficticia de prueba automatizada';
+ await page.getByRole('button',{name:'Personalizar mi espacio'}).click();await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByRole('button',{name:'Diario',exact:true}).click();await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByRole('button',{name:'Contraseña personal',exact:false}).click();await page.getByLabel('Frase de acceso',{exact:true}).fill(phrase);await page.getByLabel('Repetir frase de acceso').fill(phrase);await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByRole('button',{name:'Entrar en mi espacio'}).click();
+ await page.getByRole('button',{name:'Registrar',exact:true}).click();await page.getByRole('button',{name:'Diario',exact:true}).click();await page.getByRole('button',{name:'Nuevo registro'}).click();await page.getByLabel('Título',{exact:true}).fill('Registro sintético Pages');await page.getByRole('button',{name:'Guardar',exact:true}).click();await page.getByText('Registro sintético Pages',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Bloquear'}).click();await page.reload();await page.getByLabel('Frase de acceso',{exact:true}).fill(phrase);await page.getByRole('button',{name:'Abrir',exact:true}).click();await page.getByRole('button',{name:'Registrar',exact:true}).click();await page.getByRole('button',{name:'Diario',exact:true}).click();await page.getByText('Registro sintético Pages',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Más',exact:true}).click();await page.getByRole('button',{name:'Ajustes',exact:true}).click();await page.getByText('Kodama '+version,{exact:true}).waitFor();
  const dbNames=await page.evaluate(async()=> (await indexedDB.databases()).map(x=>x.name));
  if(!dbNames.includes('kodama-public-beta-vault')||dbNames.includes('safemind-v2-vault'))throw Error('La bóveda pública no está separada');
  if(external.length)throw Error('Solicitudes a otros orígenes: '+external.join(', '));

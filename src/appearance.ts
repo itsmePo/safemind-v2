@@ -6,15 +6,15 @@ type Palette={name:string;bg:string;card:string;text:string;accent:string;on:str
 const p=(name:string,bg:string,card:string,text:string,accent:string,on:string,border:string,tint:string):Palette=>({name,bg,card,text,accent,on,border,tint});
 export const themes:Record<Theme,{name:string;palettes:Palette[]}>={
  organic:{name:'Orgánico',palettes:[
-  p('Bambú','#f1f3e8','#fffef7','#25382e','#315b40','#fff','#71816e','#e1e9d4'),
+  p('Bambú','#f7f3e8','#fffdf7','#354e3a','#355c40','#fff','#71816e','#dce8d3'),
   p('Tierra','#f5eee4','#fffaf4','#42352b','#805535','#fff','#8b7866','#eadbc8'),
   p('Río','#e8f2ef','#fafffd','#253b3a','#315f60','#fff','#708583','#d5e9e3'),
   p('Lavanda','#f2edf5','#fffbff','#40364b','#65517c','#fff','#837489','#e8deee')]},
  night:{name:'Nocturno',palettes:[
-  p('Luna','#171b28','#242a3b','#eff0fa','#c2b6f0','#1b1929','#8792ab','#333950'),
-  p('Bosque','#152a2a','#203839','#e8f5ed','#a9e3cc','#112522','#829c94','#2b4744'),
-  p('Nebulosa','#241b2c','#33283d','#f6eafa','#e0adee','#271a31','#9b86a4','#493752'),
-  p('Océano','#111d35','#1e2e48','#edf3ff','#a5c9f4','#131e31','#849bb8','#2a4262')]},
+  p('Luna','#242936','#333b4c','#edf0f7','#bda4ff','#242936','#a0abc1','#41495c'),
+  p('Bosque nocturno','#263932','#344a40','#edf5ee','#a9d8b7','#263932','#91b3a0','#41594b'),
+  p('Nebulosa','#342c40','#463a54','#f4edf8','#dbb9eb','#342c40','#b5a2c3','#554865'),
+  p('Océano','#263849','#344c61','#edf5ff','#a6cef0','#263849','#9bb9d0','#405b72')]},
  happy:{name:'Atmosférico',palettes:[
   p('Amanecer','#fff1e9','#fffafa','#503646','#955376','#fff','#a37486','#f9dfe9'),
   p('Miel','#fff0d9','#fffaf0','#503c25','#8a4c26','#fff','#98785b','#f8dfba'),

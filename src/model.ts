@@ -21,7 +21,7 @@ export const entrySchema = z.discriminatedUnion('kind', [
   z.object({...common, kind:z.literal('habit'), completed:z.boolean()})
 ]);
 export type Entry = z.infer<typeof entrySchema>;
-export const contactSchema = z.object({ id:z.string().uuid(), name:short, phone:z.string().trim().regex(/^\+?[0-9 ()-]{3,30}$/), relationship:z.string().max(120), preferred:z.boolean().optional(), message:z.string().max(500).optional() });
+export const contactSchema = z.object({ id:z.string().uuid(), name:short, phone:z.string().trim().regex(/^\+?[0-9 ()-]{3,30}$/), relationship:z.string().max(120), preferred:z.boolean().optional(), message:z.string().max(500).optional(),notes:z.string().max(1000).optional() });
 export type Contact = z.infer<typeof contactSchema>;
 export const shortcutKinds=['calm','mood','crisis','journal','cycle','sleep','habit','calendar'] as const;
 export type Shortcut=typeof shortcutKinds[number];
@@ -36,8 +36,10 @@ export const prefsSchema = z.object({
   companionPosition:z.enum(['left','right']).optional(), companionMotion:z.boolean().optional(),
   companionAccessory:z.enum(['none','leaf','star','flower']).optional(), playful:z.boolean().optional(),
   quickMood:z.boolean().optional(), privateHome:z.boolean().optional(),
+  profile:z.object({needs:z.array(z.string().max(80)).max(10),language:z.enum(["neutral","feminine","masculine"])}).optional(), calmFavorites:z.array(z.string().max(40)).max(20).optional(),supportPhrases:z.array(z.string().max(300)).max(40).optional(),cycleReminder:z.boolean().optional(),
+  customMoods:z.record(z.string().regex(/^[1-5]$/),z.array(z.string().trim().min(1).max(40)).max(40)).optional(), haptics:z.boolean().optional(), companionSize:z.enum(['small','normal','large']).optional(),
   textSize:z.enum(['normal','large','xlarge']).optional(), highContrast:z.boolean().optional(),
-  name:z.string().max(80), onboarded:z.boolean(),
+  name:z.string().max(80), onboarded:z.boolean(), autoLock:z.enum(['5','15','30','never']).optional(),
   favorites:z.array(z.enum(kinds)).max(kinds.length).refine(x=>new Set(x).size===x.length).optional(),
   shortcuts:z.array(z.enum(shortcutKinds)).max(shortcutKinds.length).refine(x=>new Set(x).size===x.length).optional(),
   homeLayout:z.enum(['tiles','list','favorites']).optional(),

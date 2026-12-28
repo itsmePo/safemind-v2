@@ -16,7 +16,7 @@ export function companionName(id:CompanionId){return id==='none'?'Ayuda':charact
 const accessories={none:'Sin accesorio',leaf:'Hoja',star:'Estrella',flower:'Flor'} as const;
 const symbols={none:'',leaf:'🍃',star:'✦',flower:'✿'} as const;
 export function Avatar({id,accessory='none',motion=false}:{id:Exclude<CompanionId,'none'>;accessory?:keyof typeof accessories;motion?:boolean}){
- return <span className={'avatar'+(motion?' avatar-motion':'')} aria-hidden="true"><img src={import.meta.env.BASE_URL+'companions/'+id+'.webp'} alt="" width="240" height="240" draggable={false}/>{accessory!=='none'&&<span className="accessory">{symbols[accessory]}</span>}</span>;
+ return <span className={'avatar'+(motion?' avatar-motion':'')} aria-hidden="true"><img src={import.meta.env.BASE_URL+'companions/'+id+'.webp'} alt="" width="240" height="240" draggable={false}/></span>;
 }
 export function CompanionPreferences({prefs}:{prefs:Data['prefs']}){
  const [chosen,setChosen]=useState(prefs.companion);
@@ -24,13 +24,12 @@ export function CompanionPreferences({prefs}:{prefs:Data['prefs']}){
  <div className="companion-picker">{companionIds.map(id=><label key={id} className="companion-choice"><input type="radio" name="companion" value={id} checked={chosen===id} onChange={()=>setChosen(id)}/>{id==='none'?<span className="no-avatar" aria-hidden="true">♡</span>:<Avatar id={id}/>}<span>{id==='none'?'Sin companion':characters[id].name}</span>{id!=='none'&&<small>{characters[id].species}</small>}</label>)}</div>
  {chosen!=='none'&&<p>{characters[chosen].personality}.</p>}
  <label htmlFor="companion-position">Posición de ayuda</label><select id="companion-position" name="companionPosition" defaultValue={prefs.companionPosition??'right'}><option value="right">Abajo a la derecha</option><option value="left">Abajo a la izquierda</option></select>
- <label htmlFor="companion-accessory">Accesorio</label><select id="companion-accessory" name="companionAccessory" defaultValue={prefs.companionAccessory??'none'}>{Object.entries(accessories).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select>
+ <label htmlFor="companion-size">Tamaño del companion</label><select id="companion-size" name="companionSize" defaultValue={prefs.companionSize??'normal'}><option value="small">Pequeño</option><option value="normal">Normal</option><option value="large">Grande</option></select>
  <label className="check"><input type="checkbox" name="companionMotion" defaultChecked={prefs.companionMotion??false}/>Animaciones suaves (opcionales)</label>
- <label className="check"><input type="checkbox" name="playful" defaultChecked={prefs.playful??false}/>Pequeños detalles de juego (sin puntos ni rachas)</label>
- <p><small>La baja estimulación oculta las ilustraciones y animaciones. Los accesorios son libres y nunca caducan.</small></p></fieldset>;
+ <p><small>La baja estimulación oculta las ilustraciones y animaciones.</small></p></fieldset>;
 }
 export function CompanionMoment({id,prefs}:{id:Exclude<CompanionId,'none'>;prefs:Data['prefs']}){
  const [step,setStep]=useState(-1);
  const character=characters[id];
- return <div className="companion-moment"><Avatar key={step} id={id} motion={prefs.companionMotion&&step>=0} accessory={prefs.companionAccessory}/><div><strong>{character.name} · {character.species}</strong><p role="status">{step<0?character.greeting:character.replies[step%3]}{prefs.playful&&step>=0&&<span aria-hidden="true"> ✦</span>}</p></div><button type="button" onClick={()=>setStep(v=>v+1)}>Dar cariño a {character.name} (opcional)</button></div>;
+ return <div className="companion-moment"><Avatar key={step} id={id} motion={prefs.companionMotion&&step>=0}/><div><strong>{character.name} · {character.species}</strong><p role="status">{step<0?character.greeting:character.replies[step%3]}</p></div><button type="button" onClick={()=>setStep(v=>v+1)}>Dar cariño a {character.name} (opcional)</button></div>;
 }

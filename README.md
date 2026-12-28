@@ -8,9 +8,9 @@
 
 Una aplicación de bienestar emocional, privada, personalizable y que funciona sin conexión.
 
-**2.0.0-beta.3 · Beta pública de pruebas · Offline-first · Castellano**
+**Rama de desarrollo · Rediseño de Kodama · Offline-first · Castellano**
 
-[**Abrir Kodama**](https://itsmepo.github.io/safemind-v2/) — instalación vacía, sin datos de ejemplo.
+[**Abrir Kodama**](https://itsmepo.github.io/safemind-v2/) — beta publicada anterior, no incluye los cambios de esta rama.
 
 </div>
 

@@ -1,0 +1,21 @@
+import {useEffect,useRef,useState} from 'react';
+import type {Data} from './model';
+const exercises=[
+ {id:'object',name:'Un objeto cercano',duration:'30 segundos',steps:['Elige un objeto cercano, si te apetece.','Observa su forma, textura o peso. No hay respuestas correctas.','Puedes dejarlo aquí o repetirlo.']},
+ {id:'feet',name:'Notar el apoyo',duration:'1 minuto',steps:['Busca una posición cómoda, sin necesidad de moverte.','Si te resulta agradable, nota dónde se apoya tu cuerpo.','Puedes cambiar de postura o acabar cuando quieras.']},
+ {id:'thought',name:'Una nota para después',duration:'2 minutos',steps:['Si hay algo que te ocupa la cabeza, puedes anotarlo en el diario.','No hace falta resolverlo ni escribir una frase completa.','Puedes volver a ello otro día o dejarlo estar.']},
+ {id:'pause',name:'Una pausa sin tareas',duration:'Sin límite',steps:['No necesitas hacer nada.','Quédate el tiempo que elijas, con los ojos abiertos o cerrados.','Cuando quieras, puedes salir.']}
+];
+export function CalmLibrary({data,save,busy,readOnly}:{data:Data;save:(d:Data)=>Promise<boolean>;busy:boolean;readOnly?:boolean}){
+ const [active,setActive]=useState<string|null>(null),[step,setStep]=useState(0),[onlyFav,setOnlyFav]=useState(false),[phrase,setPhrase]=useState(''),[playing,setPlaying]=useState(false);
+ const audio=useRef<AudioContext|null>(null);const activeExercise=exercises.find(e=>e.id===active);const favorites=data.prefs.calmFavorites??[],phrases=data.prefs.supportPhrases??[];
+ function stop(){if(audio.current){void audio.current.close();audio.current=null;}setPlaying(false)}
+ useEffect(()=>()=>{if(audio.current)void audio.current.close()},[]);
+ useEffect(()=>{if(data.prefs.lowStim)stop()},[data.prefs.lowStim]);
+ async function sound(){if(playing){stop();return}if(data.prefs.lowStim)return;try{const ctx=new AudioContext(),buffer=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),samples=buffer.getChannelData(0);let last=0;for(let i=0;i<samples.length;i++){last=.96*last+.04*(Math.random()*2-1);samples[i]=last}const src=ctx.createBufferSource(),gain=ctx.createGain();src.buffer=buffer;src.loop=true;gain.gain.value=.12;src.connect(gain);gain.connect(ctx.destination);audio.current=ctx;await ctx.resume();src.start();setPlaying(true)}catch{stop()}}
+ return <section className="calm-library"><h2>Más ejercicios</h2><button aria-pressed={onlyFav} onClick={()=>setOnlyFav(v=>!v)}>Solo favoritos</button><div className="exercise-list">{exercises.filter(e=>!onlyFav||favorites.includes(e.id)).map(e=><article key={e.id} className="panel"><button className="exercise-open" onClick={()=>{setActive(e.id);setStep(0)}}><strong>{e.name}</strong><small>{e.duration} · Sin sonido</small></button>{!readOnly&&<button disabled={busy} aria-pressed={favorites.includes(e.id)} aria-label={'Favorito: '+e.name} onClick={()=>save({...data,prefs:{...data.prefs,calmFavorites:favorites.includes(e.id)?favorites.filter(x=>x!==e.id):[...favorites,e.id]}})}>☆</button>}</article>)}</div>
+ {activeExercise&&<article className="panel"><h3>{activeExercise.name}</h3><p>{activeExercise.steps[step]}</p><button className="primary" onClick={()=>step===activeExercise.steps.length-1?setActive(null):setStep(v=>v+1)}>{step===activeExercise.steps.length-1?'Finalizar':'Siguiente'}</button><button onClick={()=>setActive(null)}>Salir</button></article>}
+ {!data.prefs.lowStim&&<article className="panel"><h3>Sonido ambiental</h3><p>Ruido suave generado en este dispositivo. Solo suena cuando lo activas.</p><button onClick={sound} aria-pressed={playing}>{playing?'Detener sonido':'Reproducir sonido suave'}</button></article>}
+ {!readOnly&&<article className="panel"><h3>Mis frases de apoyo</h3>{phrases.map((p,i)=><div key={i}><p>{p}</p><button disabled={busy} onClick={()=>save({...data,prefs:{...data.prefs,supportPhrases:phrases.filter((_,j)=>i!==j)}})}>Quitar frase</button></div>)}<form onSubmit={async e=>{e.preventDefault();if(phrase.trim()&&phrases.length<40&&await save({...data,prefs:{...data.prefs,supportPhrases:[...phrases,phrase.trim()]}}))setPhrase('')}}><label>Añadir una frase<textarea value={phrase} maxLength={300} onChange={e=>setPhrase(e.target.value)}/></label><button disabled={busy||!phrase.trim()||phrases.length>=40}>Guardar frase</button></form></article>}
+ </section>
+}

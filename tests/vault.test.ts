@@ -80,3 +80,27 @@ describe('recuperación redundante',()=>{
    const {changePassphrase}=await import('../src/vault');await changePassphrase(db,next,pass,'otra frase larga y segura');await expect(unlock(await db.readMirror(),pass)).rejects.toThrow();
  });
 });
+describe('métodos de acceso opcionales',()=>{
+ it('migración de frase a PIN y sin bloqueo, conserva datos y rechaza credenciales incorrectas',async()=>{
+  const {changeAccess,accessSecret,makeAccess}=await import('../src/vault');
+  const db=openDB(),data={...emptyData(),plan:'mantener'};
+  const {envelope,session}=await createVault(data,pass);await db.replace(envelope);
+  expect(await db.readAccess()).toEqual({mode:'phrase'});
+  await expect(changeAccess(db,session,'incorrecta','pin','123456')).rejects.toThrow('incorrecta');
+  const pin=await changeAccess(db,session,pass,'pin','123456');
+  expect(await db.readAccess()).toEqual({mode:'pin'});
+  expect(JSON.stringify(await db.vault.get('vault'))).not.toContain('123456');
+  await expect(unlock(await db.read(),accessSecret(pin.access,'654321'))).rejects.toThrow();
+  expect((await unlock(await db.read(),accessSecret(pin.access,'123456'))).data).toEqual(data);
+  const none=await changeAccess(db,pin.session,'123456','none','');
+  db.close();await db.open();const metadata=await db.readAccess();
+  expect(metadata.mode).toBe('none');expect((await unlock(await db.read(),accessSecret(metadata,''))).data).toEqual(data);
+  const current=await commit(db,none.session,{...data,plan:'guardado sin bloqueo'});
+  expect(await db.readAccess()).toEqual(metadata);
+  const protectedAgain=await changeAccess(db,current,'','phrase','ochochars');
+  expect(await db.readAccess()).toEqual({mode:'phrase'});
+  expect((await unlock(await db.read(),'ochochars')).data.plan).toBe('guardado sin bloqueo');
+  expect(protectedAgain.session.revision).toBe(4);
+  expect(makeAccess('none')).not.toEqual(makeAccess('none'));
+ });
+});

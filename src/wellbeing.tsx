@@ -1,6 +1,7 @@
+import {CalmLibrary} from './calm-library';
 import {useEffect,useState} from 'react';
 import {type Data,type Kind,type Period,type Shortcut,kinds,names,shortcutKinds,localDate,dataSchema} from './model';
-import {cycleHistory,defaultCalm,favoriteModules,getCalm,moveModule,removePeriod,savePeriod,shortcutNames,visibleShortcuts} from './personalization';
+import {cycleHistory,periodWindow,defaultCalm,favoriteModules,getCalm,moveModule,removePeriod,savePeriod,shortcutNames,visibleShortcuts} from './personalization';
 type Save=(next:Data)=>Promise<boolean>;
 const toolNames={breathing:'Respiración suave',grounding:'Anclaje sensorial',quiet:'Espacio tranquilo'};
 const senses=[['Mirar','Si puedes, observa algún color u objeto a tu alrededor.'],['Sentir','Si te resulta cómodo, nota el apoyo de tus pies, manos o cuerpo.'],['Escuchar','Si puedes, identifica algún sonido cercano o lejano.'],['Oler','Si te apetece, observa algún olor familiar, o pasa al siguiente paso.'],['Saborear','Nota una sensación presente en tu boca, si te resulta cómodo.']];
@@ -26,13 +27,18 @@ export function Calm({data,save,busy,readOnly=false}:{data:Data;save:Save;busy:b
  <fieldset><legend>Herramientas visibles</legend>{Object.entries(toolNames).map(([v,n])=><label className="check" key={v}><input type="checkbox" name="tools" value={v} defaultChecked={prefs.tools.includes(v as typeof prefs.tools[number])}/>{n}</label>)}</fieldset>
  <label>Mensaje personal (opcional)<textarea name="message" maxLength={500} defaultValue={prefs.message}/></label>
  <label className="check"><input type="checkbox" name="timing" defaultChecked={prefs.timing}/>Permitir indicaciones automáticas en respiración (nunca se inician solas)</label><button disabled={busy}>Guardar preferencias de calma</button></form></details>}
+ <CalmLibrary data={data} save={save} busy={busy} readOnly={readOnly}/>
  </section>
 }
 export function PeriodTracker({data,save,busy}:{data:Data;save:Save;busy:boolean}){
  const [edit,setEdit]=useState<Period|null>(null),[form,setForm]=useState(false),[error,setError]=useState('');
- const today=localDate(),history=cycleHistory(data);
+ const today=localDate(),history=cycleHistory(data),window=periodWindow(data,today),active=history.find(x=>x.period.start<=today&&(!x.period.end||x.period.end>=today));
  async function persist(p:Period){setError('');try{if(await save(savePeriod(data,p,today))){setForm(false);setEdit(null);}}catch{setError('Revisa las fechas: no pueden estar en el futuro ni solaparse con otro periodo.');}}
- return <section className="panel"><h2>Mis periodos</h2><p>Registra fechas reales de inicio y final. Las duraciones son históricas, no predicciones.</p>
+ return <section className="panel"><h2>Mis periodos</h2><p>Registra fechas reales de inicio y final. Los intervalos pueden variar de un ciclo a otro.</p>
+ <label className="check"><input type="checkbox" checked={data.prefs.cycleReminder??false} disabled={busy} onChange={e=>save({...data,prefs:{...data.prefs,cycleReminder:e.target.checked}})}/>Mostrar intervalo orientativo en mi espacio</label>
+ {data.prefs.cycleReminder&&window&&<p>Según tus últimos ciclos, el siguiente inicio podría estar entre {window.start} y {window.end}. Es una orientación, no una certeza. No sirve para anticoncepción ni para estimar la fertilidad.</p>}
+ {data.prefs.cycleReminder&&!window&&<p>Necesitamos más ciclos registrados con intervalos relativamente regulares para mostrar una orientación.</p>}
+ <details><summary>Ideas para acompañarte durante el ciclo</summary><p>{active?'Durante el periodo: algunas personas sienten molestias. Puedes anotar cómo te encuentras y, si te apetece, usar calor suave con una protección entre la piel y la fuente de calor.':'Antes o después del periodo: las sensaciones pueden variar. Puedes registrar las molestias, el descanso y cómo te sientes sin tener que asumir que están relacionadas con el ciclo.'}</p><p>Si el dolor es intenso, empeora o interfiere con tus actividades, consulta con profesionales sanitarios.</p><small>Información basada en NHS, Period pain e Irregular periods (nhs.uk). No diagnostica ni sustituye atención médica.</small></details>
  <button className="primary" disabled={busy} onClick={()=>{setEdit(null);setForm(v=>!v);setError('');}}>{form?'Cancelar edición':'Registrar periodo'}</button>{error&&<p role="alert">{error}</p>}
  {form&&<form key={edit?.id??'new'} onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);void persist({id:edit?.id??crypto.randomUUID(),start:String(f.get('periodStart')),end:String(f.get('periodEnd'))||undefined,notes:String(f.get('periodNotes'))});}}>
  <label>Inicio del periodo<input name="periodStart" type="date" required max={today} defaultValue={edit?.start??today}/></label><label>Fin del periodo (opcional)<input name="periodEnd" type="date" max={today} defaultValue={edit?.end??''}/></label><label>Notas del periodo (opcional)<textarea name="periodNotes" maxLength={8000} defaultValue={edit?.notes??''}/></label><button disabled={busy}>Guardar periodo</button></form>}
@@ -58,5 +64,5 @@ export function PhraseForm({busy,change}:{busy:boolean;change:(current:string,ne
   if(await change(current,next)){form.reset();setStatus('Frase cambiada. Crea una copia cifrada nueva. Las copias anteriores conservan su frase antigua.');}
  }}>
  <h2>Cambiar frase de acceso</h2><p>Los datos se vuelven a cifrar de forma atómica. Las copias antiguas no se modifican.</p>
- <label>Frase actual<input name="current" type="password" autoComplete="current-password" required maxLength={512}/></label><label>Nueva frase<input name="next" type="password" autoComplete="new-password" required minLength={12} maxLength={512}/></label><label>Repetir nueva frase<input name="repeatNew" type="password" autoComplete="new-password" required minLength={12} maxLength={512}/></label><button disabled={busy}>Cambiar frase</button>{status&&<p role="status">{status}</p>}</form>
+ <label>Frase actual<input name="current" type="password" autoComplete="current-password" required maxLength={512}/></label><label>Nueva frase<input name="next" type="password" autoComplete="new-password" required minLength={8} maxLength={512}/></label><label>Repetir nueva frase<input name="repeatNew" type="password" autoComplete="new-password" required minLength={8} maxLength={512}/></label><button disabled={busy}>Cambiar frase</button>{status&&<p role="status">{status}</p>}</form>
 }

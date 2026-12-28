@@ -38,3 +38,12 @@ export function cycleHistory(data:Data){
 export function periodsOn(data:Data,day:string,today=localDate()):Period[]{
  return (data.periods??[]).filter(p=>p.start<=day&&(p.end??today)>=day);
 }
+/** Historical range only, not a medical or fertility prediction. */
+export function periodWindow(data:Data,today=localDate()){
+ const periods=[...(data.periods??[])].sort((a,b)=>a.start.localeCompare(b.start));
+ const last=periods.at(-1);if(!last||!last.end||last.end>=today||periods.length<4)return null;
+ const intervals=periods.slice(1).map((p,i)=>intervalDays(periods[i]!.start,p.start)-1).slice(-6);
+ if(intervals.some(n=>n<21||n>35)||Math.max(...intervals)-Math.min(...intervals)>9)return null;
+ const add=(date:string,n:number)=>{const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+ return {start:add(last.start,Math.min(...intervals)),end:add(last.start,Math.max(...intervals))};
+}
