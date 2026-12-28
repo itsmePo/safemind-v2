@@ -48,7 +48,7 @@ main{width:100%;max-width:840px;margin:auto;padding:20px var(--edge) 118px;min-w
 .main-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:10;width:100%;max-width:840px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--soft-border);box-shadow:0 -4px 24px color-mix(in srgb,var(--text) 7%,transparent)}
 .main-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 1px;min-width:0;min-height:58px;background:transparent;border:0;border-radius:12px;font-size:.7em}
 .nav-icon{display:grid;place-items:center;min-height:25px}
-.main-nav button[aria-current=page]{color:var(--accent);background:var(--tint);font-weight:800}
+.main-nav button[aria-current=page]{color:var(--text);background:var(--tint);font-weight:800}
 .main-nav .nav-add .nav-icon{width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--on)}
 .main-nav .nav-add{gap:2px}
 .main-nav .nav-add[aria-current=page]{background:transparent}
@@ -80,7 +80,7 @@ main{width:100%;max-width:840px;margin:auto;padding:20px var(--edge) 118px;min-w
 .emotion-grid button small{font-size:.72em;text-align:center}
 .section-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .section-title h2,.section-title h3{margin:0}
-.text-button{border:0;background:transparent;color:var(--accent);font-size:.85em;padding:8px 0}
+.text-button{border:0;background:transparent;color:var(--text);font-size:.85em;padding:8px 0}
 .day-section{border-top:1px solid var(--soft-border);padding-top:13px}
 .day-section .quiet-note{margin-top:8px}
 .day-timeline,.more-list{display:grid;gap:0}
@@ -187,3 +187,4 @@ main{width:100%;max-width:840px;margin:auto;padding:20px var(--edge) 118px;min-w
 .calendar-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.78em;margin-bottom:16px}.calendar-legend>span{display:inline-flex;align-items:center;gap:4px}
 .profile-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.profile-options button{text-align:left;font-size:.9em}.exercise-list{display:grid;gap:6px}.exercise-list .panel{display:flex;align-items:center;margin:0;padding:8px;gap:6px;box-shadow:none}.exercise-open{flex:1;background:transparent;border:0;text-align:left}.calm-library{margin-top:24px}.calm-library>button{margin-bottom:10px}
 .global-feedback{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:12;pointer-events:none;font-size:.8em}.global-feedback span{display:block;color:var(--on);background:var(--accent);border-radius:24px;padding:7px 12px;box-shadow:var(--surface-shadow)}
+.app[data-contrast=true][data-theme=night] .mood-face svg{filter:invert(1)}.app[data-contrast=true][data-low=true] .mood-face svg{filter:none}
