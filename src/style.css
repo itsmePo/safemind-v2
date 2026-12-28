@@ -13,7 +13,7 @@ h2{font-size:1.27em;line-height:1.25;letter-spacing:-.025em}
 h3{font-size:1.08em;line-height:1.3}
 small{display:block;font-size:.81em;line-height:1.4}
 button,input,select,textarea{font:inherit;color:inherit;max-width:100%;min-width:0}
-button,.link,.feedback-link{min-height:48px;min-width:48px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:var(--control-radius);padding:10px 14px;cursor:pointer;font-weight:600;line-height:1.35;overflow-wrap:anywhere;touch-action:manipulation;transition:background .15s,transform .12s,box-shadow .12s}
+button,.link,.feedback-link{min-height:48px;min-width:48px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:var(--control-radius);padding:10px 14px;cursor:pointer;font-weight:600;line-height:1.35;overflow-wrap:anywhere;touch-action:manipulation;transition:transform .12s,box-shadow .12s}
 button:disabled{opacity:.55;cursor:default}
 button:not(:disabled):active,.link:active,.feedback-link:active{transform:scale(.97);box-shadow:inset 0 0 0 2px var(--accent)}
 @media(hover:hover){button:not(:disabled):hover:not(.primary):not(.help):not(.nav-add){background:var(--tint)}}
