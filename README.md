@@ -1,6 +1,6 @@
-# SafeMind 2.0 — núcleo offline en desarrollo
+# Kodama 2.0 — núcleo offline en desarrollo
 
-Proyecto independiente de Po ([@itsmePo](https://github.com/itsmePo)). Cuarto hito técnico completado; nombre y apariencia provisionales. Este repositorio contiene exclusivamente el desarrollo de la versión 2.0. El [proyecto original, versión 1.0](https://github.com/itsmePo/Mental-Health), permanece intacto como antecedente histórico. La 2.0 no conecta con su API ni con MongoDB.
+Proyecto independiente de Po ([@itsmePo](https://github.com/itsmePo)). Cuatro hitos técnicos completados; quinto hito de identidad e interfaz en desarrollo. Nombre de publicación pendiente. Este repositorio contiene exclusivamente el desarrollo de la versión 2.0. El [proyecto original, versión 1.0](https://github.com/itsmePo/Mental-Health), permanece intacto como antecedente histórico. La 2.0 no conecta con su API ni con MongoDB.
 
 ## Arranque
 ```sh
@@ -15,7 +15,7 @@ La instalación offline requiere HTTPS o localhost. La primera visita debe termi
 ## Arquitectura
 
 - React, TypeScript estricto y Vite; sin dependencias de red en ejecución.
-- Zod valida registros, preferencias y copias. Los campos de los hitos segundo, tercero y cuarto son opcionales: los registros y copias anteriores siguen siendo compatibles.
+- Zod valida registros, preferencias y copias. Los nuevos campos de preferencias y registros son opcionales: los registros y copias anteriores siguen siendo compatibles.
 - IndexedDB/Dexie guarda un sobre cifrado y una réplica de la misma revisión en una segunda tabla (no registros en texto plano). La migración de la base anterior conserva el sobre, sin pedir una frase nueva.
 - PBKDF2 SHA-256, 600 000 iteraciones, sal aleatoria, AES-256-GCM con IV aleatorio y metadatos autenticados. Clave no exportable en memoria mientras se usa la aplicación. Bloqueo manual y tras 15 minutos de inactividad.
 - Escrituras transaccionales con comparación de revisión y sobre anterior; conflicto explícito en vez de pérdida de datos entre pestañas.
@@ -41,8 +41,8 @@ La instalación offline requiere HTTPS o localhost. La primera visita debe termi
 - Informes CSV UTF-8 y PDF reales, generados localmente. Selección de intervalo, módulos y detalles; notas privadas excluidas por defecto. Los CSV neutralizan fórmulas de hoja de cálculo. Los PDF usan una fuente local DejaVu Sans (licencia incluida), con cobertura principalmente latina, griega y cirílica; para conservar todo el texto Unicode utilizar CSV.
 - Los informes son archivos no cifrados: aviso y consentimiento explícito antes de exportar. No incluyen contactos ni el plan personal. Las copias cifradas siguen siendo el mecanismo para respaldar el espacio completo.
 
-### Interfaz provisional
-Selección y orden de módulos, favoritos y tres disposiciones de inicio (tarjetas, lista, favoritos). Cuatro temas de prueba, botón permanente de apoyo y preferencias de companion nominales, todavía sin personajes ni animaciones. Accesos rápidos configurables; el plan de apoyo y la baja estimulación permanecen disponibles.
+### Interfaz y navegación
+Selección y orden de módulos, favoritos y tres disposiciones de inicio (tarjetas, lista, favoritos). Cuatro temas y dieciséis paletas, navegación de menú superior en móvil y lateral en escritorio, botón permanente de apoyo y nueve companions ilustrados. Registro rápido de emociones e inicio discreto opcionales. Accesos rápidos configurables; el plan de apoyo y la baja estimulación permanecen disponibles.
 
 ### Calma y accesibilidad
 - Espacio de calma con respiración suave, anclaje por sentidos saltable y área tranquila; mensaje personal y herramientas configurables. Disponible también con la bóveda bloqueada, sin mostrar datos privados.
@@ -71,3 +71,6 @@ Esta es una **base técnica en desarrollo**, no un producto clínico ni una vers
 Los datos locales pueden perderse si el navegador elimina el almacenamiento; guardar copias cifradas fuera del navegador. La frase de acceso perdida no es recuperable. El cifrado no protege frente a código malicioso ejecutado en el mismo origen, un dispositivo comprometido o una aplicación abierta. Para datos reales, usar un origen dedicado y evitar otras apps no confiables en ese mismo origen; el alojamiento de demostración no implica una auditoría de seguridad. Las llamadas/enlaces a terceros requieren conectividad cuando corresponda.
 
 Antes de publicar una versión estable: pruebas e2e en Chromium y móvil, confirmar caché/offline, revisar accesibilidad y seguridad, y rotar cualquier credencial válida históricamente expuesta de la API anterior. No se debe desplegar esa API como está.
+
+### Identidad y companions (Kodama, nombre de desarrollo)
+Nueve companions originales: Nox, Momo, Boo, Musgo, Luna, Pipo, Koda, Ryū y Nami. Se pueden cambiar o desactivar en Ajustes; la ayuda sigue accesible. Posición izquierda/derecha, accesorios libres, animaciones optativas y mensajes locales por personaje. No existen rachas, mantenimiento ni consecuencias por inactividad. Baja estimulación y la preferencia del sistema de movimiento reducido prevalecen sobre los efectos visuales. Todas las preferencias permanecen en la bóveda cifrada y los recursos visuales están incluidos en la caché offline. El nombre es provisional para publicación y no se cambia el identificador de instalación ni la base de datos.

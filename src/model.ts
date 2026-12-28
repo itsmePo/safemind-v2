@@ -27,10 +27,15 @@ export const shortcutKinds=['calm','mood','crisis','journal','cycle','sleep','ha
 export type Shortcut=typeof shortcutKinds[number];
 export const periodSchema=z.object({id:z.string().uuid(),start:date,end:date.optional(),notes:text}).refine(p=>!p.end||p.end>=p.start,'La fecha final no puede ser anterior a la inicial');
 export type Period=z.infer<typeof periodSchema>;
+export const companionIds=["none","nox","momo","boo","musgo","luna","pipo","koda","ryu","nami"] as const;
+export type CompanionId=typeof companionIds[number];
 export const prefsSchema = z.object({
   modules:z.array(z.enum(kinds)).max(kinds.length).refine(x=>new Set(x).size===x.length),
   lowStim:z.boolean(), theme:z.enum(['organic','night','happy','minimal']), palette:z.number().int().min(0).max(3),
-  companion:z.enum(['none','nox','momo','boo','musgo','luna','pipo']),
+  companion:z.enum(companionIds),
+  companionPosition:z.enum(['left','right']).optional(), companionMotion:z.boolean().optional(),
+  companionAccessory:z.enum(['none','leaf','star','flower']).optional(), playful:z.boolean().optional(),
+  quickMood:z.boolean().optional(), privateHome:z.boolean().optional(),
   name:z.string().max(80), onboarded:z.boolean(),
   favorites:z.array(z.enum(kinds)).max(kinds.length).refine(x=>new Set(x).size===x.length).optional(),
   shortcuts:z.array(z.enum(shortcutKinds)).max(shortcutKinds.length).refine(x=>new Set(x).size===x.length).optional(),

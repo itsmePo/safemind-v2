@@ -22,7 +22,7 @@ export async function makePdf(rows:string[][],options:ReportOptions):Promise<Blo
     const step=size*0.43+0.9;
     for(const text of lines){if(y+step>bottom){doc.addPage();y=18;}doc.text(text,left,y);y+=step;}
   };
-  line('SafeMind · Informe personal',16);
+  line('Kodama · Informe personal',16);
   line(options.start+' — '+options.end,11);
   line('Registros seleccionados: '+rows.length);
   line('Información personal sin cifrar. No constituye una evaluación clínica.',9);
