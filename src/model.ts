@@ -36,6 +36,7 @@ export const prefsSchema = z.object({
   companionPosition:z.enum(['left','right']).optional(), companionMotion:z.boolean().optional(),
   companionAccessory:z.enum(['none','leaf','star','flower']).optional(), playful:z.boolean().optional(),
   quickMood:z.boolean().optional(), privateHome:z.boolean().optional(),
+  textSize:z.enum(['normal','large','xlarge']).optional(), highContrast:z.boolean().optional(),
   name:z.string().max(80), onboarded:z.boolean(),
   favorites:z.array(z.enum(kinds)).max(kinds.length).refine(x=>new Set(x).size===x.length).optional(),
   shortcuts:z.array(z.enum(shortcutKinds)).max(shortcutKinds.length).refine(x=>new Set(x).size===x.length).optional(),

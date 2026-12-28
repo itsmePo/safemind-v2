@@ -23,8 +23,8 @@ export function CompanionPreferences({prefs}:{prefs:Data['prefs']}){
  return <fieldset><legend>Companion</legend><p>Elige quién te acompaña, sin obligaciones. Siempre tendrás acceso a ayuda.</p>
  <div className="companion-picker">{companionIds.map(id=><label key={id} className="companion-choice"><input type="radio" name="companion" value={id} checked={chosen===id} onChange={()=>setChosen(id)}/>{id==='none'?<span className="no-avatar" aria-hidden="true">♡</span>:<Avatar id={id}/>}<span>{id==='none'?'Sin companion':characters[id].name}</span>{id!=='none'&&<small>{characters[id].species}</small>}</label>)}</div>
  {chosen!=='none'&&<p>{characters[chosen].personality}.</p>}
- <label>Posición de ayuda<select name="companionPosition" defaultValue={prefs.companionPosition??'right'}><option value="right">Abajo a la derecha</option><option value="left">Abajo a la izquierda</option></select></label>
- <label>Accesorio<select name="companionAccessory" defaultValue={prefs.companionAccessory??'none'}>{Object.entries(accessories).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label>
+ <label htmlFor="companion-position">Posición de ayuda</label><select id="companion-position" name="companionPosition" defaultValue={prefs.companionPosition??'right'}><option value="right">Abajo a la derecha</option><option value="left">Abajo a la izquierda</option></select>
+ <label htmlFor="companion-accessory">Accesorio</label><select id="companion-accessory" name="companionAccessory" defaultValue={prefs.companionAccessory??'none'}>{Object.entries(accessories).map(([v,n])=><option key={v} value={v}>{n}</option>)}</select>
  <label className="check"><input type="checkbox" name="companionMotion" defaultChecked={prefs.companionMotion??false}/>Animaciones suaves (opcionales)</label>
  <label className="check"><input type="checkbox" name="playful" defaultChecked={prefs.playful??false}/>Pequeños detalles de juego (sin puntos ni rachas)</label>
  <p><small>La baja estimulación oculta las ilustraciones y animaciones. Los accesorios son libres y nunca caducan.</small></p></fieldset>;

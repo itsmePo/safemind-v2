@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 test('companion seleccionable y persistente, ayuda siempre disponible, recursos offline',async({page,context})=>{
- test.setTimeout(90000);await page.setViewportSize({width:360,height:800});
+ test.setTimeout(90000);page.setDefaultTimeout(10000);await page.setViewportSize({width:360,height:800});
  await page.goto('/');await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await page.reload();await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
  await context.setOffline(true);await page.reload();await page.getByLabel('Frase de acceso',{exact:true}).first().fill('frase kodama companion');await page.getByLabel('Repetir frase de acceso').fill('frase kodama companion');await page.getByRole('button',{name:'Crear espacio'}).click();await page.getByRole('button',{name:'Explorar por mi cuenta'}).click();
  const nav=async(name:string)=>{await page.getByRole('button',{name:'Menú',exact:true}).click();await page.getByRole('button',{name,exact:true}).click();};
