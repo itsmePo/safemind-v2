@@ -45,7 +45,7 @@ export const prefsSchema = z.object({
   homeLayout:z.enum(['tiles','list','favorites']).optional(),
   calm:z.object({tools:z.array(z.enum(['breathing','grounding','quiet'])).max(3).refine(x=>new Set(x).size===x.length),message:z.string().max(500),timing:z.boolean()}).optional()
 });
-export const supportPlanSchema=z.object({signs:text, coping:text, places:text, reachOut:text, urgent:text});
+export const supportPlanSchema=z.object({signs:text, coping:text, places:text, reachOut:text, urgent:text, avoid:text.optional()});
 export const reminderSchema=z.object({enabled:z.boolean(),time:z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/),dismissedOn:date.optional()});
 export const dataSchema = z.object({
   version:z.literal(1), entries:z.array(entrySchema).max(20000), contacts:z.array(contactSchema).max(200),

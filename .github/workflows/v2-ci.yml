@@ -39,6 +39,10 @@ jobs:
       - run: npm run test:coverage
       - run: npm run build
       - run: node scripts/check-build.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kodama-preview-build
+          path: dist/
       - run: npm audit --audit-level=high
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
@@ -46,5 +50,7 @@ jobs:
         if: always()
         with:
           name: kodama-visual-preview
-          path: test-results/**/*.png
+          path: |
+            test-results/**/*.png
+            test-results/**/error-context.md
           if-no-files-found: ignore
