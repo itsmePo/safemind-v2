@@ -32,7 +32,7 @@ test('instala recursos, crea, registra, bloquea y restaura en modo avión',async
   const download=page.waitForEvent('download');
   await page.getByRole('button',{name:'Exportar copia cifrada'}).click();
   const file=await download;
-  expect(file.suggestedFilename()).toContain('safemind-copia');
+  expect(file.suggestedFilename()).toContain('kodama-copia');
   const path=await file.path();
   await page.getByLabel('Archivo de copia').setInputFiles(path);
   await page.getByLabel('Frase de acceso de la copia').fill('frase de prueba offline 2026');

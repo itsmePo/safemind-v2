@@ -104,3 +104,11 @@
 }
 @media(max-width:350px){.app .brand small{display:none}.app .head-actions button{padding:7px}.module-options{grid-template-columns:1fr}}
 @media(forced-colors:active){.app .swatches span{forced-color-adjust:none}.app button[aria-pressed=true],.app nav button[aria-current=page]{outline:2px solid Highlight}}
+
+/* Quiet empty states and explicit feedback; no decorative warnings. */
+.empty-state{border:1px dashed var(--border);border-radius:var(--radius,12px);padding:16px;margin:12px 0;background:var(--card);color:var(--text)}
+.empty-state p:last-child{margin-bottom:0}
+.error{background:var(--card);color:var(--text);margin-bottom:16px}
+.error p{margin-bottom:8px}
+.settings-save{align-items:center;gap:12px;flex-wrap:wrap}
+.settings-save p{margin:0;flex:1}

@@ -8,7 +8,7 @@
 
 Una aplicación de bienestar emocional, privada, personalizable y que funciona sin conexión.
 
-**2.0 en desarrollo · Offline-first · Castellano**
+**2.0.0-beta.1 · Desarrollo interno · Offline-first · Castellano**
 
 </div>
 
@@ -78,6 +78,7 @@ npm run preview
 ```
 
 [Arquitectura, seguridad, instalación y pruebas →](docs/arquitectura.md)
+[Lista de verificación de la beta →](docs/beta-checklist.md) · [Historial de cambios →](CHANGELOG.md)
 
 ## Autoría
 

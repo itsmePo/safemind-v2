@@ -1,0 +1,16 @@
+# Cambios de Kodama
+
+Se utilizan versiones semánticas (mayor.menor.parche). Una versión con sufijo beta es una candidata de pruebas; no implica que esté publicada.
+
+## 2.0.0-beta.1 — desarrollo interno (2026-12-28)
+
+- Preparación de beta del proyecto 2.0: seis módulos de seguimiento, calendario, calma, apoyo, informes, cifrado y copias locales, PWA offline.
+- Cuatro temas, dieciséis paletas, controles de accesibilidad y nueve companions opcionales.
+- Corrección de la opacidad de Boo y Momo y transparencia de las esquinas del logotipo; variante maskable opaca para lanzadores.
+- Mejoras en los estados vacíos, avisos, confirmaciones, acceso a ayuda antes de finalizar la incorporación e instalación/actualización.
+- Datos sintéticos únicamente en las pruebas; comprobación de aislamiento entre perfiles.
+- Los nombres de archivo de copia e informe pasan a Kodama. Se conserva el formato de bóveda, sus claves, el identificador de instalación y la base de datos de la 2.0 anterior.
+
+## Desarrollo anterior
+
+La versión 2.0 se reconstruyó desde cero. El código de la versión 1.0, sus créditos y su historia se conservan en su repositorio original.
