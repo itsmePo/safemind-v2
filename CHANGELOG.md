@@ -13,4 +13,6 @@ Primera versión pública de Kodama con su propia identidad.
 - Almacenamiento local, copias cifradas, informes PDF/CSV y funcionamiento offline.
 - Instalación PWA y actualizaciones desde Ajustes, conservando el identificador de instalación y la bóveda existente.
 
+- Instalación guiada para iPhone/iPad desde Ajustes, icono opaco adaptado, zonas seguras y formularios sin zoom automático en iOS.
+
 El historial de desarrollo anterior se conserva en Git. Mental Health es el proyecto original independiente; sus créditos permanecen en su repositorio.

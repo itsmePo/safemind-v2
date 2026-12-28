@@ -5,7 +5,7 @@ Usar solo datos inventados y una frase exclusiva de prueba. No limpiar almacenam
 | Prueba | Pasos y resultado esperado |
 |---|---|
 | Android | Abrir en Chrome, elegir Instalar aplicación o Añadir a pantalla de inicio si se ofrece; abrir desde el icono. |
-| iOS/iPadOS | Abrir en Safari, Compartir → Añadir a pantalla de inicio; comprobar apertura y tamaño. |
+| iOS/iPadOS | Abrir en Safari (y Chrome si ofrece la acción), Compartir → Añadir a pantalla de inicio → Abrir como app web si aparece; comprobar icono, modo independiente, guía oculta al instalar, rotación, teclado, zonas seguras, arranque offline y persistencia. Si no hay acción en Safari, comprobar Editar acciones. No borrar datos para actualizar. |
 | Escritorio | Abrir en navegador compatible, instalar desde su menú si está disponible; comprobar teclado y ventana redimensionada. |
 | Sin conexión | Esperar disponibilidad offline, activar modo avión, cerrar y abrir, crear un registro ficticio, bloquear y desbloquear; comprobar que persiste. |
 | Actualización | Guardar copia cifrada de prueba, aplicar nueva versión cuando esté disponible y comprobar los registros previos. |

@@ -52,6 +52,15 @@ Cuatro ambientes —**Orgánico, Nocturno, Atmosférico y Minimalista**— con d
 
 Todos son opcionales. No existen rachas, necesidades de mantenimiento ni penalizaciones. También puedes utilizar Kodama sin companion.
 
+## Instalar en iPhone o iPad
+
+1. Abre [Kodama](https://itsmepo.github.io/safemind-v2/) en Safari.
+2. En **Compartir**, selecciona **Añadir a pantalla de inicio**. Si no aparece, revisa **Editar acciones** al final del menú. En Chrome para iOS también puede estar disponible desde Compartir.
+3. Activa **Abrir como app web** si aparece y confirma. Abre Kodama desde su nuevo icono con conexión la primera vez.
+4. En Ajustes → Privacidad y datos → Instalación y actualizaciones, verifica que los recursos offline estén preparados.
+
+No requiere cuenta de Apple Developer ni App Store. Si ya tienes datos en el navegador, exporta una copia cifrada antes de instalar: la app de inicio puede tener almacenamiento separado. No borres la instalación anterior para actualizarla.
+
 ## Privacidad y funcionamiento offline
 
 - No hay cuentas, servidores ni recopilación de datos personales.
