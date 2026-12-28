@@ -5,7 +5,7 @@ const phrase='frase bloque tres segura',next='nueva frase bloque tres segura';
 test('móvil offline: calma, ciclos, preferencias, baja estimulación, cambio de frase y accesibilidad',async({page,context})=>{
  test.setTimeout(90000);
  await page.goto('/');await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await page.reload();await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
- await context.setOffline(true);await page.reload();await expect(page.getByText('Sin conexión')).toBeVisible();
+ await context.setOffline(true);await page.reload();await expect(page.getByText('Sin conexión',{exact:true})).toBeVisible();
  const audit=async()=>{const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();expect(result.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);};
  await audit();
  const help=page.getByRole('button',{name:'Abrir ayuda'});await help.click();await expect(page.getByRole('dialog',{name:'¿Qué necesitas ahora?'})).toBeVisible();await audit();await page.keyboard.press('Escape');await expect(help).toBeFocused();

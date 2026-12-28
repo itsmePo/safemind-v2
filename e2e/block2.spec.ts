@@ -4,7 +4,7 @@ const phrase='frase de prueba bloque dos';
 test('todos los módulos, cronómetro recuperable, calendario, estadísticas, exportaciones y borrado sin red',async({page,context},testInfo)=>{
  await page.goto('/');await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await page.reload();
  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
- await context.setOffline(true);await page.reload();await expect(page.getByText('Sin conexión')).toBeVisible();
+ await context.setOffline(true);await page.reload();await expect(page.getByText('Sin conexión',{exact:true})).toBeVisible();
  await page.getByLabel('Frase de acceso',{exact:true}).first().fill(phrase);await page.getByLabel('Repetir frase de acceso').fill(phrase);await page.getByRole('button',{name:'Crear espacio'}).click();
  for(const name of ['Emociones','Crisis','Diario','Ciclo menstrual','Descanso','Hábitos'])await page.getByRole('button',{name,exact:true}).click();
  await page.getByRole('button',{name:'Continuar'}).click();

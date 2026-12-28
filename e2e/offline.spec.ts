@@ -6,7 +6,7 @@ test('instala recursos, crea, registra, bloquea y restaura en modo avión',async
   await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByText('Sin conexión')).toBeVisible();
+  await expect(page.getByText('Sin conexión',{exact:true})).toBeVisible();
   await page.getByLabel('Frase de acceso',{exact:true}).first().fill('frase de prueba offline 2026');
   await page.getByLabel('Repetir frase de acceso').fill('frase de prueba offline 2026');
   await page.getByRole('button',{name:'Crear espacio'}).click();
