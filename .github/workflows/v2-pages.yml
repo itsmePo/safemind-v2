@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/v2-pages.yml'
+      - 'e2e/responsive.spec.ts'
+      - 'scripts/verify-pages.mjs'
 permissions:
   contents: read
   pages: write

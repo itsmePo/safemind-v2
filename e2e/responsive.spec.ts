@@ -7,7 +7,7 @@ test('beta responsive: móvil, tablet, escritorio y navegación sin desbordamien
  const hosted=await page.locator('.app').getAttribute('data-public-beta')==='true';if(hosted)await expect(page.getByText('Beta pública · Solo datos ficticios',{exact:true})).toBeVisible();
  const phrase='frase ejemplo responsive no real';await page.getByLabel('Frase de acceso',{exact:true}).first().fill(phrase);await page.getByLabel('Repetir frase de acceso').fill(phrase);await page.getByRole('button',{name:'Crear espacio'}).click();
  for(const n of ['Emociones','Crisis','Diario','Ciclo menstrual','Descanso','Hábitos'])await page.getByRole('button',{name:n,exact:true}).click();
- await page.getByRole('button',{name:'Continuar',exact:true}).click();
+ await page.getByRole('button',{name:'Continuar',exact:true}).click();await expect(page.getByRole('heading',{name:'Tu espacio',exact:true})).toBeVisible();
  async function nav(name:string){const menu=page.getByRole('button',{name:'Menú',exact:true});if(await menu.isVisible()&&await menu.getAttribute('aria-expanded')==='false')await menu.click();await page.getByRole('navigation',{name:'Navegación principal'}).getByRole('button',{name,exact:true}).click();}
  async function fits(){expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);}
  async function audit(){const r=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();expect(r.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);await fits();}
