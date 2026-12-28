@@ -8,7 +8,7 @@
 
 Una aplicación de bienestar emocional, privada, personalizable y que funciona sin conexión.
 
-**2.0.0-beta.4 · Beta de pruebas · Offline-first · Castellano**
+**Kodama 1.0 · Offline-first · Castellano**
 
 [**Abrir Kodama**](https://itsmepo.github.io/safemind-v2/) — empieza directamente o personaliza tu espacio con el tutorial.
 
@@ -67,7 +67,7 @@ En Ajustes → Enviar sugerencias puedes abrir un correo dirigido al autor. No s
 
 ## Desarrollo
 
-La beta de Kodama 2.0 está publicada en [GitHub Pages](https://itsmepo.github.io/safemind-v2/). Explora sus funciones desde cero, sin datos precargados. Evita información de salud sensible, contactos reales y frases reutilizadas mientras finaliza la revisión de seguridad. El alojamiento comparte origen con otras aplicaciones y aún requiere una revisión independiente de seguridad. AWS queda fuera de esta fase.
+Kodama está disponible en [GitHub Pages](https://itsmepo.github.io/safemind-v2/). La aplicación inicia sin registros de ejemplo. Para datos especialmente sensibles se recomienda un origen exclusivo, ya que el dominio de GitHub Pages puede compartirse con otros proyectos. El alojamiento en AWS se estudiará más adelante.
 
 **Tecnologías:** React, TypeScript, Vite, IndexedDB, Web Crypto y Service Worker.
 
@@ -84,10 +84,11 @@ npm run preview
 ```
 
 [Arquitectura, seguridad, instalación y pruebas →](docs/arquitectura.md)
-[Pruebas manuales →](docs/pruebas-manuales.md) · [Lista de verificación de la beta →](docs/beta-checklist.md) · [Historial de cambios →](CHANGELOG.md)
+[Pruebas manuales →](docs/pruebas-manuales.md) · [Lista de verificación de publicación →](docs/publicacion.md) · [Historial de cambios →](CHANGELOG.md)
 
 ## Autoría
 
-**Kodama 2.0** es un proyecto independiente de [Po (@itsmePo)](https://github.com/itsmePo), reconstruido desde cero a partir de la idea del primer proyecto.
+**Kodama 1.0** es un proyecto independiente de [Po (@itsmePo)](https://github.com/itsmePo), reconstruido desde cero a partir de la idea del primer proyecto.
 
-La versión 1.0, [Mental Health](https://github.com/itsmePo/Mental-Health), permanece como antecedente. Los agradecimientos y contribuciones de aquella versión corresponden exclusivamente a ese proyecto.
+El proyecto original, [Mental Health](https://github.com/itsmePo/Mental-Health), permanece como antecedente. Los agradecimientos y contribuciones de aquel proyecto corresponden exclusivamente a Mental Health. Kodama 1.0 es de Po.
+

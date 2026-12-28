@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "Kodama 2.0 — Beta",
+  "name": "Kodama",
   "short_name": "Kodama",
   "lang": "es",
   "start_url": "./",
@@ -28,7 +28,7 @@
       "purpose": "maskable"
     }
   ],
-  "description": "Espacio personal offline de bienestar emocional en fase de pruebas.",
+  "description": "Tu espacio personal de bienestar emocional, a tu ritmo.",
   "categories": [
     "health",
     "lifestyle"

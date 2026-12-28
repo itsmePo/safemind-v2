@@ -1,12 +1,18 @@
-name: Kodama - publicación beta
+name: Kodama - publicación
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - '.github/workflows/v2-pages.yml'
-      - 'e2e/responsive.spec.ts'
-      - 'scripts/verify-pages.mjs'
+      - 'src/**'
+      - 'public/**'
+      - 'tests/**'
+      - 'e2e/**'
+      - 'scripts/**'
+      - 'package*.json'
+      - '*.ts'
+      - 'index.html'
 permissions:
   contents: read
   pages: write
@@ -20,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      VITE_PUBLIC_BETA: '1'
+      VITE_HOSTED: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

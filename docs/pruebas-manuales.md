@@ -1,4 +1,4 @@
-# Pruebas manuales de Kodama beta
+# Pruebas manuales de Kodama
 
 Usar solo datos inventados y una frase exclusiva de prueba. No limpiar almacenamiento de una instalación con datos que se quieran conservar. Registrar dispositivo, navegador, versión de Kodama y resultado.
 
@@ -14,4 +14,4 @@ Usar solo datos inventados y una frase exclusiva de prueba. No limpiar almacenam
 | Crisis y calma | Comprobar cronómetro persistente, pausa/fin, plan ficticio, acceso ayuda sin companion y acciones voluntarias. |
 | Privacidad | Revisar tráfico con herramientas del navegador: sin peticiones a otros orígenes durante el recorrido ordinario; evitar enlaces externos en modo avión. |
 
-Las pruebas físicas no se sustituyen por simulaciones de tamaño en Chromium. Las capacidades de instalación y recordatorios dependen del navegador y sistema. La beta de Pages no está destinada a datos sensibles reales.
+Las pruebas físicas no se sustituyen por simulaciones de tamaño en Chromium. Las capacidades de instalación y recordatorios dependen del navegador y sistema. Para datos especialmente sensibles se recomienda un origen exclusivo; las pruebas se realizan con datos inventados.

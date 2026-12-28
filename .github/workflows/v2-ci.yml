@@ -1,4 +1,4 @@
-name: SafeMind 2.0 - verification
+name: Kodama - verificación
 on:
   push:
     paths:

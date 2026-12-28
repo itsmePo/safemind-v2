@@ -1,6 +1,6 @@
-# Kodama 2.0 — arquitectura y criterios de verificación
+# Kodama 1.0 — arquitectura y criterios de verificación
 
-Proyecto independiente de Po ([@itsmePo](https://github.com/itsmePo)). Kodama 2.0, beta pública de pruebas. Este repositorio contiene exclusivamente el desarrollo de la versión 2.0. El [proyecto original, versión 1.0](https://github.com/itsmePo/Mental-Health), permanece intacto como antecedente histórico. La 2.0 no conecta con su API ni con MongoDB.
+Proyecto independiente de Po ([@itsmePo](https://github.com/itsmePo)). Kodama 1.0, proyecto de bienestar emocional. El [proyecto original Mental Health](https://github.com/itsmePo/Mental-Health) permanece intacto como antecedente histórico. Kodama no conecta con su API ni con MongoDB.
 
 ## Arranque
 ```sh
@@ -17,7 +17,7 @@ La instalación offline requiere HTTPS o localhost. La primera visita debe termi
 - React, TypeScript estricto y Vite; sin dependencias de red en ejecución.
 - Zod valida registros, preferencias y copias. Los nuevos campos de preferencias y registros son opcionales: los registros y copias anteriores siguen siendo compatibles.
 - IndexedDB/Dexie guarda un sobre cifrado y una réplica de la misma revisión en una segunda tabla (no registros en texto plano). La migración de la base anterior conserva el sobre, sin pedir una frase nueva.
-- PBKDF2 SHA-256, 600 000 iteraciones, sal aleatoria, AES-256-GCM con IV aleatorio y metadatos autenticados. Clave no exportable en memoria mientras se usa la aplicación. Bloqueo manual y tras 15 minutos de inactividad.
+- PBKDF2 SHA-256, 600 000 iteraciones, sal aleatoria, AES-256-GCM con IV aleatorio y metadatos autenticados. Clave no exportable en memoria mientras se usa la aplicación. Bloqueo opcional mediante PIN o contraseña; bloqueo automático configurable. Sin bloqueo, la clave local permite abrir el espacio sin credenciales.
 - Escrituras transaccionales con comparación de revisión y sobre anterior; conflicto explícito en vez de pérdida de datos entre pestañas.
 - Copia cifrada importable con su frase original; restauración validada antes de sustituir datos. Recuperación local explícita con frase correcta si falla la autenticación del sobre principal y la revisión/sal de la réplica coincide; no se conservan históricos de borrados ni claves anteriores. Si ambos sobres están dañados, se puede importar una copia externa tras confirmación reforzada de reemplazo. No sustituye a copias externas (ambas tablas pueden perderse juntas).
 - Service worker generado con lista de recursos locales y versión por hash. La caché contiene únicamente recursos de la aplicación, nunca registros personales. Una nueva versión espera a que se cierren las pestañas anteriores; Ajustes permite comprobar actualizaciones y avisa cuando hay una versión en espera. No se fuerza la recarga ni se eliminan registros.
@@ -26,13 +26,13 @@ La instalación offline requiere HTTPS o localhost. La primera visita debe termi
 ## Alcance actual
 
 ### Registros y seguimiento
-- CRUD de emociones, crisis, diario, ciclo menstrual (registros diarios de flujo y periodos con inicio/final; sin predicciones), descanso y hábitos.
+- CRUD de emociones, crisis, diario, ciclo menstrual (registros diarios de flujo y periodos con inicio/final; con orientación opcional basada en el historial), descanso y hábitos.
 - Etiquetas, síntomas, desencadenantes y estrategias opcionales.
 - Calendario mensual, semanal y diario, filtros de módulos visibles y acceso a edición.
 - Cronómetro de crisis opcional: inicio persistente cifrado, tiempo transcurrido calculado a partir del instante de inicio, finalización explícita o descarte confirmado. Visualización del tiempo voluntaria. Duración máxima registrable de siete días; si el reloj del dispositivo cambia, la estimación puede variar.
 - Resumen descriptivo por intervalo, comparación con el periodo anterior de igual duración y medias únicamente de valores consignados. Sin diagnósticos, rachas ni inferencias causales.
 - Contactos de confianza editables, prioritarios y con mensaje privado opcional, y plan personal editable por secciones, accesibles desde el botón permanente de apoyo. No se envían mensajes ni se contacta a nadie automáticamente. Los datos privados requieren desbloquear el espacio. El plan es personal, opcional y no sustituye la atención profesional. [Orientación general del NHS](https://www.fyinorfolk.nhs.uk/emotional-mental-health/mental-health-safety-planning/).
-- Historial menstrual de fechas reales, duración de periodos cerrados e intervalos entre inicios. No se estiman ovulación, fertilidad ni días futuros. Los periodos abiertos se visualizan como registrados hasta hoy, sin afirmar que el sangrado siga activo. Se rechazan fechas futuras o solapamientos.
+- Historial menstrual de fechas reales, duración de periodos cerrados e intervalos entre inicios. La orientación del siguiente periodo se muestra solo si se activa y hay historial suficiente; no estima ovulación ni fertilidad. Los periodos abiertos se visualizan como registrados hasta hoy, sin afirmar que el sangrado siga activo. Se rechazan fechas futuras o solapamientos.
 
 ### Privacidad y exportación
 - Borrado individual, vaciado por módulo (sin afectar a los demás) y borrado completo con confirmaciones. El vaciado menstrual incluye tanto los periodos como registros diarios.
@@ -42,7 +42,7 @@ La instalación offline requiere HTTPS o localhost. La primera visita debe termi
 - Los informes son archivos no cifrados: aviso y consentimiento explícito antes de exportar. No incluyen contactos ni el plan personal. Las copias cifradas siguen siendo el mecanismo para respaldar el espacio completo.
 
 ### Interfaz y navegación
-Selección y orden de módulos, favoritos y tres disposiciones de inicio (tarjetas, lista, favoritos). Cuatro temas y dieciséis paletas con vista previa, tres tamaños de texto, contraste alto, navegación de menú superior en móvil y lateral en escritorio, botón permanente de apoyo y nueve companions ilustrados. Registro rápido de emociones e inicio discreto opcionales. Accesos rápidos configurables; el plan de apoyo y la baja estimulación permanecen disponibles.
+Selección y orden de módulos, favoritos y tres disposiciones de inicio (tarjetas, lista, favoritos). Cuatro temas y dieciséis paletas con vista previa, tres tamaños de texto, contraste alto, navegación inferior en móvil y horizontal en escritorio, botón permanente de apoyo y nueve companions ilustrados. Registro rápido de emociones e inicio discreto opcionales. Accesos rápidos configurables; el plan de apoyo y la baja estimulación permanecen disponibles.
 
 ### Calma y accesibilidad
 - Espacio de calma con respiración suave, anclaje por sentidos saltable y área tranquila; mensaje personal y herramientas configurables. Disponible también con la bóveda bloqueada, sin mostrar datos privados.
@@ -57,7 +57,7 @@ Referencias de orientación general para las herramientas de calma (contenido re
 - Instalación desde el diálogo del navegador cuando está disponible; guía manual para Android, iOS/iPadOS (Safari → Compartir → Añadir a pantalla de inicio) y escritorio. Requiere HTTPS y primera visita completa; disponibilidad según navegador.
 - Recordatorio diario opcional, genérico, solo en Inicio mientras la aplicación está abierta y desbloqueada, a partir de la hora local elegida. No solicita permiso de notificaciones, no usa push ni promete alertas con la aplicación cerrada. Se descarta hasta el día siguiente y se omite en baja estimulación.
 - CSP de producción restrictiva para scripts, recursos, conexiones y formularios; no protege contra código de confianza comprometido ni contra otras apps del mismo origen.
-- GitHub Pages: workflow manual y lanzamiento inicial al actualizar su definición `.github/workflows/v2-pages.yml` con comprobaciones antes de subir exclusivamente `dist`. La publicación beta de pruebas está autorizada; GitHub Actions es el origen de Pages. El build público usa VITE_PUBLIC_BETA=1 y una base de datos distinta, con aviso de datos ficticios. No es una frontera de seguridad. La ruta relativa permite alojar bajo la subruta del repositorio. Antes de usar datos reales, elegir un origen exclusivo; los repositorios Pages del mismo usuario comparten origen.
+- GitHub Pages: workflow manual y despliegue automático al actualizar la aplicación en main mediante `.github/workflows/v2-pages.yml` con comprobaciones antes de subir exclusivamente `dist`. GitHub Actions es el origen de Pages. El build público usa VITE_HOSTED=1 y conserva el identificador de base de datos existente. No es una frontera de seguridad. La ruta relativa permite alojar bajo la subruta del repositorio. Antes de usar datos reales, elegir un origen exclusivo; los repositorios Pages del mismo usuario comparten origen.
 - Presupuesto automatizado: artefacto offline inferior a 3 MB, JS inicial inferior a 650 kB y todos los recursos incluidos en precaché.
 
 ## Verificación
@@ -66,11 +66,11 @@ Las pruebas de modelo, registros, cifrado, cálculo y reportes deben superar el 
 
 ## Limitaciones y fases pendientes
 
-Esta es una **base técnica en desarrollo**, no un producto clínico ni una versión pública final. Pendientes: accesibilidad con usuarios, lectores de pantalla y dispositivos reales, revisión independiente de seguridad y privacidad, información de apoyo por país y más vistas de evolución.
+Kodama 1.0 es una aplicación de bienestar y no un producto clínico. Pendientes: accesibilidad con usuarios, lectores de pantalla y dispositivos reales, revisión independiente de seguridad y privacidad, información de apoyo por país y más vistas de evolución.
 
 Los datos locales pueden perderse si el navegador elimina el almacenamiento; guardar copias cifradas fuera del navegador. La frase de acceso perdida no es recuperable. El cifrado no protege frente a código malicioso ejecutado en el mismo origen, un dispositivo comprometido o una aplicación abierta. Para datos reales, usar un origen dedicado y evitar otras apps no confiables en ese mismo origen; el alojamiento de demostración no implica una auditoría de seguridad. Las llamadas/enlaces a terceros requieren conectividad cuando corresponda.
 
-Antes de publicar una versión estable: pruebas e2e en Chromium y móvil, confirmar caché/offline, revisar accesibilidad y seguridad, y rotar cualquier credencial válida históricamente expuesta de la API anterior. No se debe desplegar esa API como está.
+Antes de publicar actualizaciones: pruebas e2e en Chromium y móvil, confirmar caché/offline, revisar accesibilidad y seguridad, y rotar cualquier credencial válida históricamente expuesta de la API anterior. No se debe desplegar esa API como está.
 
-### Identidad y companions (Kodama, nombre de desarrollo)
-Nueve companions originales: Nox, Momo, Boo, Musgo, Luna, Pipo, Koda, Ryū y Nami. Se pueden cambiar o desactivar en Ajustes; la ayuda sigue accesible. Posición izquierda/derecha, accesorios libres, animaciones optativas y mensajes locales por personaje. No existen rachas, mantenimiento ni consecuencias por inactividad. Baja estimulación y la preferencia del sistema de movimiento reducido prevalecen sobre los efectos visuales. Todas las preferencias permanecen en la bóveda cifrada y los recursos visuales están incluidos en la caché offline. El nombre definitivo de desarrollo es Kodama; se conserva el identificador de instalación y la base de datos local anterior; la beta pública usa una bóveda separada.
+### Identidad y companions
+Nueve companions originales: Nox, Momo, Boo, Musgo, Luna, Pipo, Koda, Ryū y Nami. Se pueden cambiar o desactivar en Ajustes; la ayuda sigue accesible. Posición izquierda/derecha, tamaño configurable, animaciones optativas y mensajes locales por personaje. No existen rachas, mantenimiento ni consecuencias por inactividad. Baja estimulación y la preferencia del sistema de movimiento reducido prevalecen sobre los efectos visuales. Todas las preferencias permanecen en la bóveda cifrada y los recursos visuales están incluidos en la caché offline. Se conserva el identificador de instalación y la base de datos local anterior.

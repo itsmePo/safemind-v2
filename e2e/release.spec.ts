@@ -4,7 +4,7 @@ import {demoData,demoPhrase} from '../tests/fixtures/demo';
 import {createVault} from '../src/vault';
 import {readFileSync} from 'node:fs';
 const {version}=JSON.parse(readFileSync('package.json','utf8'));
-test('beta: recursos gráficos correctos, ayuda antes de terminar el inicio y ejemplos aislados',async({page,context,browser})=>{
+test('Kodama: recursos gráficos correctos, ayuda antes de terminar el inicio y ejemplos aislados',async({page,context,browser})=>{
  test.setTimeout(90000);page.setDefaultTimeout(10000);
  await page.goto('/');await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await page.reload();await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
  await context.setOffline(true);await page.reload();
@@ -14,7 +14,7 @@ test('beta: recursos gráficos correctos, ayuda antes de terminar el inicio y ej
  });
  expect(alpha.momo).toEqual([0,255,255,255]);expect(alpha.boo).toEqual([0,255,255,255]);
  for(const key of ['logo192','logo512','brand'] as const)expect(alpha[key]).toEqual([0,0,0,0,255]);expect(alpha.maskable).toEqual([255,255,255]);
- const phrase='espacio distinto pruebas beta';await beginSetup(page);await modulesStep(page);await page.getByRole('button',{name:'Abrir ayuda'}).click();await page.getByRole('button',{name:'Espacio de calma',exact:true}).click();await expect(page.getByRole('heading',{name:'Espacio de calma'})).toBeVisible();await page.getByRole('button',{name:'Volver al acceso'}).click();await expect(page.getByRole('heading',{name:'¿Qué te gustaría utilizar?'})).toBeVisible();await go(page,'Diario');await finishSetup(page,phrase);await go(page,'Diario');await page.getByRole('button',{name:'Nuevo registro'}).click();await page.getByLabel('Título',{exact:true}).fill('Registro de otro espacio');await page.getByRole('button',{name:'Guardar',exact:true}).click();await expect(page.getByText('Registro de otro espacio',{exact:true})).toBeVisible();
+ const phrase='espacio distinto pruebas kodama';await beginSetup(page);await modulesStep(page);await page.getByRole('button',{name:'Abrir ayuda'}).click();await page.getByRole('button',{name:'Espacio de calma',exact:true}).click();await expect(page.getByRole('heading',{name:'Espacio de calma'})).toBeVisible();await page.getByRole('button',{name:'Volver al acceso'}).click();await expect(page.getByRole('heading',{name:'¿Qué te gustaría utilizar?'})).toBeVisible();await go(page,'Diario');await finishSetup(page,phrase);await go(page,'Diario');await page.getByRole('button',{name:'Nuevo registro'}).click();await page.getByLabel('Título',{exact:true}).fill('Registro de otro espacio');await page.getByRole('button',{name:'Guardar',exact:true}).click();await expect(page.getByText('Registro de otro espacio',{exact:true})).toBeVisible();
  const demo=await browser.newContext();try{
   const sample=await demo.newPage();await sample.goto('http://127.0.0.1:4173/');await sample.evaluate(async()=>{await navigator.serviceWorker.ready;});await sample.reload();await expect.poll(()=>sample.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);await demo.setOffline(true);await sample.reload();
   const {envelope}=await createVault(demoData(),demoPhrase);
