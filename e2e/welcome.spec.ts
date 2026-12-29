@@ -24,5 +24,5 @@ test('bienvenida adaptable, PIN, cambio a sin bloqueo y persistencia',async({pag
 });
 test('acceso directo sin contraseña no crea registros de ejemplo',async({page,context})=>{
  await page.goto('/');await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.reload();await context.setOffline(true);await page.reload();
- await page.getByRole('button',{name:'Empezar directamente'}).click();await expect(page.getByRole('heading',{name:'Tu espacio',exact:true})).toBeVisible();await page.reload();await expect(page.getByRole('heading',{name:'Tu espacio',exact:true})).toBeVisible();await go(page,'Diario');await expect(page.getByText('Todavía no hay registros. Puedes añadir uno cuando te apetezca.')).toBeVisible();
+ await page.getByRole('button',{name:'Empezar directamente'}).click();await expect(page.getByRole('heading',{name:'Tu espacio',exact:true})).toBeVisible();await page.reload();await expect(page.getByRole('heading',{name:'Tu espacio',exact:true})).toBeVisible();await go(page,'Diario');await expect(page.getByText('Aún no has anotado nada.')).toBeVisible();await expect(page.locator('.record-row')).toHaveCount(0);
 });

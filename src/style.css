@@ -472,3 +472,6 @@ header,main{padding-left:max(var(--edge),env(safe-area-inset-left,0px));padding-
 .app[data-low=true] .record-moods,.app[data-size=xlarge] .record-moods{grid-template-columns:repeat(2,minmax(0,1fr))}
 .app[data-low=true] .calendar-quick-grid,.app[data-size=xlarge] .calendar-quick-grid{grid-template-columns:1fr}
 .app[data-low=true] .module-overview{background:var(--card);border:1px solid var(--border)}
+/* Tapping a character is not a button press that shrinks the artwork. */
+.app .hero-companion:not(:disabled):active,.app .companion-touch:not(:disabled):active{transform:none;box-shadow:none}
+.app .hero-companion:not(:disabled):hover,.app .companion-touch:not(:disabled):hover{background:transparent}
