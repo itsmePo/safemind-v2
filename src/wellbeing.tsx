@@ -49,16 +49,16 @@ export function PeriodTracker({data,save,busy}:{data:Data;save:Save;busy:boolean
  <details><summary>Historial de periodos</summary>{!history.length&&<div className="empty-state"><p>Todavía no hay periodos registrados. Si quieres, añade las fechas que recuerdes.</p></div>}{history.map(({period,bleedingDays,cycleDays})=><article className="panel" key={period.id}><strong>{period.start} — {period.end??'Sin fecha final'}</strong>{bleedingDays!==null&&<small>Duración registrada: {bleedingDays} {bleedingDays===1?'día':'días'}</small>}{cycleDays!==null&&<small>Intervalo hasta el siguiente inicio: {cycleDays} días</small>}{period.notes&&<p className="notes">{period.notes}</p>}
  {!period.end&&<button disabled={busy} onClick={()=>void persist({...period,end:today})}>Marcar final hoy</button>}<button onClick={()=>{setEdit(period);setForm(true);setFormDirty(false);setError('');}}>Editar periodo</button><button disabled={busy} onClick={()=>{if(confirm('¿Eliminar este periodo? Los registros diarios no se eliminan.'))void save(removePeriod(data,period.id));}}>Eliminar periodo</button></article>)}</details></section></>
 }
-export function Personalization({data,save,busy}:{data:Data;save:Save;busy:boolean}){
+export function Personalization({data,save,busy,onModules}:{data:Data;save:Save;busy:boolean;onModules:()=>void}){
  const prefs=data.prefs;
  function update(partial:Partial<Data['prefs']>){void save(dataSchema.parse({...data,prefs:{...prefs,...partial}}));}
  return <section className="panel"><h2>Tu pantalla y accesos rápidos</h2>
  <label>Diseño de inicio<select value={prefs.homeLayout??'tiles'} disabled={busy} onChange={e=>update({homeLayout:e.target.value as NonNullable<Data['prefs']['homeLayout']>})}><option value="tiles">Tarjetas</option><option value="list">Lista</option><option value="favorites">Solo favoritos</option></select></label>
- <h3>Orden de módulos y favoritos</h3>
- {prefs.modules.length===0&&<p>Activa algún módulo en los ajustes generales para ordenarlo.</p>}
+ <div className="section-title"><h3>Orden de módulos y favoritos</h3><button className="text-button" onClick={onModules}>Gestionar módulos</button></div>
+ {prefs.modules.length===0&&<p>Activa alguna herramienta para ordenarla.</p>}
  <ol className="module-order">{prefs.modules.map((kind,index)=><li className="panel" key={kind}><strong>{names[kind]}</strong><div className="toolbar"><button aria-label={'Subir '+names[kind]} disabled={busy||index===0} onClick={()=>update({modules:moveModule(prefs.modules,kind,-1)})}>↑</button><button aria-label={'Bajar '+names[kind]} disabled={busy||index===prefs.modules.length-1} onClick={()=>update({modules:moveModule(prefs.modules,kind,1)})}>↓</button><label className="check"><input type="checkbox" checked={favoriteModules(prefs).includes(kind)} disabled={busy} onChange={e=>update({favorites:e.target.checked?[...favoriteModules(prefs),kind]:favoriteModules(prefs).filter(k=>k!==kind)})}/>Favorito: {names[kind]}</label></div></li>)}</ol>
- <h3>Menú de ayuda y companion</h3><p>Los contactos y el modo de baja estimulación siempre están disponibles. Elige accesos adicionales.</p>
- {shortcutKinds.map(s=><label key={s} className="check"><input type="checkbox" disabled={busy||(s!=='calm'&&s!=='calendar'&&!prefs.modules.includes(s))} checked={visibleShortcuts(prefs).includes(s)} onChange={e=>update({shortcuts:e.target.checked?[...visibleShortcuts(prefs),s]:visibleShortcuts(prefs).filter(x=>x!==s)})}/>{shortcutNames[s]}</label>)}
+ <h3>Menú de ayuda y companion</h3><p>Los contactos y el modo de baja estimulación siempre están disponibles. Elige accesos adicionales. Para mostrar una herramienta oculta, activa primero su módulo.</p>
+ {shortcutKinds.filter(s=>s==='calm'||s==='calendar'||prefs.modules.includes(s)).map(s=><label key={s} className="check"><input type="checkbox" disabled={busy} checked={visibleShortcuts(prefs).includes(s)} onChange={e=>update({shortcuts:e.target.checked?[...visibleShortcuts(prefs),s]:visibleShortcuts(prefs).filter(x=>x!==s)})}/>{shortcutNames[s]}</label>)}
  </section>
 }
 export function PhraseForm({busy,change}:{busy:boolean;change:(current:string,next:string)=>Promise<boolean>}){

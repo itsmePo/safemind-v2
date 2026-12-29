@@ -43,3 +43,9 @@ No incorporar módulos nuevos hasta cerrar los P0. Separar registro real de plan
 - Q14: reglas de calendario consolidadas; menú de ajustes, tarjeta de ejercicio y resumen adaptables. Ventanas de registro e intervalos comparten cabecera y foco; confirmación de descarte compartida. No se sustituyen los cuatro temas ni se modifica el almacenamiento.
 - Q15: duración legible (horas/minutos), tarjetas de resumen por módulo y filas de historial pulsables. Exportación mantiene su formato previo y no se añade interpretación clínica.
 - Q16: pruebas de regresión, recorridos offline y capturas reales de navegador. Revisión en dispositivos físicos pendiente.
+
+## T33 — reactivación y recorridos de módulos
+- El cuestionario no determina permisos: los seis módulos se pueden activar u ocultar desde Módulos y perfil, con interruptores que guardan al pulsar y confirman la operación. No se modifican registros ni se reinicia la aplicación.
+- Los accesos rápidos muestran los módulos activos y enlazan directamente a gestionar los demás. Más y los estados vacíos llevan a la misma pantalla. Cuando la vista de favoritos queda vacía, Inicio vuelve a mostrar las herramientas disponibles.
+- El guardado de módulos no restablece un borrador de nombre o las demás preferencias del perfil. Prueba específica con tutorial parcial, registro, ocultación/reactivación y recarga offline.
+- Los recorridos automatizados no sustituyen la comprobación física de ergonomía y vibración en iOS/Android.

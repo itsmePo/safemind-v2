@@ -523,3 +523,12 @@ header,main{padding-left:max(var(--edge),env(safe-area-inset-left,0px));padding-
 @media(min-width:700px){.settings-menu{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.calm-practice{max-width:560px;margin-inline:auto}}
 @media(max-width:350px){.summary-range{grid-template-columns:1fr}.settings-menu button{gap:8px}.calendar-chosen{font-size:.76em}}
 .app[data-size=xlarge] .summary-range,.app[data-low=true] .summary-cards{grid-template-columns:1fr}
+
+/* T33: switches save independently of profile, with clear state and generous hit targets. */
+.module-settings{margin:0 0 16px}.module-settings>p{margin:6px 0 12px}
+.module-switches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:8px}
+.module-switches .module-switch{display:flex;align-items:center;gap:8px;min-height:56px;width:100%;text-align:left;padding:8px 10px;background:var(--card);border:1px solid var(--soft-border);border-radius:var(--control-radius)}
+.module-switch strong{flex:1;min-width:0;overflow-wrap:anywhere}.module-switch .timeline-icon{width:30px;height:30px;flex:none}.switch-state{font-size:.72em;font-weight:500;flex:none}
+.switch-track{width:36px;height:22px;border:1px solid var(--border);background:var(--bg);border-radius:999px;display:flex;align-items:center;padding:2px;flex:none}.switch-track i{height:16px;width:16px;border-radius:50%;background:var(--text);display:block}.module-switch[aria-checked=true] .switch-track{background:var(--accent);border-color:var(--accent);justify-content:flex-end}.module-switch[aria-checked=true] .switch-track i{background:var(--on)}.module-switch[aria-checked=true]{border-color:var(--accent)}
+.module-status{min-height:1.4em;font-size:.86em}.module-settings+.settings-form{margin-top:12px}.app button,.app label.check{touch-action:manipulation}
+@media(max-width:350px){.module-switch .timeline-icon{display:none}.module-switches .module-switch{gap:6px}.switch-track{width:32px}}
