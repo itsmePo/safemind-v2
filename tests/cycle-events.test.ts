@@ -41,3 +41,15 @@ it('corrige una toma sin duplicarla ni asignar una hora ficticia',()=>{
  next=saveCycleEvent(next,date,{...initialDraft(),choices:{pill:['Olvidada']}},date);
  expect(next.entries).toHaveLength(1);expect(pillDay(next,date).recorded?.pillTime).toBeUndefined();
 });
+
+it('edita una sola categoría de un evento compuesto sin duplicarlo ni perder campos originales',async()=>{
+ const {draftFromCycle,editCycleEvent}=await import('../src/cycle-events');const day='2026-09-08';
+ const d=saveCycleEvent(emptyData(),day,{...initialDraft(),choices:{mood:['Feliz'],flow:['Manchado'],symptoms:['Cólicos'],discharge:['Acuoso']},notes:'Nota original',pain:'4',clots:true},day);
+ const e=d.entries[0]!;if(e.kind!=='cycle')throw Error('tipo incorrecto');
+ const draft=draftFromCycle(e);
+ const next=editCycleEvent(d,e,day,{...draft,choices:{...draft.choices,flow:['Ligero']}},['flow'],day);
+ expect(next.entries).toHaveLength(1);expect(next.entries[0]).toMatchObject({...e,flow:'Ligero',bleedingAbsent:undefined});
+ const cleared=editCycleEvent(next,next.entries[0] as typeof e,day,{...draft,choices:{...draft.choices,symptoms:[]},pain:''},['symptoms'],day);
+ expect(cleared.entries[0]).toMatchObject({id:e.id,flow:'Ligero',symptoms:[],pain:undefined,notes:'Nota original',discharge:'Acuoso'});
+ expect(()=>editCycleEvent(d,e,'2026-09-09',draft,[],day)).toThrow();
+});

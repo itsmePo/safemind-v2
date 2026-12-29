@@ -66,3 +66,39 @@ export function pillDue(data:Data,now:Date){
  const day=pillDay(data,localDate(now));
  return !day.recorded&&!day.rest&&String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')>=plan.time;
 }
+
+// The existing visual categories are also the editor. Only explicitly changed
+// categories are replaced; imported/older fields and other categories survive.
+export function draftFromCycle(e:CycleEntry):Draft{
+ const choices:Draft['choices']={};
+ if(e.bleedingAbsent)choices.flow=['Sin sangrado'];else if(e.flow&&e.flow!=='Sin especificar')choices.flow=[e.flow];
+ if(e.symptoms?.length)choices.symptoms=e.symptoms;
+ if(e.cycleMood?.length)choices.mood=e.cycleMood;
+ if(e.discharge)choices.discharge=[e.discharge];
+ if(e.pillStatus)choices.pill=[e.pillStatus];
+ if(e.ovulationTest&&e.ovulationTest!=='Sin registrar')choices.ovulation=[e.ovulationTest];
+ const intimacy=[...(e.sexualActivity==='Sí'?['Actividad sexual']:[]),...(e.libido==='Alta'?['Libido alta']:e.libido==='Baja'?['Libido baja']:[])];if(intimacy.length)choices.intimacy=intimacy;
+ return {choices,notes:e.notes,temperature:e.temperature===undefined?'':String(e.temperature),pain:e.pain===undefined?'':String(e.pain),pillTime:e.pillTime??'',medication:e.contraception??'',clots:!!e.coagulos};
+}
+export function editCycleEvent(data:Data,entry:CycleEntry,day:string,draft:Draft,changed:readonly GroupId[],today=localDate()):Data{
+ const e={...entry,date:day},first=(k:GroupId)=>draft.choices[k]?.[0],includes=(k:GroupId,v:string)=>draft.choices[k]?.includes(v);
+ for(const group of changed)switch(group){
+ case 'flow':e.flow=first('flow')==='Sin sangrado'?undefined:first('flow') as CycleEntry['flow'];e.bleedingAbsent=first('flow')==='Sin sangrado'||undefined;e.coagulos=draft.clots||undefined;break;
+ case 'mood':e.cycleMood=draft.choices.mood;break;
+ case 'symptoms':e.symptoms=draft.choices.symptoms;e.pain=draft.pain===''?undefined:Number(draft.pain);break;
+ case 'discharge':e.discharge=first('discharge') as CycleEntry['discharge'];break;
+ case 'pill':e.pillStatus=first('pill') as CycleEntry['pillStatus'];e.pillTime=(e.pillStatus==='Tomada'||e.pillStatus==='Fuera de horario')?draft.pillTime||undefined:undefined;break;
+ case 'intimacy':e.sexualActivity=includes('intimacy','Actividad sexual')?'Sí':entry.sexualActivity==='No'?'No':undefined;e.libido=includes('intimacy','Libido alta')?'Alta':includes('intimacy','Libido baja')?'Baja':undefined;break;
+ case 'ovulation':e.ovulationTest=first('ovulation') as CycleEntry['ovulationTest'];break;
+ case 'other':e.notes=draft.notes;e.temperature=draft.temperature===''?undefined:Number(draft.temperature);e.contraception=draft.medication.trim()||undefined;break;
+ }
+ if(e.pillStatus&&data.entries.some(other=>other.id!==e.id&&other.kind==='cycle'&&other.date===day&&other.pillStatus))throw Error('Ya hay una toma registrada ese día. Corrige esa toma sin duplicarla.');
+ return saveEntry(data,e,today);
+}
+export function cycleEditGroups(e:CycleEntry):GroupId[]{
+ const d=draftFromCycle(e);const groups=Object.keys(d.choices) as GroupId[];
+ if((d.clots||e.flow==='Sin especificar')&&!groups.includes('flow'))groups.push('flow');
+ if(d.pain&&!groups.includes('symptoms'))groups.push('symptoms');
+ if(d.notes||d.temperature||d.medication||!groups.length)groups.push('other');
+ return groups;
+}

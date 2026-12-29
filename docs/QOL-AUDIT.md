@@ -27,3 +27,11 @@ Fecha: 29/12/2026. Alcance: rutas de registro real, calendario general, ciclo me
 
 ## Regla de producto
 No incorporar módulos nuevos hasta cerrar los P0. Separar registro real de planificación; una fecha decidida no se pregunta otra vez. Un guardado confirma la operación real, nunca solo un cambio visual. No modificar datos existentes por aplicar cambios de interfaz.
+
+## T31 — intervención
+- Q07: selector modal sobre la pantalla de origen; las páginas de módulos continúan accesibles desde Inicio y Más.
+- Q08: fecha contextual; campos opcionales plegados; diario sin título obligatorio, descanso en horas/minutos, hábito con estado hecho por defecto (editable), biblioteca compartida de emociones.
+- Q09: edición menstrual por categoría del registro existente, conservando el identificador y los campos de categorías no modificadas. El editor histórico de intervalos se mantiene separado.
+- Q10: inicio y fin del cronómetro sin formulario obligatorio; el registro se puede completar después.
+- Q14 (parcial): se retiran estilos del selector anterior y se compactan cabecera de Inicio, espacios de historial y editores. No es aún una reescritura global de CSS.
+- Q16: pruebas de navegador sobre recorridos completos, persistencia offline y accesibilidad; revisión física de Android/iOS pendiente.

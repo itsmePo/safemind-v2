@@ -14,7 +14,7 @@ test('instala recursos, crea, registra, bloquea y restaura en modo avión',async
   await finishSetup(page,'frase de prueba offline 2026');
   await go(page,'Diario');
   await page.getByRole('button',{name:'Nuevo registro'}).click();
-  await page.getByLabel('Título').fill('Prueba offline');
+  await page.getByText('Detalles opcionales',{exact:true}).click();await page.getByLabel('Título').fill('Prueba offline');
   await page.getByLabel('Notas (opcional)').fill('Texto local');
   await page.getByRole('button',{name:'Guardar',exact:true}).click();
   await expect(page.getByText('Prueba offline')).toBeVisible();

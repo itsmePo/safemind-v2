@@ -23,7 +23,7 @@ test('iPhone: instalación guiada, modo independiente, rotación y registros off
   await expect(page.getByText(/espacio local distinto/)).toBeVisible();
   await page.getByRole('button',{name:'Ocultar instrucciones'}).click();await expect(page.locator('#apple-install-steps')).toHaveCount(0);
   await go(page,'Diario');await page.getByRole('button',{name:'Nuevo registro'}).click();
-  await page.getByLabel('Título',{exact:true}).fill('Registro local iOS');await page.getByRole('button',{name:'Guardar',exact:true}).click();
+  await page.getByText('Detalles opcionales',{exact:true}).click();await page.getByLabel('Título',{exact:true}).fill('Registro local iOS');await page.getByRole('button',{name:'Guardar',exact:true}).click();
   await expect(page.getByText('Registro local iOS',{exact:true})).toBeVisible();
   await page.evaluate(()=>sessionStorage.setItem('test-installed','yes'));
   await context.setOffline(true);await page.reload();

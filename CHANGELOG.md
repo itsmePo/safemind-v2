@@ -52,3 +52,5 @@ El historial de desarrollo anterior se conserva en Git. Mental Health es el proy
 - Registro menstrual de un día por una pulsación, sin pedir inicio/fin ni repetir fecha. Unión de días contiguos anotados.
 - Guardado de eventos y tomas en una acción, error visible y correcciones sin duplicados. El historial conserva la edición de intervalos.
 - Auditoría de experiencia en docs/QOL-AUDIT.md y escenarios de regresión offline.
+
+- T31: registro rápido contextual sin navegar al módulo; editores de diario, descanso, emociones y hábitos simplificados; corrección de eventos menstruales desde las categorías originales; cronómetro de crisis con inicio y finalización directa. Se mantienen los datos y el formato de la bóveda.

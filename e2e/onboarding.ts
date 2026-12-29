@@ -39,7 +39,7 @@ export async function go(page:Page,name:string){
  if(await nav.isVisible()&&!(await page.getByRole('dialog').isVisible())){
   if(['Inicio','Calendario','Registrar','Calma','Más'].includes(name)){await nav.getByRole('button',{name,exact:true}).click();return;}
   if(['Historial','Resumen','Ajustes','Mi apoyo'].includes(name)){await nav.getByRole('button',{name:'Más',exact:true}).click();}
-  else if(['Emociones','Crisis','Diario','Ciclo menstrual','Descanso','Hábitos'].includes(name)){await nav.getByRole('button',{name:'Registrar',exact:true}).click();}
+  else if(['Emociones','Crisis','Diario','Ciclo menstrual','Descanso','Hábitos'].includes(name)){await nav.getByRole('button',{name:'Más',exact:true}).click();}
  }
  await page.getByRole('button',{name,exact:true}).click();
 }
