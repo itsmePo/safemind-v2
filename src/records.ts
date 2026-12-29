@@ -45,7 +45,7 @@ export function finishCrisis(data:Data,fields:{title:string;notes:string;intensi
   if(!data.activeCrisis)throw Error('No hay cronómetro activo.');
   const a=data.activeCrisis,seconds=elapsedSeconds(a.startedAt,now);
   const entry:Entry={...fields,id:a.id,kind:'crisis',date:a.date,createdAt:a.startedAt,durationSeconds:seconds,duration:Math.round(seconds/60)};
-  const {activeCrisis:_,...rest}=saveEntry(data,entry);
+  const {activeCrisis:_,...rest}=saveEntry(data,entry,localDate(now));
   return dataSchema.parse(rest);
 }
 export function cancelCrisis(data:Data):Data {const {activeCrisis:_,...rest}=data;return dataSchema.parse(rest);}

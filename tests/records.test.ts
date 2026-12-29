@@ -12,7 +12,7 @@ describe('calendario y filtros',()=>{
   expect(shiftDate('2024-02-28',1)).toBe('2024-02-29');expect(intervalDays('2026-03-28','2026-03-30')).toBe(3);expect(()=>dateFrom('2026-02-31')).toThrow();expect(()=>dateFrom('')).toThrow();
  });
  it('filtra fechas inclusivas y módulos; rechaza intervalos invertidos',()=>{
-  let d=emptyData();d=saveEntry(d,record('journal','2026-12-01'));d=saveEntry(d,record('cycle'));d=saveEntry(d,record('journal','2026-12-31'));d=saveEntry(d,record('journal','2027-01-01'));
+  let d=emptyData();d=saveEntry(d,record('journal','2026-12-01'));d=saveEntry(d,record('cycle'));d=saveEntry(d,record('journal','2026-12-31'),'2027-01-01');d=saveEntry(d,record('journal','2027-01-01'),'2027-01-01');
   expect(selectEntries(d,'2026-12-01','2026-12-31',['journal']).map(x=>x.date)).toEqual(['2026-12-01','2026-12-31']);expect(selectEntries(d,'2026-12-01','2026-12-31',[])).toEqual([]);
   expect(()=>selectEntries(d,'2026-12-31','2026-12-01',['cycle'])).toThrow();
  });

@@ -475,3 +475,21 @@ header,main{padding-left:max(var(--edge),env(safe-area-inset-left,0px));padding-
 /* Tapping a character is not a button press that shrinks the artwork. */
 .app .hero-companion:not(:disabled):active,.app .companion-touch:not(:disabled):active{transform:none;box-shadow:none}
 .app .hero-companion:not(:disabled):hover,.app .companion-touch:not(:disabled):hover{background:transparent}
+/* QOL: dates and menstrual events are a single, contextual action. */
+.calendar-day[data-future=true]:not([data-cycle]):not([aria-pressed=true]){background:transparent;color:var(--text);border-color:transparent;font-weight:400}
+.cycle-period-nav{margin-top:16px}.cycle-today-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}.cycle-today-row button{min-height:44px;padding:5px 14px}.cycle-today-row small{font-size:.8em;text-align:right}
+.cycle-panel .calendar-grid{gap:3px;padding:5px}.cycle-panel .calendar-day{min-height:44px;padding:4px 0;gap:0;min-width:0}
+.cycle-panel>.cycle-full{width:100%;margin:8px 0 12px}.cycle-future-note{padding:10px 12px;border-radius:var(--control-radius);background:var(--tint);font-size:.88em;margin:8px 0}.cycle-future-note p{margin:5px 0 0}
+.cycle-quick-dialog{padding:14px;max-width:calc(100% - 24px);scrollbar-width:thin;scrollbar-color:var(--border) var(--bg)}
+.cycle-quick-dialog .cycle-dialog-head{border-bottom:1px solid var(--soft-border);padding-bottom:7px}.cycle-quick-dialog .cycle-dialog-head h2{text-align:left;font-size:1.28em}.cycle-quick-dialog .cycle-dialog-head button{min-width:44px;min-height:44px;padding:0;border:0;background:transparent;font-size:1.5em}
+.cycle-dialog-date{font-size:.86em;margin:8px 0 12px}.cycle-dialog-date::first-letter{text-transform:uppercase}
+.cycle-quick-dialog .cycle-event-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.cycle-quick-dialog .cycle-event-grid button{min-width:0;min-height:78px;font-size:.86em;line-height:1.25;padding:7px 4px;overflow-wrap:normal;word-break:normal}.cycle-quick-dialog .cycle-event-grid small{font-size:.81em}
+.cycle-quick-dialog .cycle-option-grid{gap:7px}.cycle-quick-dialog .cycle-option-grid button{min-height:50px;padding:8px 5px}
+.cycle-quick-dialog .cycle-option-grid button[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 2px var(--accent)}
+.cycle-quick-dialog .cycle-dialog-actions{display:grid;gap:6px;margin-top:12px}.cycle-quick-dialog .cycle-dialog-actions button{width:100%;min-height:48px}.cycle-quick-dialog .cycle-dialog-actions button:not(.primary){background:transparent}
+.cycle-quick-dialog details summary{font-size:.85em;border-top:1px solid var(--soft-border)}
+.cycle-existing,.cycle-save-error{font-size:.86em;padding:9px 10px;background:var(--tint);border-radius:var(--control-radius);margin:7px 0}.cycle-save-error{border:1px solid var(--border)}
+.cycle-logged-event{border-bottom:1px solid var(--soft-border);padding:10px 0;overflow-wrap:anywhere}.cycle-logged-event p{margin:3px 0}.cycle-day-list{margin:5px 0}
+.period-history-section{border-top:1px solid var(--soft-border);padding-top:12px;margin:14px 0}
+.app[data-low=true] .cycle-quick-dialog .cycle-event-grid,.app[data-size=xlarge] .cycle-quick-dialog .cycle-event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:350px){.cycle-quick-dialog .cycle-event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

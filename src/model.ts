@@ -68,8 +68,9 @@ export function emptyData(): Data {
 export function localDate(now = new Date()): string {
   return [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
 }
-export function saveEntry(d:Data, entry:Entry):Data {
+export function saveEntry(d:Data, entry:Entry, today=localDate()):Data {
   const value=entrySchema.parse(entry);
+  if(value.date>today)throw Error("No puedes registrar algo que todavía no ha ocurrido.");
   return dataSchema.parse({...d,entries:[...d.entries.filter(e=>e.id!==value.id),value]});
 }
 export function removeEntry(d:Data,id:string):Data {return dataSchema.parse({...d,entries:d.entries.filter(e=>e.id!==id)});}

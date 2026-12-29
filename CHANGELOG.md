@@ -46,3 +46,9 @@ El historial de desarrollo anterior se conserva en Git. Mental Health es el proy
 - Diseño común de Inicio, módulos, historial, Calma y ciclo, con variantes de baja estimulación.
 - Anclaje de las expresiones de los nueve companions y ajuste del ancho de ánimo y desplazamiento en escritorio.
 - Pruebas de registros fechados sin conexión, accesibilidad y capturas reales; sin migraciones de datos.
+
+### T30 — Correcciones prioritarias de uso
+- Fechas futuras consultables, pero no permiten crear registros reales; validación también en el modelo.
+- Registro menstrual de un día por una pulsación, sin pedir inicio/fin ni repetir fecha. Unión de días contiguos anotados.
+- Guardado de eventos y tomas en una acción, error visible y correcciones sin duplicados. El historial conserva la edición de intervalos.
+- Auditoría de experiencia en docs/QOL-AUDIT.md y escenarios de regresión offline.

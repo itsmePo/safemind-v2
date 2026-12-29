@@ -1,6 +1,6 @@
 import {it,expect} from 'vitest';
 import {emptyData} from '../src/model';
-import {initialDraft,saveCycleEvent,pillDay,pillDue} from '../src/cycle-events';
+import {initialDraft,saveCycleEvent,pillDay,pillDue,markMenstrualDay} from '../src/cycle-events';
 import {cycleOverview} from '../src/cycle';
 it('registra menstruación real, emociones y sangrado por separado sin perder otros registros',()=>{
  const date='2026-12-29';let d=emptyData();
@@ -17,4 +17,27 @@ it('mantiene una toma diaria editable, pauta opcional y no predice con anticonce
  let next=saveCycleEvent(d,date,{...initialDraft(),choices:{pill:['Tomada']},pillTime:'20:15'},date);expect(pillDay(next,date).recorded).toMatchObject({pillStatus:'Tomada',pillTime:'20:15'});expect(pillDue(next,new Date(2026,11,29,21))).toBe(false);expect(pillDay(next,'2027-01-01').rest).toBe(true);
  next=saveCycleEvent(next,date,{...initialDraft(),choices:{pill:['Fuera de horario']},pillTime:'21:00'},date);expect(next.entries).toHaveLength(1);expect(pillDay(next,date).recorded?.pillStatus).toBe('Fuera de horario');
  expect(cycleOverview(next,date).range).toBeNull();next.prefs.cycleMode='sop';next.prefs.pillPlan!.enabled=false;expect(cycleOverview(next,date).range).toBeNull();
+});
+
+it('marca exactamente un día, une días contiguos sin inventar huecos y conserva las notas',()=>{
+ const today='2026-09-12',d=emptyData();
+ let next=markMenstrualDay(d,'2026-09-08',today);
+ expect(next.periods).toHaveLength(1);expect(next.periods?.[0]).toMatchObject({start:'2026-09-08',end:'2026-09-08'});
+ next={...next,periods:[{...next.periods![0]!,notes:'Primera nota'}]};
+ next=markMenstrualDay(next,'2026-09-10',today);
+ expect(next.periods).toHaveLength(2); // El 9 no se presupone.
+ next={...next,periods:next.periods!.map(p=>p.start==='2026-09-10'?{...p,notes:'Segunda nota'}:p)};
+ next=markMenstrualDay(next,'2026-09-09',today);
+ expect(next.periods).toHaveLength(1);expect(next.periods?.[0]).toMatchObject({start:'2026-09-08',end:'2026-09-10',notes:'Primera nota\n\nSegunda nota'});
+ expect(markMenstrualDay(next,'2026-09-09',today)).toEqual(next);
+ expect(()=>markMenstrualDay(next,'2026-09-13',today)).toThrow();
+ expect(()=>saveCycleEvent(next,'2026-09-13',{...initialDraft(),choices:{pill:['Tomada']}},today)).toThrow();
+});
+it('corrige una toma sin duplicarla ni asignar una hora ficticia',()=>{
+ const date='2026-09-08',d=emptyData();
+ let next=saveCycleEvent(d,date,{...initialDraft(),choices:{pill:['Tomada']},pillTime:'07:15'},date);
+ next=saveCycleEvent(next,date,{...initialDraft(),choices:{pill:['Tomada']}},date);
+ expect(next.entries).toHaveLength(1);expect(pillDay(next,date).recorded?.pillTime).toBe('07:15');
+ next=saveCycleEvent(next,date,{...initialDraft(),choices:{pill:['Olvidada']}},date);
+ expect(next.entries).toHaveLength(1);expect(pillDay(next,date).recorded?.pillTime).toBeUndefined();
 });

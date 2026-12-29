@@ -1,0 +1,27 @@
+import {test,expect} from '@playwright/test';
+import {beginSetup,finishSetup,go} from './onboarding';
+import {localDate} from '../src/model';
+import {shiftDay} from '../src/cycle';
+import AxeBuilder from '@axe-core/playwright';
+test('QOL: futuro solo lectura, menstruación por día y toma guardada en una sola acción offline',async({page,context},info)=>{
+ test.setTimeout(90000);await page.setViewportSize({width:390,height:844});await page.goto('/');await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.reload();await context.setOffline(true);await page.reload();
+ await beginSetup(page);for(const n of ['Ciclo menstrual','Diario'])await page.getByRole('button',{name:n,exact:true}).click();await finishSetup(page,'qol fecha prueba local');
+ const today=localDate(),monthBefore=new Date(today+'T12:00:00');monthBefore.setDate(1);monthBefore.setMonth(monthBefore.getMonth()-1);
+ const past=localDate(monthBefore).slice(0,7)+'-08',pastNext=shiftDay(past,1);
+ const shot=async(name:string)=>{expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);await page.screenshot({path:info.outputPath(name+'.png'),fullPage:true});};
+ const cell=(date:string)=>page.getByLabel('Calendario menstrual').getByRole('button',{name:new RegExp('^'+new Date(date+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'}))}).first();
+ await go(page,'Ciclo menstrual');await page.getByRole('button',{name:'Mes menstrual siguiente'}).click();await expect(page.getByRole('button',{name:'Registrar evento',exact:true})).toHaveCount(0);
+ await page.getByLabel('Calendario menstrual').locator('button[data-future=true]:not(.outside)').first().click();await expect(page.getByRole('dialog')).toBeVisible();await expect(page.getByRole('dialog').getByRole('button',{name:/Añadir evento|Marcar menstruación|Guardar/})).toHaveCount(0);await shot('01-futuro');await page.getByRole('button',{name:'Cerrar registro menstrual'}).click();
+ await page.getByRole('button',{name:'Hoy',exact:true}).click();await page.getByRole('button',{name:'Mes menstrual anterior'}).click();
+ await cell(past).click();await expect(page.getByRole('dialog')).toHaveAttribute('data-day',past);await page.getByRole('button',{name:'Añadir evento',exact:true}).click();await expect(page.getByRole('dialog').locator('input[type=date]')).toHaveCount(0);await shot('02-eventos');
+ await page.getByRole('dialog').getByRole('button',{name:'Marcar menstruación',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);await expect(cell(past)).toHaveAttribute('data-cycle','period');
+ await cell(pastNext).click();await page.getByRole('dialog').getByRole('button',{name:'Marcar menstruación',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);await expect(cell(pastNext)).toHaveAttribute('data-cycle','period');
+ // The bottom action keeps the selected day, even while looking at a previous month.
+ await page.getByRole('button',{name:'Registrar evento',exact:true}).click();await expect(page.getByRole('dialog')).toHaveAttribute('data-day',pastNext);await page.getByRole('dialog').getByRole('button',{name:'Anticonceptivo',exact:true}).click();await page.getByRole('button',{name:'Tomada',exact:true}).click();await shot('03-anticonceptivo');await page.getByRole('button',{name:'Guardar registro',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);
+ await cell(pastNext).click();await expect(page.getByRole('dialog').getByText('Anticonceptivo: Tomada',{exact:true})).toBeVisible();await expect(page.getByRole('dialog').getByText('Menstruación registrada',{exact:true})).toBeVisible();await shot('04-dia-guardado');await page.getByRole('button',{name:'Cerrar registro menstrual'}).click();
+ await page.getByText('Historial de periodos',{exact:true}).click();await expect(page.getByText('Duración registrada: 2 días',{exact:true})).toBeVisible();
+ await go(page,'Calendario');await page.getByRole('button',{name:'Periodo siguiente'}).click();await expect(page.getByRole('button',{name:'Registrar evento',exact:true})).toHaveCount(0);await page.locator('.calendar-day[data-future=true]:not(.outside)').first().click();await expect(page.getByRole('dialog').getByRole('button',{name:'Añadir evento'})).toHaveCount(0);await page.getByRole('button',{name:'Cerrar ventana'}).click();
+ await go(page,'Diario');await page.getByRole('button',{name:'Nuevo registro'}).click();await page.getByLabel('Fecha').fill(shiftDay(today,1));await expect(page.getByRole('button',{name:'Guardar',exact:true})).toBeDisabled();await page.getByLabel('Fecha').fill(today);await page.getByLabel('Notas (opcional)').fill('Nota real');await page.getByRole('button',{name:'Guardar',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);
+ await page.reload();await page.getByLabel('Frase de acceso',{exact:true}).fill('qol fecha prueba local');await page.getByRole('button',{name:'Abrir',exact:true}).click();await go(page,'Ciclo menstrual');await page.getByRole('button',{name:'Mes menstrual anterior'}).click();await cell(pastNext).click();await expect(page.getByRole('dialog').getByText('Anticonceptivo: Tomada',{exact:true})).toBeVisible();
+ const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();expect(audit.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
+});
