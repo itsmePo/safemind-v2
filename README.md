@@ -116,6 +116,6 @@ El proyecto original, [Mental Health](https://github.com/itsmePo/Mental-Health),
 
 Desde **Más → Mis datos** puedes comprobar la situación del almacenamiento, revisar qué se guarda y acceder a las copias y exportaciones. Verifica una copia cifrada sin restaurarla. Un recordatorio genérico de calendario es opcional: solo se exporta la hora elegida, no los datos de salud, y su entrega depende de tu calendario.
 
-Los companions incluyen personalidades y diálogos locales, mensajes contextuales opcionales, estados visuales suaves y pequeños secretos voluntarios. No hay rachas ni necesidad de interactuar. Las ilustraciones originales se conservan.
+Los companions incluyen personalidades y diálogos locales, mensajes contextuales opcionales, estados visuales suaves y pequeños secretos voluntarios. No hay rachas ni necesidad de interactuar. Las ilustraciones originales se conservan y se amplían con siete expresiones por personaje (63 en total), almacenadas localmente.
 
 Si una instalación muestra una portada antigua, abre Kodama con conexión y cierra todas sus pestañas y ventanas; vuelve a abrirla. **No borres los datos del sitio.** Ajustes permite comprobar actualizaciones e identificar la compilación.

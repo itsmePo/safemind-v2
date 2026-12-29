@@ -25,16 +25,40 @@ const endings:Record<Context,string[]> = {
  affection:['Gracias por el saludo.','No tienes que repetirlo.','Una pausa compartida es suficiente.','Puedes dejarme descansar aquí.','Qué detalle más pequeño y bonito.','No se necesita nada a cambio.','Puedes seguir con tu día.','Puedes quedarte un ratito si te apetece.','A veces basta con un gesto.','No hay puntos ni recompensas que conseguir.'],
  calm:['Podemos quedarnos sin hacer ningún ejercicio.','Tú decides si abres el espacio de calma.','No hay que respirar de una manera concreta.','Puedes elegir algo que no te incomode.','Si prefieres dejar el móvil, está bien.','No voy a pedirte que expliques nada.','Puedes cerrar la ventana en cualquier momento.','No hace falta sentirte mejor para terminar.','Tienes tus contactos de confianza si los necesitas.','No hay que seguir ninguna instrucción ahora.']
 };
+const quietVariations:Record<CharacterId,string[]> = {
+ nox:['Me tumbo a cierta distancia','Enrosco mi cola','Te dejo el sitio más cómodo','Me puedo quedar sin maullar'],
+ momo:['Dejo el bambú a un lado','Me acomodo sin hacer ruido','Pongo mis patitas sobre la tierra','Me siento a una distancia cómoda'],
+ boo:['Dejo de revolotear','Hago una pausa en el aire','Me quedo cerquita del suelo','Me asomo con mucho cuidado'],
+ musgo:['Apoyo mis patas en la tierra','Busco un poquito de sombra','Dejo que mis hojas reposen','Saco mi cabecita poco a poco'],
+ luna:['Cierro mis alas un momento','Me quedo a la sombra','Apoyo mis antenitas','Dejo que se apaguen las luces'],
+ pipo:['Pliego mis alas','Me quedo sin cantar','Acomodo mis plumitas','Busco una rama tranquila'],
+ koda:['Me siento entre las raíces','Recojo mis hojitas','Dejo un espacio en el claro','Escucho el bosque sin moverme'],
+ ryu:['Dejo reposar mi cola','Bajo de las nubes despacio','Me enrosco en un rincón','Guardo mis bigotes al viento'],
+ nami:['Nado en un círculo pequeño','Me acerco al remanso','Dejo pasar una onda','Me quedo cerca de una piedra']
+};
 export const contexts=Object.keys(endings) as Context[];
-export const dialogueLibrary=Object.fromEntries(Object.entries(voices).map(([id,starts])=>[id,Object.fromEntries(contexts.map((context,i)=>[context,endings[context].map(ending=>starts[i]+'. '+ending)]))])) as Record<CharacterId,Record<Context,string[]>>;
+export const dialogueLibrary=Object.fromEntries(Object.entries(voices).map(([id,starts])=>[id,Object.fromEntries(contexts.map((context,i)=>[context,endings[context].map((ending,j)=>(j%3===0?starts[i]:quietVariations[id as CharacterId][(j+i)%4])+'. '+ending)]))])) as Record<CharacterId,Record<Context,string[]>>;
 export function moodToday(data:Data|undefined,now:Date){return data?.entries.filter(e=>e.kind==='mood'&&e.date===localDate(now)).sort((a,b)=>b.createdAt.localeCompare(a.createdAt))[0];}
 export function companionContext(data:Data|undefined,now:Date,crisis=false,manual=false):Context{
  if(crisis||data?.activeCrisis)return 'calm';
  const mood=moodToday(data,now);
  if(mood?.kind==='mood'&&mood.rating&&mood.rating<=2)return mood.rating===1?'distress':'low';
- if(!data?.prefs.privateHome&&data?.prefs.companionTalk==='contextual'&&mood?.kind==='mood'&&mood.rating)return (['distress','low','neutral','good','great'] as Context[])[mood.rating-1]!;
+ if(!data?.prefs.privateHome&&(data?.prefs.companionTalk==='contextual'||manual)&&mood?.kind==='mood'&&mood.rating)return (['distress','low','neutral','good','great'] as Context[])[mood.rating-1]!;
  if(manual)return 'affection';
  return now.getHours()<12?'morning':now.getHours()<20?'afternoon':'night';
 }
 export function expressionFor(c:Context):Expression{return ({distress:'still',low:'soft',neutral:'curious',good:'happy',great:'happy',morning:'rest',afternoon:'curious',night:'sleepy',affection:'affection',calm:'still'} as const)[c];}
 export function dialogue(id:CharacterId,context:Context,now:Date,step=0){const day=now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate();return dialogueLibrary[id][context][(day+step)%10]!;}
+
+export function emotionCue(data:Data|undefined,now:Date):string|undefined{
+ if(data?.prefs.privateHome||data?.prefs.lowStim)return;
+ const mood=moodToday(data,now);
+ if(!mood||mood.kind!=='mood')return;
+ const label=mood.title.toLowerCase();
+ if(/ansie|inquietud|preocupación/.test(label))return 'No necesitas resolver ahora todo lo que te preocupa.';
+ if(/triste|desánimo/.test(label))return 'No hace falta que busques un lado positivo.';
+ if(/cansancio|agotamiento/.test(label))return 'Puedes elegir un momento de descanso sin justificarlo.';
+ if(/enfado|frustración/.test(label))return 'Puedes darte espacio antes de hacer cualquier cosa.';
+ if(/alegría|felicidad|ilusión/.test(label))return 'Puedes disfrutarlo sin tener que hacer nada más.';
+ if(/indiferencia|desconexión/.test(label))return 'No hace falta forzar una emoción ni encontrarle una explicación.';
+}

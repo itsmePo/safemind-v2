@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {companionContext,dialogue,expressionFor,type Expression} from './companion-dialogue';
+import {companionContext,dialogue,emotionCue,expressionFor,type Expression} from './companion-dialogue';
 import {companionIds,type CompanionId,type Data} from './model';
 type Character={name:string;species:string;personality:string;greeting:string;replies:[string,string,string]};
 export const characters:Record<Exclude<CompanionId,'none'>,Character>={
@@ -16,8 +16,15 @@ export const characters:Record<Exclude<CompanionId,'none'>,Character>={
 export function companionName(id:CompanionId){return id==='none'?'Ayuda':characters[id].name;}
 const accessories={none:'Sin accesorio',leaf:'Hoja',star:'Estrella',flower:'Flor'} as const;
 const symbols={none:'',leaf:'🍃',star:'✦',flower:'✿'} as const;
-export function Avatar({id,accessory='none',motion=false,expression='rest'}:{id:Exclude<CompanionId,'none'>;accessory?:keyof typeof accessories;motion?:boolean;expression?:Expression}){
- return <span className={'avatar'+(motion?' avatar-motion':'')} data-character={id} data-expression={expression} aria-hidden="true"><img src={import.meta.env.BASE_URL+'companions/'+id+'.webp'} alt="" width="240" height="240" draggable={false}/></span>;
+const spriteSheets=[['nox','momo','boo'],['musgo','luna','pipo'],['koda','ryu','nami']] as const;
+const spriteNames=['glade','grove','forest'] as const;
+const expressions=['rest','soft','curious','happy','sleepy','affection','still'] as const;
+export function Avatar({id,motion=false,expression}:{id:Exclude<CompanionId,'none'>;accessory?:keyof typeof accessories;motion?:boolean;expression?:Expression}){
+ const sheet=spriteSheets.findIndex(group=>(group as readonly string[]).includes(id));
+ const row=(spriteSheets[sheet] as readonly string[]).indexOf(id);
+ const column=expression?expressions.indexOf(expression):0;
+ const sprite=expression!==undefined;
+ return <span className={'avatar'+(motion?' avatar-motion':'')} data-character={id} data-expression={expression??'rest'} aria-hidden="true">{sprite?<span className="expression-sprite" data-sprite={spriteNames[sheet]} style={{backgroundImage:'url('+import.meta.env.BASE_URL+'expressions/'+spriteNames[sheet]+'.webp)',backgroundSize:'700% 300%',backgroundPosition:(column*100/6)+'% '+(row*50)+'%'}}/>:<img src={import.meta.env.BASE_URL+'companions/'+id+'.webp'} alt="" width="240" height="240" draggable={false}/>}</span>;
 }
 export function CompanionPreferences({prefs}:{prefs:Data['prefs']}){
  const [chosen,setChosen]=useState(prefs.companion);
@@ -38,5 +45,6 @@ export function CompanionMoment({id,prefs,data,now=new Date(),crisis=false}:{id:
  const protective=['distress','low','calm'].includes(context);
  const legacy=prefs.companionTalk===undefined||prefs.companionTalk==='manual';
  const message=protective?dialogue(id,context,now,Math.max(step,0)):step<0&&legacy?character.greeting:step>=0&&legacy&&step<3?character.replies[step]:dialogue(id,context,now,Math.max(step,0));
- return <div className="companion-moment"><Avatar key={step} id={id} expression={expressionFor(context)} motion={!!prefs.companionMotion&&step>=0&&!protective}/><div><strong>{character.name} · {character.species}</strong><p role="status">{message}</p></div><button type="button" onClick={()=>setStep(v=>v+1)}>Dar cariño a {character.name} (opcional)</button></div>;
+ const cue=!crisis&&!data?.activeCrisis&&(prefs.companionTalk==='contextual'||step>=0)&&step===0?emotionCue(data,now):undefined;
+ return <div className="companion-moment"><Avatar key={step} id={id} expression={step>=0&&!protective?'affection':expressionFor(context)} motion={!!prefs.companionMotion&&step>=0&&!protective}/><div><strong>{character.name} · {character.species}</strong><p role="status">{cue??message}</p></div><button type="button" onClick={()=>setStep(v=>v+1)}>Dar cariño a {character.name} (opcional)</button></div>;
 }

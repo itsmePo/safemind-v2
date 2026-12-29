@@ -20,6 +20,7 @@ import {AppearanceControls} from './appearance-controls';
 import {ProfileSettings} from './profile';
 import {Home,Icon,DailyMood} from './home';
 import {ModuleOverview,DataCenter} from './module-overviews';
+import {companionContext,expressionFor} from './companion-dialogue';
 import {useForestSecret} from './forest-secrets';
 import './style.css';
 
@@ -115,7 +116,7 @@ function App(){
  </>}
  </>}
  </main>
- <button ref={helpTrigger} className={'help'+(companion?' help-companion':'')} aria-label={companion?'Abrir ayuda — '+companionName(companion):'Abrir ayuda'} aria-haspopup="dialog" aria-expanded={help} onClick={()=>setHelp(v=>!v)}>{companion&&<Avatar id={companion}/>}<span>{companion&&page!=='home'?companionName(companion):'Ayuda'}</span></button>
+ <button ref={helpTrigger} className={'help'+(companion?' help-companion':'')} aria-label={companion?'Abrir ayuda — '+companionName(companion):'Abrir ayuda'} aria-haspopup="dialog" aria-expanded={help} onClick={()=>setHelp(v=>!v)}>{companion&&<Avatar id={companion} expression={d?.prefs.companionTalk==='contextual'&&!d.prefs.privateHome?expressionFor(companionContext(d,now,page==='crisis')):undefined}/>}<span>{companion&&page!=='home'?companionName(companion):'Ayuda'}</span></button>
  {help&&<dialog ref={helpRef} aria-labelledby="help-title" className="help-panel" onCancel={e=>{e.preventDefault();setHelp(false);}}><button className="close" onClick={()=>setHelp(false)} aria-label="Cerrar ayuda">×</button><h2 id="help-title">¿Qué necesitas ahora?</h2>
  <p>Si necesitas asistencia inmediata o estás en peligro, contacta con los servicios de emergencia de tu zona.</p>
  {!session&&<button onClick={()=>{navigate('calm');setHelp(false);}}>Espacio de calma</button>}

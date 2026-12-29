@@ -26,6 +26,6 @@ El historial de desarrollo anterior se conserva en Git. Mental Health es el proy
 ### Actualización de bienestar y continuidad
 - Portadas compactas de módulos, registro rápido de emociones y acceso central a Mis datos.
 - Comprobación de copias cifradas sin sobrescribir datos; recordatorio genérico exportable al calendario.
-- Nueve personalidades, 900 combinaciones locales de diálogo, siete estados visuales basados en las ilustraciones existentes y sorpresas opcionales.
+- Nueve personalidades, 900 combinaciones locales de diálogo, 63 expresiones ilustradas originales (siete por personaje) y sorpresas opcionales.
 - Comprobación de actualizaciones al abrir o recuperar el foco; activación explícita desde la bienvenida cuando no hay otras ventanas.
 - Verificación de portada limpia en Android emulado y comprobación de la compilación publicada.
