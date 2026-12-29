@@ -7,10 +7,10 @@ test('Android limpio: bienvenida sin versiones, módulo rápido y centro de dato
  await context.setOffline(true);
  await page.getByRole('button',{name:'Empezar directamente'}).click();
  await page.getByRole('button',{name:'Registrar',exact:true}).click();
- await page.getByRole('button',{name:'Emociones',exact:true}).click();
+ await page.getByRole('dialog').getByRole('button',{name:'Emociones',exact:true}).click();
  await expect(page.getByRole('dialog',{name:'¿Cómo te sentías?'})).toBeVisible();
- await page.getByRole('button',{name:'Bien',exact:true}).click();
- await page.getByRole('button',{name:'Alegría',exact:true}).click();
+ await page.getByRole('dialog').getByRole('button',{name:'Bien',exact:true}).click();
+ await page.getByRole('dialog').getByRole('button',{name:'Alegría',exact:true}).click();
  await page.getByRole('dialog').getByRole('button',{name:'Guardar',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);await expect(page.getByText('Alegría',{exact:true}).first()).toBeVisible();
  await page.getByRole('button',{name:'Más',exact:true}).click();
  await page.getByRole('button',{name:'Mis datos',exact:false}).click();
