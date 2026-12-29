@@ -12,7 +12,7 @@ test('móvil offline: calma, ciclos, preferencias, baja estimulación, cambio de
  const help=page.getByRole('button',{name:'Abrir ayuda'});await help.click();await expect(page.getByRole('dialog',{name:'¿Qué necesitas ahora?'})).toBeVisible();await audit();await page.keyboard.press('Escape');await expect(help).toBeFocused();
  await help.click();await page.getByRole('button',{name:'Espacio de calma',exact:true}).click();
  await page.getByRole('button',{name:'Respiración suave',exact:true}).click();await expect(page.getByText('Deja entrar el aire a tu ritmo')).toBeVisible();await page.getByRole('button',{name:'Siguiente indicación'}).click();await expect(page.getByText('Deja salir el aire a tu ritmo')).toBeVisible();
- await page.getByRole('button',{name:'Anclaje sensorial',exact:true}).click();await page.getByRole('button',{name:'Siguiente o saltar'}).click();await expect(page.getByRole('heading',{name:'Sentir'})).toBeVisible();await page.getByRole('button',{name:'Salir del ejercicio'}).click();await audit();
+ await page.getByRole('button',{name:/Volver a ejercicios/}).click();await page.getByRole('button',{name:'Anclaje sensorial',exact:true}).click();await page.getByRole('button',{name:'Siguiente o saltar'}).click();await expect(page.getByRole('heading',{name:'Sentir'})).toBeVisible();await page.getByRole('button',{name:'Salir del ejercicio'}).click();await audit();
  await page.getByRole('button',{name:'Volver al acceso'}).click();await beginSetup(page);await modulesStep(page);
  for(const n of ['Emociones','Diario','Ciclo menstrual','Crisis'])await page.getByRole('button',{name:n,exact:true}).click();
  await finishSetup(page,phrase);await go(page,'Ajustes');
