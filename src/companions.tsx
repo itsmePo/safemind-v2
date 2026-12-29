@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import {companionContext,dialogue,expressionFor,type Expression} from './companion-dialogue';
 import {companionIds,type CompanionId,type Data} from './model';
 type Character={name:string;species:string;personality:string;greeting:string;replies:[string,string,string]};
 export const characters:Record<Exclude<CompanionId,'none'>,Character>={
@@ -15,8 +16,8 @@ export const characters:Record<Exclude<CompanionId,'none'>,Character>={
 export function companionName(id:CompanionId){return id==='none'?'Ayuda':characters[id].name;}
 const accessories={none:'Sin accesorio',leaf:'Hoja',star:'Estrella',flower:'Flor'} as const;
 const symbols={none:'',leaf:'🍃',star:'✦',flower:'✿'} as const;
-export function Avatar({id,accessory='none',motion=false}:{id:Exclude<CompanionId,'none'>;accessory?:keyof typeof accessories;motion?:boolean}){
- return <span className={'avatar'+(motion?' avatar-motion':'')} aria-hidden="true"><img src={import.meta.env.BASE_URL+'companions/'+id+'.webp'} alt="" width="240" height="240" draggable={false}/></span>;
+export function Avatar({id,accessory='none',motion=false,expression='rest'}:{id:Exclude<CompanionId,'none'>;accessory?:keyof typeof accessories;motion?:boolean;expression?:Expression}){
+ return <span className={'avatar'+(motion?' avatar-motion':'')} data-character={id} data-expression={expression} aria-hidden="true"><img src={import.meta.env.BASE_URL+'companions/'+id+'.webp'} alt="" width="240" height="240" draggable={false}/></span>;
 }
 export function CompanionPreferences({prefs}:{prefs:Data['prefs']}){
  const [chosen,setChosen]=useState(prefs.companion);
@@ -26,10 +27,16 @@ export function CompanionPreferences({prefs}:{prefs:Data['prefs']}){
  <label htmlFor="companion-position">Posición de ayuda</label><select id="companion-position" name="companionPosition" defaultValue={prefs.companionPosition??'right'}><option value="right">Abajo a la derecha</option><option value="left">Abajo a la izquierda</option></select>
  <label htmlFor="companion-size">Tamaño del companion</label><select id="companion-size" name="companionSize" defaultValue={prefs.companionSize??'normal'}><option value="small">Pequeño</option><option value="normal">Normal</option><option value="large">Grande</option></select>
  <label className="check"><input type="checkbox" name="companionMotion" defaultChecked={prefs.companionMotion??false}/>Animaciones suaves (opcionales)</label>
+ <label>Mensajes del companion<select name="companionTalk" defaultValue={prefs.companionTalk??'manual'}><option value="manual">Solo al pulsar</option><option value="daily">Saludo según la hora</option><option value="contextual">Según mi ánimo registrado y la hora</option></select></label>
+ <label className="check"><input type="checkbox" name="easterEggs" defaultChecked={prefs.easterEggs??false}/>Pequeñas sorpresas del bosque (opcional)</label>
+ <details><summary>Cumpleaños opcional (solo día y mes)</summary><label>Mes<input type="number" name="birthdayMonth" min="1" max="12" defaultValue={prefs.birthdayMonth}/></label><label>Día<input type="number" name="birthdayDay" min="1" max="31" defaultValue={prefs.birthdayDay}/></label></details>
  <p><small>La baja estimulación oculta las ilustraciones y animaciones.</small></p></fieldset>;
 }
-export function CompanionMoment({id,prefs}:{id:Exclude<CompanionId,'none'>;prefs:Data['prefs']}){
+export function CompanionMoment({id,prefs,data,now=new Date(),crisis=false}:{id:Exclude<CompanionId,'none'>;prefs:Data['prefs'];data?:Data;now?:Date;crisis?:boolean}){
  const [step,setStep]=useState(-1);
- const character=characters[id];
- return <div className="companion-moment"><Avatar key={step} id={id} motion={prefs.companionMotion&&step>=0}/><div><strong>{character.name} · {character.species}</strong><p role="status">{step<0?character.greeting:character.replies[step%3]}</p></div><button type="button" onClick={()=>setStep(v=>v+1)}>Dar cariño a {character.name} (opcional)</button></div>;
+ const character=characters[id],context=companionContext(data,now,crisis,step>=0);
+ const protective=['distress','low','calm'].includes(context);
+ const legacy=prefs.companionTalk===undefined||prefs.companionTalk==='manual';
+ const message=protective?dialogue(id,context,now,Math.max(step,0)):step<0&&legacy?character.greeting:step>=0&&legacy&&step<3?character.replies[step]:dialogue(id,context,now,Math.max(step,0));
+ return <div className="companion-moment"><Avatar key={step} id={id} expression={expressionFor(context)} motion={!!prefs.companionMotion&&step>=0&&!protective}/><div><strong>{character.name} · {character.species}</strong><p role="status">{message}</p></div><button type="button" onClick={()=>setStep(v=>v+1)}>Dar cariño a {character.name} (opcional)</button></div>;
 }

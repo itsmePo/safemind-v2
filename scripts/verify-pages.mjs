@@ -1,22 +1,23 @@
-import {chromium} from '@playwright/test';
+import {chromium,devices} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 const {version}=JSON.parse(readFileSync('package.json','utf8'));
 const url=process.env.PAGES_URL;
 if(!url||!url.startsWith('https://'))throw Error('Se requiere una URL HTTPS de Pages.');
 const base=new URL(url);
 const browser=await chromium.launch();
-const context=await browser.newContext({viewport:{width:393,height:852}});
+let context=await browser.newContext({...devices['Pixel 7']});
 try{
- const page=await context.newPage(),external=[];
- page.on('request',req=>{const target=new URL(req.url());if(['http:','https:'].includes(target.protocol)&&target.origin!==base.origin)external.push(req.url());});
+ let page=await context.newPage();const external=[];
+ const watch=()=>page.on('request',req=>{const target=new URL(req.url());if(['http:','https:'].includes(target.protocol)&&target.origin!==base.origin)external.push(req.url());});watch();
  // CDN propagation may briefly serve an old deployment. Use a fresh context and bounded retries.
  for(let i=0;i<12;i++){
-  try{const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:15000});if(response?.ok()){await page.getByRole('heading',{name:'Un pequeño refugio para ti.'}).waitFor({timeout:5000});break;}}
+  try{const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:15000});if(response?.ok()){await page.getByRole('heading',{name:'Un pequeño refugio para ti.'}).waitFor({timeout:5000});if(process.env.GITHUB_SHA&&await page.locator('.app').getAttribute('data-build')!==process.env.GITHUB_SHA.slice(0,8))throw Error('Todavía no se sirve la compilación esperada');break;}}
   catch(e){if(i===11)throw e;}
   if(i===11)throw Error('La aplicación publicada no está disponible todavía');
-  await new Promise(resolve=>setTimeout(resolve,5000));
+  await context.close();context=await browser.newContext({...devices['Pixel 7']});page=await context.newPage();watch();await new Promise(resolve=>setTimeout(resolve,5000));
  }
  if(await page.locator('.app').getAttribute('data-hosted')!=='true')throw Error('No es la compilación publicada');
+ if(/beta|fase de pruebas|2\.0\.0|instalar aplicación|instalar la aplicación/i.test(await page.locator('body').innerText()))throw Error('Texto antiguo o de instalación en la primera pantalla Android');
  if(await page.title()!=='Kodama')throw Error('Título incorrecto');
  const manifest=await page.evaluate(async()=>await (await fetch('./manifest.webmanifest')).json());
  if(manifest.name!=='Kodama'||/beta|fase de pruebas/i.test(manifest.description))throw Error('Identidad del manifest incorrecta');

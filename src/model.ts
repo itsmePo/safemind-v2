@@ -34,6 +34,7 @@ export const prefsSchema = z.object({
   lowStim:z.boolean(), theme:z.enum(['organic','night','happy','minimal']), palette:z.number().int().min(0).max(3),
   companion:z.enum(companionIds),
   companionPosition:z.enum(['left','right']).optional(), companionMotion:z.boolean().optional(),
+  companionTalk:z.enum(['manual','daily','contextual']).optional(), easterEggs:z.boolean().optional(), birthdayMonth:z.number().int().min(1).max(12).optional(), birthdayDay:z.number().int().min(1).max(31).optional(),
   companionAccessory:z.enum(['none','leaf','star','flower']).optional(), playful:z.boolean().optional(),
   quickMood:z.boolean().optional(), privateHome:z.boolean().optional(),
   profile:z.object({needs:z.array(z.string().max(80)).max(10),language:z.enum(["neutral","feminine","masculine"])}).optional(), calmFavorites:z.array(z.string().max(40)).max(20).optional(),supportPhrases:z.array(z.string().max(300)).max(40).optional(),cycleReminder:z.boolean().optional(),cycleFertility:z.boolean().optional(),cycleMode:z.enum(['regular','irregular','sop','off']).optional(),pillPlan:z.object({enabled:z.boolean(),name:z.string().max(120),time:z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/),reminder:z.boolean(),start:date.optional(),activeDays:z.number().int().min(1).max(366).optional(),restDays:z.number().int().min(0).max(30).optional()}).optional(),cycleLead:z.number().int().min(0).max(7).optional(),backupReminder:z.enum(['off','7','15','30']).optional(),backupConfirmedOn:date.optional(),systemNotifications:z.boolean().optional(),

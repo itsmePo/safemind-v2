@@ -22,3 +22,10 @@ Primera versión pública de Kodama con su propia identidad.
 - Companion flotante reconocible en todos los módulos, con tamaño configurable y modo de baja estimulación.
 
 El historial de desarrollo anterior se conserva en Git. Mental Health es el proyecto original independiente; sus créditos permanecen en su repositorio.
+
+### Actualización de bienestar y continuidad
+- Portadas compactas de módulos, registro rápido de emociones y acceso central a Mis datos.
+- Comprobación de copias cifradas sin sobrescribir datos; recordatorio genérico exportable al calendario.
+- Nueve personalidades, 900 combinaciones locales de diálogo, siete estados visuales basados en las ilustraciones existentes y sorpresas opcionales.
+- Comprobación de actualizaciones al abrir o recuperar el foco; activación explícita desde la bienvenida cuando no hay otras ventanas.
+- Verificación de portada limpia en Android emulado y comprobación de la compilación publicada.

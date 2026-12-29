@@ -6,6 +6,7 @@ import { join } from 'node:path';
 
 export default defineConfig({
   base: './',
+  define: {'__KODAMA_BUILD__': JSON.stringify(process.env.GITHUB_SHA?.slice(0,8) ?? 'local')},
   build:{rollupOptions:{output:{manualChunks(id){
     if(id.includes('/node_modules/react/')||id.includes('/node_modules/react-dom/')||id.includes('/node_modules/scheduler/'))return 'react-vendor';
     if(id.includes('/node_modules/dexie/')||id.includes('/node_modules/zod/'))return 'data-vendor';
@@ -31,6 +32,16 @@ const PREFIX = 'safemind-v2:' + self.registration.scope + ':';
 const CACHE = PREFIX + ${JSON.stringify(cache)};
 const ASSETS = ${JSON.stringify(urls)};
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS))));
+// An explicit update is safe only when this is the sole app window.
+self.addEventListener('message', event => {
+  if (event.data?.type !== 'KODAMA_ACTIVATE') return;
+  event.waitUntil((async () => {
+    const windows = (await self.clients.matchAll({type:'window',includeUncontrolled:true})).filter(c => c.url.startsWith(self.registration.scope));
+    if (windows.length > 1) { event.ports[0]?.postMessage('close-other-windows'); return; }
+    event.ports[0]?.postMessage('activating');
+    await self.skipWaiting();
+  })());
+});
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE).map(key => caches.delete(key))))));
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
