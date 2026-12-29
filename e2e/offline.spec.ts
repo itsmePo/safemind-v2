@@ -9,7 +9,7 @@ test('instala recursos, crea, registra, bloquea y restaura en modo avión',async
   await page.reload();
   await expect(page.getByText('Sin conexión',{exact:true})).toBeVisible();
   await beginSetup(page);await modulesStep(page);
-  await expect(page.getByText('¿Qué te gustaría utilizar?')).toBeVisible();
+  await expect(page.getByText('¿Qué te vendría bien?')).toBeVisible();
   await go(page,'Diario');
   await finishSetup(page,'frase de prueba offline 2026');
   await go(page,'Diario');

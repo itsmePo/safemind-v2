@@ -4,9 +4,9 @@ import AxeBuilder from '@axe-core/playwright';
 test('preferencias visuales, vista previa inmediata, incorporación opcional y persistencia sin red',async({page,context})=>{
  test.setTimeout(90000);page.setDefaultTimeout(10000);await page.setViewportSize({width:320,height:740});
  await page.goto('/');await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await page.reload();await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
- await context.setOffline(true);await page.reload();const phrase='frase apariencia kodama segura';await beginSetup(page);await page.getByLabel('Prefiero pocos estímulos').check();await modulesStep(page);
+ await context.setOffline(true);await page.reload();const phrase='frase apariencia kodama segura';await page.getByLabel('Prefiero pocos estímulos').check();await beginSetup(page,'Prueba');await modulesStep(page);
  await go(page,'Emociones');await go(page,'Diario');await go(page,'Ciclo menstrual');await go(page,'Ciclo menstrual');await expect(page.getByRole('button',{name:'Ciclo menstrual',exact:true})).toHaveAttribute('aria-pressed','false');
- await page.getByLabel('Nombre o alias (opcional)').fill('Prueba');await finishSetup(page,phrase);
+ await finishSetup(page,phrase);
  await expect(page.locator('.app')).toHaveAttribute('data-low','true');await expect(page.getByRole('heading',{name:'Hola, Prueba'})).toBeVisible();await expect(page.getByRole('button',{name:'Ciclo menstrual',exact:true})).toHaveCount(0);
  async function settings(){await go(page,'Ajustes');}
  await settings();await page.getByLabel('Baja estimulación',{exact:true}).uncheck();await page.getByRole('combobox',{name:'Tema',exact:true}).selectOption('night');await page.getByRole('button',{name:'Paleta Océano',exact:true}).click();await expect(page.getByRole('combobox',{name:'Paleta',exact:true})).toHaveValue('3');await expect(page.locator('.appearance-preview')).toHaveAttribute('data-preview-theme','night');await expect(page.locator('.app')).toHaveAttribute('data-theme','organic');

@@ -1,12 +1,12 @@
 import {test,expect} from '@playwright/test';
-import {beginSetup,modulesStep,go} from './onboarding';
+import {beginSetup,themeStep,go} from './onboarding';
 import AxeBuilder from '@axe-core/playwright';
 test('rediseño mobile-first y emociones personalizadas offline',async({page,context},info)=>{
  test.setTimeout(120000);
  await page.setViewportSize({width:393,height:852});await page.goto('/');await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.reload();
- await context.setOffline(true);await page.reload();await beginSetup(page);await modulesStep(page);
+ await context.setOffline(true);await page.reload();await beginSetup(page,'Po','Momo Panda');
  for(const name of ['Emociones','Diario','Crisis'])await page.getByRole('button',{name,exact:true}).click();
- await page.getByLabel('Nombre o alias (opcional)').fill('Po');await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByRole('button',{name:'Momo Panda',exact:false}).click();await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByRole('button',{name:'Entrar en mi espacio'}).click();
+ await themeStep(page);await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByRole('button',{name:'Entrar en mi espacio'}).click();
  await expect(page.getByRole('heading',{name:'Hola, Po'})).toBeVisible();
  await page.screenshot({path:info.outputPath('kodama-inicio-movil.png'),fullPage:true});
  await page.getByRole('button',{name:'Mal',exact:true}).click();await page.screenshot({path:info.outputPath('kodama-emociones-movil.png'),fullPage:true});await page.getByRole('button',{name:'Crear emoción'}).click();await page.getByLabel('Mi emoción').fill('Abrumado');await page.getByRole('button',{name:'Crear y registrar'}).click();await expect(page.getByText('Ánimo registrado')).toBeVisible();

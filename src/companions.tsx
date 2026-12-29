@@ -46,5 +46,5 @@ export function CompanionMoment({id,prefs,data,now=new Date(),crisis=false}:{id:
  const legacy=prefs.companionTalk===undefined||prefs.companionTalk==='manual';
  const message=protective?dialogue(id,context,now,Math.max(step,0)):step<0&&legacy?character.greeting:step>=0&&legacy&&step<3?character.replies[step]:dialogue(id,context,now,Math.max(step,0));
  const cue=!crisis&&!data?.activeCrisis&&(prefs.companionTalk==='contextual'||step>=0)&&step===0?emotionCue(data,now):undefined;
- return <div className="companion-moment"><Avatar key={step} id={id} expression={step>=0&&!protective?'affection':expressionFor(context)} motion={!!prefs.companionMotion&&step>=0&&!protective}/><div><strong>{character.name} · {character.species}</strong><p role="status">{cue??message}</p></div><button type="button" onClick={()=>setStep(v=>v+1)}>Dar cariño a {character.name} (opcional)</button></div>;
+ return <div className="companion-moment"><button type="button" className="companion-touch" aria-label={'Saludar a '+character.name} onClick={()=>setStep(v=>v+1)}><Avatar key={step} id={id} expression={step>=0&&!protective?'affection':expressionFor(context)} motion={!!prefs.companionMotion&&step>=0&&!protective}/></button><div><strong>{character.name}</strong><p role="status">{cue??message}</p></div></div>;
 }

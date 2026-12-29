@@ -1,17 +1,14 @@
 import {test,expect} from '@playwright/test';
-import {beginSetup,modulesStep,go} from './onboarding';
+import {beginSetup,themeStep,go} from './onboarding';
 test('T26 móvil: PIN de cuatro cifras, módulos visibles, calendario compacto, calma y ayuda sin superposición',async({page,context},info)=>{
  test.setTimeout(120000);
  await page.setViewportSize({width:393,height:740});
  await page.goto('/');await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.reload();await context.setOffline(true);
- await beginSetup(page);
+ await beginSetup(page,'Po','Momo Panda');
+ for(const name of ['Emociones','Crisis','Diario','Ciclo menstrual','Descanso','Hábitos'])await page.getByRole('button',{name,exact:true}).click();
+ await themeStep(page);
  await page.getByRole('button',{name:'Nocturno',exact:true}).click();
  await page.getByRole('combobox',{name:'Paleta',exact:true}).selectOption('2');
- await modulesStep(page);
- for(const name of ['Emociones','Crisis','Diario','Ciclo menstrual','Descanso','Hábitos'])await page.getByRole('button',{name,exact:true}).click();
- await page.getByLabel('Nombre o alias (opcional)').fill('Po');
- await page.getByRole('button',{name:'Continuar',exact:true}).click();
- await page.getByRole('button',{name:'Momo Panda',exact:false}).click();
  await page.getByRole('button',{name:'Continuar',exact:true}).click();
  await page.getByRole('button',{name:'Código PIN',exact:false}).click();
  await expect(page.getByRole('group',{name:/Teclado de/})).toHaveCount(0);
@@ -30,6 +27,8 @@ test('T26 móvil: PIN de cuatro cifras, módulos visibles, calendario compacto, 
  await expect(page.getByRole('heading',{name:'Hola, Po'})).toBeVisible();
  await expect(page.locator('.home-tool')).toHaveCount(6);
  await expect(page.locator('.hero-companion')).toBeVisible();await expect(page.locator('header .help .avatar')).toHaveCount(0);
+ const greeting=await page.locator('.home-companion-message').innerText();await page.getByRole('button',{name:'Saludar a Momo'}).click();await expect(page.locator('.home-companion-message')).not.toHaveText(greeting);await expect(page.getByRole('dialog')).toHaveCount(0);
+ await expect(page.locator('.hero-companion .avatar')).toHaveAttribute('data-expression','affection');await page.getByRole('button',{name:'Abrir ayuda — Momo'}).click();await expect(page.getByRole('dialog',{name:'¿Qué necesitas ahora?'})).toBeVisible();await page.getByRole('button',{name:'Cerrar ayuda'}).click();
  for(const width of [320,360,393,430]){
   await page.setViewportSize({width,height:width===320?640:740});
   for(const name of ['Inicio','Calendario','Calma']){

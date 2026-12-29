@@ -21,6 +21,8 @@ Primera versión pública de Kodama con su propia identidad.
 - Registro menstrual por ventanas sucesivas desde cada día o el botón inferior; resumen compacto, registro de sangrado, flujo vaginal, emociones, síntomas y anticonceptivos; modo SOP opcional.
 - Companion flotante reconocible en todos los módulos, con tamaño configurable y modo de baja estimulación.
 
+- T26–T27: composición sin solapamientos, PIN de 4 a 8 cifras, bienvenida conversacional que empieza por el companion, ayuda y preferencias; Inicio inspirado en el concepto original y saludo interactivo independiente de Ayuda.
+
 El historial de desarrollo anterior se conserva en Git. Mental Health es el proyecto original independiente; sus créditos permanecen en su repositorio.
 
 ### Actualización de bienestar y continuidad

@@ -1,15 +1,25 @@
 import {expect,type Page} from '@playwright/test';
-export async function beginSetup(page:Page){
+export async function beginSetup(page:Page,name='',companion='none'){
  await page.getByRole('button',{name:'Personalizar mi espacio'}).click();
- await expect(page.getByRole('heading',{name:'Crea tu ambiente'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'¿Quién te acompaña?'})).toBeVisible();
+ if(companion!=='none')await page.getByRole('button',{name:companion,exact:false}).click();
+ await page.getByRole('button',{name:'Continuar',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'¿Dónde te viene mejor?'})).toBeVisible();
+ await page.getByRole('button',{name:'Continuar',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'¿Cómo quieres que te llamemos?'})).toBeVisible();
+ if(name)await page.getByLabel('Nombre o alias (opcional)').fill(name);
+ await page.getByRole('button',{name:'Continuar',exact:true}).click();
+ await modulesStep(page);
 }
 export async function modulesStep(page:Page){
+ await expect(page.getByRole('heading',{name:/¿Qué te vendría bien/})).toBeVisible();
+}
+export async function themeStep(page:Page){
  await page.getByRole('button',{name:'Continuar',exact:true}).click();
- await expect(page.getByRole('heading',{name:'¿Qué te gustaría utilizar?'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Hagamos que sea tu rincón.'})).toBeVisible();
 }
 export async function finishSetup(page:Page,phrase:string){
- await page.getByRole('button',{name:'Continuar',exact:true}).click();
- await expect(page.getByRole('heading',{name:'¿Quién te acompaña?'})).toBeVisible();
+ await themeStep(page);
  await page.getByRole('button',{name:'Continuar',exact:true}).click();
  await page.getByRole('button',{name:'Contraseña personal',exact:false}).click();
  await page.getByLabel('Frase de acceso',{exact:true}).fill(phrase);
@@ -19,7 +29,7 @@ export async function finishSetup(page:Page,phrase:string){
  await expect(page.locator('.app')).toHaveAttribute('data-nav','true');
 }
 export async function defaultSetup(page:Page,phrase:string){
- await beginSetup(page);await modulesStep(page);
+ await beginSetup(page);
  for(const name of ['Emociones','Crisis','Diario'])await page.getByRole('button',{name,exact:true}).click();
  await finishSetup(page,phrase);
 }
