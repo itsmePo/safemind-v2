@@ -27,5 +27,6 @@ El historial de desarrollo anterior se conserva en Git. Mental Health es el proy
 - Portadas compactas de módulos, registro rápido de emociones y acceso central a Mis datos.
 - Comprobación de copias cifradas sin sobrescribir datos; recordatorio genérico exportable al calendario.
 - Nueve personalidades, 900 combinaciones locales de diálogo, 63 expresiones ilustradas originales (siete por personaje) y sorpresas opcionales.
+- Nox mantiene su luna en la frente y estrena un pequeño pentagrama invertido dorado en el pecho en todas sus poses.
 - Comprobación de actualizaciones al abrir o recuperar el foco; activación explícita desde la bienvenida cuando no hay otras ventanas.
 - Verificación de portada limpia en Android emulado y comprobación de la compilación publicada.

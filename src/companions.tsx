@@ -23,8 +23,8 @@ export function Avatar({id,motion=false,expression}:{id:Exclude<CompanionId,'non
  const sheet=spriteSheets.findIndex(group=>(group as readonly string[]).includes(id));
  const row=(spriteSheets[sheet] as readonly string[]).indexOf(id);
  const column=expression?expressions.indexOf(expression):0;
- const sprite=expression!==undefined;
- return <span className={'avatar'+(motion?' avatar-motion':'')} data-character={id} data-expression={expression??'rest'} aria-hidden="true">{sprite?<span className="expression-sprite" data-sprite={spriteNames[sheet]} style={{backgroundImage:'url('+import.meta.env.BASE_URL+'expressions/'+spriteNames[sheet]+'.webp)',backgroundSize:'700% 300%',backgroundPosition:(column*100/6)+'% '+(row*50)+'%'}}/>:<img src={import.meta.env.BASE_URL+'companions/'+id+'.webp'} alt="" width="240" height="240" draggable={false}/>}</span>;
+ const sprite=expression!==undefined; const nox=id==='nox'; const sheetName=nox?'nox':spriteNames[sheet]; const x=nox?(column%4)*100/3:column*100/6; const y=nox?Math.floor(column/4)*100:sheet===0?(row-1)*100:row*50;
+ return <span className={'avatar'+(motion?' avatar-motion':'')} data-character={id} data-expression={expression??'rest'} aria-hidden="true">{sprite?<span className="expression-sprite" data-sprite={sheetName} style={{backgroundImage:'url('+import.meta.env.BASE_URL+'expressions/'+sheetName+'.webp)',backgroundSize:nox?'400% 200%':sheet===0?'700% 200%':'700% 300%',backgroundPosition:x+'% '+y+'%'}}/>:<img src={import.meta.env.BASE_URL+'companions/'+id+'.webp'} alt="" width="240" height="240" draggable={false}/>}</span>;
 }
 export function CompanionPreferences({prefs}:{prefs:Data['prefs']}){
  const [chosen,setChosen]=useState(prefs.companion);

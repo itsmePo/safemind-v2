@@ -11,6 +11,14 @@ test('las láminas de expresión de los nueve companions están disponibles offl
  await page.getByRole('button',{name:'Abrir ayuda — Momo'}).click();
  await page.getByRole('button',{name:'Dar cariño a Momo (opcional)'}).click();
  await expect(page.locator('.companion-moment .avatar')).toHaveAttribute('data-expression','affection');
- const sizes=await page.evaluate(async()=>Promise.all(['glade','grove','forest'].map(async name=>{const r=await fetch('./expressions/'+name+'.webp');const bmp=await createImageBitmap(await r.blob());return {width:bmp.width,height:bmp.height};})));
- expect(sizes.every(s=>s.width===1400&&s.height===600)).toBe(true);
+ const sizes=await page.evaluate(async()=>Promise.all(['glade','grove','forest','nox'].map(async name=>{const r=await fetch('./expressions/'+name+'.webp');const bmp=await createImageBitmap(await r.blob());return {width:bmp.width,height:bmp.height};})));
+ expect(sizes).toEqual([{width:1400,height:400},{width:1400,height:600},{width:1400,height:600},{width:800,height:400}]);
+ await page.keyboard.press('Escape');
+ await go(page,'Ajustes');
+ await page.locator('input[name=companion][value=nox]').check();
+ await page.getByRole('button',{name:'Guardar ajustes'}).click();
+ await expect(page.locator('.help .expression-sprite')).toHaveAttribute('data-sprite','nox');
+ await page.getByRole('button',{name:'Abrir ayuda — Nox'}).click();
+ await page.getByRole('button',{name:'Dar cariño a Nox (opcional)'}).click();
+ await expect(page.locator('.companion-moment .avatar')).toHaveAttribute('data-expression','affection');
 });
