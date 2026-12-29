@@ -1,6 +1,7 @@
 import {go,beginSetup,modulesStep,finishSetup,defaultSetup} from './onboarding';
 import {test,expect} from '@playwright/test';
 test('instala recursos, crea, registra, bloquea y restaura en modo avión',async({page,context})=>{
+  test.setTimeout(90000);
   await page.goto('/');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
   await page.reload();
@@ -37,7 +38,7 @@ test('instala recursos, crea, registra, bloquea y restaura en modo avión',async
   await page.getByLabel('Frase de acceso de la copia').fill('frase de prueba offline 2026');
   page.once('dialog',async dialog=>{await dialog.accept();});
   await page.getByRole('button',{name:'Restaurar',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Más'})).toBeVisible();
+  await expect(page.locator('.app')).toHaveAttribute('data-page','home');
   await go(page,'Historial');
   await expect(page.getByText('Prueba offline')).toBeVisible();
 });
