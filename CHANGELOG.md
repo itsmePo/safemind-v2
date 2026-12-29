@@ -39,3 +39,10 @@ El historial de desarrollo anterior se conserva en Git. Mental Health es el proy
 - Calendario de 4, 5 o 6 semanas según el mes; controles agrupados y resumen del día.
 - Calma con accesos descriptivos y ejercicios en primer plano, sin huecos en la cuadrícula móvil.
 - PIN opcional de 4 a 8 cifras con el teclado nativo y dos campos compactos de confirmación. Los PIN existentes de seis cifras mantienen la misma derivación; sin migración ni borrado de datos.
+
+### T28–T29 — Cuaderno visual y estabilidad
+- Ventanas de registro y edición por módulo; fecha rápida, ánimo visual y duración de descanso preseleccionable.
+- Calendario: abrir cualquier día, añadir eventos con su fecha conservada y corregir registros sin perder el contexto.
+- Diseño común de Inicio, módulos, historial, Calma y ciclo, con variantes de baja estimulación.
+- Anclaje de las expresiones de los nueve companions y ajuste del ancho de ánimo y desplazamiento en escritorio.
+- Pruebas de registros fechados sin conexión, accesibilidad y capturas reales; sin migraciones de datos.

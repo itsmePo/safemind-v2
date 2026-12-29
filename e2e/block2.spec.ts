@@ -9,7 +9,7 @@ test('todos los módulos, cronómetro recuperable, calendario, estadísticas, ex
  await beginSetup(page);await modulesStep(page);
  for(const name of ['Emociones','Crisis','Diario','Ciclo menstrual','Descanso','Hábitos'])await page.getByRole('button',{name,exact:true}).click();
  await finishSetup(page,phrase);
- await go(page,'Emociones');await page.getByRole('button',{name:'Nuevo registro'}).click();await page.getByLabel('Título',{exact:true}).fill('Emoción de prueba');await page.getByLabel('Cómo te encuentras').fill('4');await page.getByRole('button',{name:'Guardar',exact:true}).click();await expect(page.getByText('Emoción de prueba')).toBeVisible();
+ await go(page,'Emociones');await page.getByRole('button',{name:'Nuevo registro'}).click();await page.getByLabel('Título',{exact:true}).fill('Emoción de prueba');await page.getByRole('dialog').getByRole('button',{name:'Bien',exact:true}).click();await page.getByRole('button',{name:'Guardar',exact:true}).click();await expect(page.getByText('Emoción de prueba')).toBeVisible();
  for(const [module,title] of [['Ciclo menstrual','Ciclo de prueba'],['Descanso','Descanso de prueba'],['Hábitos','Hábito de prueba'],['Diario','Diario de prueba']] as const){
   await page.getByRole('button',{name:'Inicio',exact:true}).click();await go(page,module);if(module==='Ciclo menstrual')await page.getByText('Historial y edición avanzada',{exact:true}).click();await page.getByRole('button',{name:'Nuevo registro'}).click();await page.getByLabel('Título',{exact:true}).fill(title);
   if(module==='Ciclo menstrual')await page.getByLabel('Flujo (opcional)').selectOption('Ligero');

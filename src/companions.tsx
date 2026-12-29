@@ -19,12 +19,24 @@ const symbols={none:'',leaf:'🍃',star:'✦',flower:'✿'} as const;
 const spriteSheets=[['nox','momo','boo'],['musgo','luna','pipo'],['koda','ryu','nami']] as const;
 const spriteNames=['glade','grove','forest'] as const;
 const expressions=['rest','soft','curious','happy','sleepy','affection','still'] as const;
+// Alpha bounds of each original 200px atlas cell: keep each pose centered on the same baseline.
+const spriteBounds:Record<Exclude<CompanionId,'none'>,number[][]>={
+ momo:[[44,199,183],[45,195,183],[39,193,183],[34,184,183],[23,179,183],[19,166,182],[13,164,182]],
+ boo:[[36,200,180],[43,198,180],[36,195,181],[24,189,177],[19,179,179],[19,176,177],[14,174,180]],
+ nox:[[18,178,188],[20,175,188],[16,162,188],[13,167,188],[15,194,174],[17,172,188],[13,165,188]],
+ musgo:[[27,199,172],[34,200,172],[0,183,172],[20,183,172],[14,186,172],[15,180,172],[15,175,172]],
+ luna:[[14,200,173],[0,200,170],[0,197,176],[10,194,175],[4,192,167],[9,186,171],[0,190,172]],
+ pipo:[[26,171,159],[25,166,159],[15,158,159],[13,179,159],[13,169,155],[10,177,159],[8,150,156]],
+ koda:[[34,180,188],[41,185,189],[27,181,189],[23,173,189],[23,175,188],[24,174,188],[19,175,189]],
+ ryu:[[19,188,180],[23,182,177],[20,187,182],[17,181,176],[9,178,177],[14,180,177],[18,178,179]],
+ nami:[[16,187,165],[22,188,169],[20,184,170],[17,180,165],[12,182,168],[14,183,165],[21,183,167]]
+};
 export function Avatar({id,motion=false,expression}:{id:Exclude<CompanionId,'none'>;accessory?:keyof typeof accessories;motion?:boolean;expression?:Expression}){
  const sheet=spriteSheets.findIndex(group=>(group as readonly string[]).includes(id));
  const row=(spriteSheets[sheet] as readonly string[]).indexOf(id);
  const column=expression?expressions.indexOf(expression):0;
- const sprite=expression!==undefined; const nox=id==='nox'; const sheetName=nox?'nox':spriteNames[sheet]; const x=nox?(column%4)*100/3:column*100/6; const y=nox?Math.floor(column/4)*100:sheet===0?(row-1)*100:row*50;
- return <span className={'avatar'+(motion?' avatar-motion':'')} data-character={id} data-expression={expression??'rest'} aria-hidden="true">{sprite?<span className="expression-sprite" data-sprite={sheetName} style={{backgroundImage:'url('+import.meta.env.BASE_URL+'expressions/'+sheetName+'.webp)',backgroundSize:nox?'400% 200%':sheet===0?'700% 200%':'700% 300%',backgroundPosition:x+'% '+y+'%'}}/>:<img src={import.meta.env.BASE_URL+'companions/'+id+'.webp'} alt="" width="240" height="240" draggable={false}/>}</span>;
+ const sprite=expression!==undefined; const [left,right,bottom]=spriteBounds[id][Math.max(0,column)]!;const baseline=spriteBounds[id][0]![2]!;const offsetX=(100-(left!+right!)/2)/2,offsetY=(baseline-bottom!)/2; const nox=id==='nox'; const sheetName=nox?'nox':spriteNames[sheet]; const x=nox?(column%4)*100/3:column*100/6; const y=nox?Math.floor(column/4)*100:sheet===0?(row-1)*100:row*50;
+ return <span className={'avatar'+(motion?' avatar-motion':'')} data-character={id} data-expression={expression??'rest'} aria-hidden="true">{sprite?<span className="expression-sprite" data-sprite={sheetName} style={{backgroundImage:'url('+import.meta.env.BASE_URL+'expressions/'+sheetName+'.webp)',backgroundSize:nox?'400% 200%':sheet===0?'700% 200%':'700% 300%',backgroundPosition:x+'% '+y+'%',transform:'translate('+offsetX+'%, '+offsetY+'%)'}}/>:<img src={import.meta.env.BASE_URL+'companions/'+id+'.webp'} alt="" width="240" height="240" draggable={false}/>}</span>;
 }
 export function CompanionPreferences({prefs}:{prefs:Data['prefs']}){
  const [chosen,setChosen]=useState(prefs.companion);

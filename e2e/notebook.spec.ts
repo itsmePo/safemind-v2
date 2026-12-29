@@ -1,0 +1,30 @@
+import {test,expect} from '@playwright/test';
+import {beginSetup,finishSetup,go} from './onboarding';
+import AxeBuilder from '@axe-core/playwright';
+test('T28/T29 calendar notebook, dated editing, stable companion and full-width desktop mood',async({page,context},info)=>{
+ test.setTimeout(90000);
+ await page.setViewportSize({width:393,height:852});
+ await page.goto('/');await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.reload();await context.setOffline(true);await page.reload();
+ await beginSetup(page,'Po','Momo Panda');
+ for(const name of ['Emociones','Diario','Descanso','Hábitos','Ciclo menstrual','Crisis'])await page.getByRole('button',{name,exact:true}).click();
+ await finishSetup(page,'frase prueba cuaderno local');
+ const fit=async()=>expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ const shot=async(name:string)=>{await fit();await page.screenshot({path:info.outputPath(name+'.png'),fullPage:true});};
+ const hero=page.getByRole('button',{name:'Saludar a Momo'});const box=await hero.boundingBox();
+ for(let i=0;i<5;i++){await hero.click();const b=await hero.boundingBox();expect(Math.abs(b!.x-box!.x)).toBeLessThan(1);expect(Math.abs(b!.y-box!.y)).toBeLessThan(1);expect(Math.abs(b!.width-box!.width)).toBeLessThan(1);}
+ await go(page,'Calendario');await shot('01-calendario');
+ const past=page.locator('.calendar-day:not(.outside):not([aria-current=date])').first();const day=await past.locator('[id^=day-description-]').getAttribute('id');const date=day!.replace('day-description-','');
+ await past.click(); await expect(page.getByRole('dialog')).toBeVisible();await page.getByRole('button',{name:'Añadir evento',exact:true}).click();await shot('02-elegir-evento');
+ await page.getByRole('dialog').getByRole('button',{name:'Descanso'}).click();await expect(page.getByRole('dialog').getByLabel('Fecha')).toHaveValue(date);
+ await page.getByRole('button',{name:'8 h',exact:true}).click();await shot('03-descanso');
+ const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();expect(audit.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
+ await page.getByRole('button',{name:'Guardar',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);await expect(page.locator('.calendar-selection').getByRole('button',{name:/Descanso/})).toBeVisible();
+ await page.locator('.calendar-selection').getByRole('button',{name:/Descanso/}).click();await expect(page.getByLabel('Fecha')).toHaveValue(date);await expect(page.getByLabel('Minutos de sueño')).toHaveValue('480');await page.getByRole('button',{name:'Cerrar ventana'}).click();
+ await page.getByRole('button',{name:'Registrar evento',exact:true}).click();await page.getByRole('dialog').getByRole('button',{name:'Diario'}).click();await page.getByLabel('Notas (opcional)').fill('Una nota');await shot('04-diario');await page.getByRole('button',{name:'Guardar',exact:true}).click();await expect(page.locator('.calendar-selection').getByRole('button',{name:/Diario/})).toBeVisible();
+ await page.getByRole('button',{name:'Registrar evento',exact:true}).click();await page.getByRole('dialog').getByRole('button',{name:'Ciclo menstrual'}).click();await expect(page.getByRole('dialog').getByLabel('Fecha')).toHaveValue(date);await shot('05-ciclo');await page.getByRole('button',{name:'Cerrar registro menstrual'}).click();
+ await go(page,'Calma');await shot('06-calma');
+ await go(page,'Inicio');await page.setViewportSize({width:1440,height:900});await page.mouse.move(0,0);
+ const width=await page.locator('.daily-mood').evaluate(el=>({section:el.clientWidth,scale:el.querySelector('.mood-scale')!.clientWidth,main:document.querySelector('main')!.clientWidth,viewport:innerWidth}));
+ expect(width.scale).toBeGreaterThan(width.section*.9);expect(width.main).toBeGreaterThan(width.viewport*.95);await shot('07-escritorio');
+ await page.reload();await page.getByLabel('Frase de acceso',{exact:true}).fill('frase prueba cuaderno local');await page.getByRole('button',{name:'Abrir',exact:true}).click();await go(page,'Descanso');await expect(page.getByText('Descanso',{exact:true}).last()).toBeVisible();
+});
