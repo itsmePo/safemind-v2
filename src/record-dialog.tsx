@@ -3,10 +3,11 @@ import {type Data,type Entry,type Kind,localDate,names,saveEntry,removeEntry} fr
 import {parseLabels} from './records';
 import {Icon,ratings,moodGroups} from './home';
 
-export function RecordModal({title,children,close,busy=false,className=''}:{title:string;children:ReactNode;close:()=>void;busy?:boolean;className?:string}){
+export function confirmDiscard(){return window.confirm('¿Salir sin guardar los cambios?');}
+export function RecordModal({title,children,close,busy=false,className='',back,closeLabel='Cerrar ventana',day}:{title:string;children:ReactNode;close:()=>void;busy?:boolean;className?:string;back?:()=>void;closeLabel?:string;day?:string}){
  const ref=useRef<HTMLDialogElement>(null);
  useEffect(()=>{const dialog=ref.current,origin=document.activeElement instanceof HTMLElement?document.activeElement:null;if(dialog&&!dialog.open)dialog.showModal();return()=>{if(dialog?.open)dialog.close();requestAnimationFrame(()=>{if(!document.querySelector('dialog[open]')){if(origin?.isConnected&&origin!==document.body)origin.focus();else document.querySelector<HTMLElement>('#primary-nav .nav-add')?.focus();}});};},[]);
- return <dialog ref={ref} className={'record-dialog '+className} aria-label={title} onCancel={e=>{e.preventDefault();if(!busy)close();}}><header className="record-dialog-head"><h2>{title}</h2><button type="button" aria-label="Cerrar ventana" disabled={busy} onClick={close}>×</button></header>{children}</dialog>;
+ return <dialog ref={ref} className={'record-dialog '+className} aria-label={title} data-day={day} onCancel={e=>{e.preventDefault();if(!busy)close();}}><header className="record-dialog-head">{back&&<button type="button" aria-label="Volver al paso anterior" disabled={busy} onClick={back}>‹</button>}<h2>{title}</h2><button type="button" aria-label={closeLabel} disabled={busy} onClick={close}>×</button></header>{children}</dialog>;
 }
 const recordTitles:Record<Kind,string>={mood:'¿Cómo te sentías?',journal:'Un momento para escribir',cycle:'Tu ciclo',sleep:'¿Cómo has descansado?',habit:'¿Qué actividad quieres anotar?',crisis:'Anotar un momento difícil'};
 const defaultTitle:Record<Kind,string>={mood:'Emoción',journal:'Diario',cycle:'Ciclo menstrual',sleep:'Descanso',habit:'Hábito',crisis:'Crisis'};
@@ -14,7 +15,7 @@ const moodEmojis=['😢','🙁','😐','🙂','😄'];
 export function RecordEditor({kind,data,edit,day,busy,save,close,fixedDate=false}:{kind:Kind;data:Data;edit:Entry|null;day:string;busy:boolean;save:(d:Data)=>Promise<boolean>;close:()=>void;fixedDate?:boolean}){
  const [date,setDate]=useState(edit?.date??day),[title,setTitle]=useState(edit?.title??''),[notes,setNotes]=useState(edit?.notes??''),[rating,setRating]=useState(edit?.kind==='mood'?edit.rating??0:0),[custom,setCustom]=useState(false),[hours,setHours]=useState(edit?.kind==='sleep'&&edit.minutes!==undefined?String(Math.floor(edit.minutes/60)):''),[mins,setMins]=useState(edit?.kind==='sleep'&&edit.minutes!==undefined?String(edit.minutes%60):''),[error,setError]=useState(''),[dirty,setDirty]=useState(false),[changeDate,setChangeDate]=useState(!!edit&&edit.date>localDate());
  const running=useRef(false);
- const closeSafely=()=>{if(!busy&&!running.current&&(!dirty||confirm('¿Salir sin guardar los cambios?')))close();};
+ const closeSafely=()=>{if(!busy&&!running.current&&(!dirty||confirmDiscard()))close();};
  async function submit(event:React.FormEvent<HTMLFormElement>){event.preventDefault();if(busy||running.current)return;setError('');const f=new FormData(event.currentTarget);
  if(date>localDate()){setError('Elige hoy o un día anterior.');return;}
  const number=(field:string)=>{const v=f.get(field);return v===null||v===''?undefined:Number(v);};

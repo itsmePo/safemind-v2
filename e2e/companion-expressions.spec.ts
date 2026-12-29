@@ -3,7 +3,7 @@ import {defaultSetup,go} from './onboarding';
 test('las láminas de expresión de los nueve companions están disponibles offline',async({page,context})=>{
  await page.goto('./');await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.reload();await context.setOffline(true);
  await defaultSetup(page,'companion expresión prueba');
- await go(page,'Ajustes');
+ await go(page,'Ajustes');await page.getByRole('button',{name:'Companion',exact:true}).click();
  await page.locator('input[name=companion][value=momo]').check();
  await page.getByLabel('Mensajes del companion').selectOption('contextual');
  await page.getByRole('button',{name:'Guardar ajustes'}).click();
@@ -14,7 +14,7 @@ test('las láminas de expresión de los nueve companions están disponibles offl
  const sizes=await page.evaluate(async()=>Promise.all(['glade','grove','forest','nox'].map(async name=>{const r=await fetch('./expressions/'+name+'.webp');const bmp=await createImageBitmap(await r.blob());return {width:bmp.width,height:bmp.height};})));
  expect(sizes).toEqual([{width:1400,height:400},{width:1400,height:600},{width:1400,height:600},{width:800,height:400}]);
  await page.keyboard.press('Escape');
- await go(page,'Ajustes');
+ await go(page,'Ajustes');await page.getByRole('button',{name:'Companion',exact:true}).click();
  await page.locator('input[name=companion][value=nox]').check();
  await page.getByRole('button',{name:'Guardar ajustes'}).click();
  await expect(page.locator('.help .expression-sprite')).toHaveAttribute('data-sprite','nox');

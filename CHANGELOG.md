@@ -54,3 +54,5 @@ El historial de desarrollo anterior se conserva en Git. Mental Health es el proy
 - Auditoría de experiencia en docs/QOL-AUDIT.md y escenarios de regresión offline.
 
 - T31: registro rápido contextual sin navegar al módulo; editores de diario, descanso, emociones y hábitos simplificados; corrección de eventos menstruales desde las categorías originales; cronómetro de crisis con inicio y finalización directa. Se mantienen los datos y el formato de la bóveda.
+
+- T32: Ajustes por pantallas independientes; calendario general y menstrual con una sola base visual y de navegación; ejercicios de calma centrados en una indicación; historial editable desde la fila y resúmenes visuales con duraciones legibles. Ventanas de registros e intervalos coherentes. Sin cambios de esquema ni funcionalidades nuevas.

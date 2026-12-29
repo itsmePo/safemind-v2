@@ -35,3 +35,11 @@ No incorporar módulos nuevos hasta cerrar los P0. Separar registro real de plan
 - Q10: inicio y fin del cronómetro sin formulario obligatorio; el registro se puede completar después.
 - Q14 (parcial): se retiran estilos del selector anterior y se compactan cabecera de Inicio, espacios de historial y editores. No es aún una reescritura global de CSS.
 - Q16: pruebas de navegador sobre recorridos completos, persistencia offline y accesibilidad; revisión física de Android/iOS pendiente.
+
+## T32 — intervención
+- Q11: menú de Ajustes por subpantallas; cada formulario de apariencia, módulos y companion guarda exclusivamente su sección. Protección frente a descartar cambios de estos tres formularios. Copias y borrado en apartados diferentes.
+- Q12: componente y selector de fechas compartidos entre ambos calendarios (mes, hoy, día, futuro). El calendario general conserva vistas Mes/Semana/Día; el menstrual conserva las predicciones diferenciadas.
+- Q13: práctica independiente del catálogo, sin sonido automático. Sonido y frases en secciones plegables; audio detenido al abandonar la biblioteca o cerrar su sección.
+- Q14: reglas de calendario consolidadas; menú de ajustes, tarjeta de ejercicio y resumen adaptables. Ventanas de registro e intervalos comparten cabecera y foco; confirmación de descarte compartida. No se sustituyen los cuatro temas ni se modifica el almacenamiento.
+- Q15: duración legible (horas/minutos), tarjetas de resumen por módulo y filas de historial pulsables. Exportación mantiene su formato previo y no se añade interpretación clínica.
+- Q16: pruebas de regresión, recorridos offline y capturas reales de navegador. Revisión en dispositivos físicos pendiente.

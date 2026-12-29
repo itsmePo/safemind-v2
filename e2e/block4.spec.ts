@@ -9,13 +9,13 @@ test('cuatro temas y dieciséis paletas, plan, contactos, recordatorio y recuper
  await defaultSetup(page,phrase);
  const audit=async()=>{const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);};
  for(const theme of ['organic','night','happy','minimal'])for(const palette of ['0','1','2','3']){
-  await go(page,'Ajustes');
+  await go(page,'Ajustes');await page.getByRole('button',{name:'Apariencia',exact:true}).click();
   await page.getByRole('combobox',{name:'Tema',exact:true}).selectOption(theme);await page.getByRole('combobox',{name:'Paleta',exact:true}).selectOption(palette);
   await page.getByRole('button',{name:'Guardar ajustes'}).click();
   await expect(page.locator('.app')).toHaveAttribute('data-theme',theme);await expect(page.locator('.app')).toHaveAttribute('data-palette',palette);await expect(page.getByRole('button',{name:'Guardar ajustes'})).toBeEnabled();
   await audit();await page.getByRole('button',{name:'Inicio',exact:true}).click();await audit();console.log('Auditoría '+theme+'/'+palette);
  }
- await go(page,'Ajustes');
+ await go(page,'Ajustes');await page.getByRole('button',{name:'Recordatorios',exact:true}).click();
  await page.getByLabel('Activar recordatorio diario').check();await page.getByLabel('Hora local').fill('00:00');await page.getByRole('button',{name:'Guardar recordatorio'}).click();
  await page.getByRole('button',{name:'Inicio',exact:true}).click();await expect(page.getByText('¿Te apetece dedicarte un momento?',{exact:false})).toBeVisible();await page.getByRole('button',{name:'Ahora no'}).click();await expect(page.getByText('¿Te apetece dedicarte un momento?',{exact:false})).toHaveCount(0);
  await page.getByRole('button',{name:'Abrir ayuda'}).click();await page.getByRole('button',{name:'Mis contactos y plan personal'}).click();

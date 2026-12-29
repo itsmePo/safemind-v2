@@ -28,7 +28,7 @@ test('instala recursos, crea, registra, bloquea y restaura en modo avión',async
   await page.getByRole('button',{name:'Abrir',exact:true}).click();
   await go(page,'Historial');
   await expect(page.getByText('Prueba offline')).toBeVisible();
-  await go(page,'Ajustes');
+  await go(page,'Ajustes');await page.getByRole('button',{name:'Copias y exportaciones',exact:true}).click();
   const download=page.waitForEvent('download');
   await page.getByRole('button',{name:'Exportar copia cifrada'}).click();
   const file=await download;

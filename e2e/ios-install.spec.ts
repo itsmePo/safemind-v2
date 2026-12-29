@@ -15,7 +15,7 @@ test('iPhone: instalación guiada, modo independiente, rotación y registros off
   await expect(page.locator('link[rel=apple-touch-icon]')).toHaveAttribute('href','./icon-maskable.png');
   const manifest=await page.evaluate(async()=>await (await fetch('./manifest.webmanifest')).json());
   expect(manifest.display).toBe('standalone');expect(manifest.id).toBe('./');expect(manifest.start_url).toBe('./');
-  await defaultSetup(page,'frase pruebas iphone');await go(page,'Ajustes');
+  await defaultSetup(page,'frase pruebas iphone');await go(page,'Ajustes');await page.getByRole('button',{name:'Instalación y actualizaciones',exact:true}).click();
   const guide=page.getByRole('button',{name:'Instalar en iPhone o iPad'});
   await expect(guide).toBeVisible();await guide.click();
   await expect(page.getByText('Añadir a pantalla de inicio',{exact:true})).toBeVisible();
@@ -29,7 +29,7 @@ test('iPhone: instalación guiada, modo independiente, rotación y registros off
   await context.setOffline(true);await page.reload();
   await page.getByLabel('Frase de acceso',{exact:true}).fill('frase pruebas iphone');await page.getByRole('button',{name:'Abrir',exact:true}).click();
   await go(page,'Historial');await expect(page.getByText('Registro local iOS',{exact:true})).toBeVisible();
-  await go(page,'Ajustes');await expect(page.getByText('Abierta como aplicación instalada.')).toBeVisible();await expect(guide).toHaveCount(0);
+  await go(page,'Ajustes');await page.getByRole('button',{name:'Instalación y actualizaciones',exact:true}).click();await expect(page.getByText('Abierta como aplicación instalada.')).toBeVisible();await expect(guide).toHaveCount(0);
   await expect(page.getByText('Recursos preparados para usar sin conexión.',{exact:true})).toBeVisible();
   await page.setViewportSize({width:844,height:390});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(844);
@@ -46,7 +46,7 @@ test('Chrome iOS y iPadOS con identificación de escritorio muestran la guía co
   try{
    if(!chrome)await context.addInitScript(()=>{Object.defineProperty(navigator,'platform',{value:'MacIntel'});Object.defineProperty(navigator,'maxTouchPoints',{value:5});});
    const page=await context.newPage();await page.goto('/');await defaultSetup(page,'frase pruebas navegadores');
-   await go(page,'Ajustes');await page.getByRole('button',{name:'Instalar en iPhone o iPad'}).click();
+   await go(page,'Ajustes');await page.getByRole('button',{name:'Instalación y actualizaciones',exact:true}).click();await page.getByRole('button',{name:'Instalar en iPhone o iPad'}).click();
    await expect(page.getByText(chrome?/En Chrome, abre el menú Compartir/:/En Safari, abre el menú Compartir/)).toBeVisible();
   }finally{await context.close();}
  }
