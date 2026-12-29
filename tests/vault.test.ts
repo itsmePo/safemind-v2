@@ -7,6 +7,17 @@ const dbs:VaultDB[]=[];
 function openDB(){const db=new VaultDB('test-'+crypto.randomUUID());dbs.push(db);return db;}
 afterEach(async()=>{for(const db of dbs.splice(0)){await db.delete();}});
 describe('bóveda cifrada',()=>{
+ it('acepta PIN de 4 a 8 cifras conservando la derivación de los antiguos',async()=>{
+   const {isValidPin,accessSecret,changeAccess}=await import('../src/vault');
+   expect(['1234','12345','123456','1234567','12345678'].every(isValidPin)).toBe(true);
+   for(const invalid of ['123','123456789','12a4',' 1234'])expect(()=>accessSecret({mode:'pin'},invalid)).toThrow('PIN');
+   expect(accessSecret({mode:'pin'},'123456')).toBe('kodama-pin-v1:123456');
+   const db=openDB(),data={...emptyData(),plan:'conservar'};
+   const {envelope,session}=await createVault(data,pass);await db.replace(envelope);
+   const pin=await changeAccess(db,session,pass,'pin','2468');
+   db.close();await db.open();expect((await unlock(await db.read(),accessSecret(await db.readAccess(),'2468'))).data).toEqual(data);
+   await expect(unlock(await db.read(),accessSecret(pin.access,'2469'))).rejects.toThrow();
+ });
  it('rechaza frases demasiado cortas',async()=>{await expect(createVault(emptyData(),'corta')).rejects.toThrow();});
  it('cifra, impide el acceso con otra frase y restaura exactamente',async()=>{
    const data={...emptyData(),plan:'texto muy privado'};

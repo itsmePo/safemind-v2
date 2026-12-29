@@ -15,8 +15,9 @@ export function calendarDays(anchor:string,view:CalendarView):string[]{
   const d=dateFrom(anchor);
   if(view==='day')return [anchor];
   if(view==='month')d.setDate(1);
+  const monthLength=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
   const offset=(d.getDay()+6)%7;d.setDate(d.getDate()-offset);
-  const length=view==='week'?7:42;
+  const length=view==='week'?7:Math.ceil((offset+monthLength)/7)*7;
   return Array.from({length},(_,i)=>shiftDate(localDate(d),i));
 }
 export function calendarNavigate(anchor:string,view:CalendarView,direction:-1|1):string {

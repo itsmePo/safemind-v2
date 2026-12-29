@@ -1,11 +1,14 @@
 import {CyclePanel} from './cycle-panel';
 import {cycleOverview} from './cycle';
 import {CalmLibrary} from './calm-library';
+import {Icon} from './home';
 import {useEffect,useState} from 'react';
 import {type Data,type Kind,type Period,type Shortcut,kinds,names,shortcutKinds,localDate,dataSchema} from './model';
 import {cycleHistory,periodWindow,defaultCalm,favoriteModules,getCalm,moveModule,removePeriod,savePeriod,shortcutNames,visibleShortcuts} from './personalization';
 type Save=(next:Data)=>Promise<boolean>;
 const toolNames={breathing:'Respiración suave',grounding:'Anclaje sensorial',quiet:'Espacio tranquilo'};
+const toolDescriptions={breathing:'Respira a tu ritmo, sin forzar.',grounding:'Vuelve poco a poco al presente.',quiet:'Un momento sin tareas ni obligaciones.'};
+const toolIcons={breathing:'air',grounding:'grounding',quiet:'moon'};
 const senses=[['Mirar','Si puedes, observa algún color u objeto a tu alrededor.'],['Sentir','Si te resulta cómodo, nota el apoyo de tus pies, manos o cuerpo.'],['Escuchar','Si puedes, identifica algún sonido cercano o lejano.'],['Oler','Si te apetece, observa algún olor familiar, o pasa al siguiente paso.'],['Saborear','Nota una sensación presente en tu boca, si te resulta cómodo.']];
 export function Calm({data,save,busy,readOnly=false}:{data:Data;save:Save;busy:boolean;readOnly?:boolean}){
  const prefs=getCalm(data.prefs),[tool,setTool]=useState<'breathing'|'grounding'|'quiet'|null>(null),[running,setRunning]=useState(false),[phase,setPhase]=useState(0),[pace,setPace]=useState(4),[sense,setSense]=useState(0),[done,setDone]=useState(false);
@@ -14,9 +17,10 @@ export function Calm({data,save,busy,readOnly=false}:{data:Data;save:Save;busy:b
  useEffect(()=>{if(!timed)setRunning(false);},[timed]);
  useEffect(()=>{if(tool&&!prefs.tools.includes(tool)){setTool(null);setRunning(false);}},[tool,prefs.tools.join(',')]);
  function open(next:typeof tool){setTool(next);setRunning(false);setPhase(0);setSense(0);setDone(false);}
- return <section><h1>Espacio de calma</h1><p>Sin objetivos, sin prisa. Puedes detener cualquier herramienta cuando quieras.</p>
+ return <section className="calm-screen"><h1>Espacio de calma</h1><p className="calm-intro">Sin objetivos, sin prisa. Puedes detener cualquier herramienta cuando quieras.</p>
  {prefs.message&&<article className="panel notes">{prefs.message}</article>}
- {prefs.tools.length===0&&<div className="empty-state"><p>No has elegido herramientas de calma. Puedes cambiarlo en las preferencias de este espacio.</p></div>}<div className="tiles">{prefs.tools.map(t=><button key={t} className="tile" aria-pressed={tool===t} onClick={()=>open(t)}>{toolNames[t]}</button>)}</div>
+ {prefs.tools.length===0&&<div className="empty-state"><p>No has elegido herramientas de calma. Puedes cambiarlo en las preferencias de este espacio.</p></div>}{!tool&&<div className="calm-tools">{prefs.tools.map(t=><button key={t} className="calm-tool" aria-label={toolNames[t]} onClick={()=>open(t)}>{!data.prefs.lowStim&&<span className="calm-tool-icon" data-tool={t}><Icon name={toolIcons[t]} size={26}/></span>}<span><strong>{toolNames[t]}</strong><small>{toolDescriptions[t]}</small></span><span className="calm-arrow" aria-hidden="true">›</span></button>)}</div>}
+ {tool&&<button className="calm-back text-button" onClick={()=>open(null)}>‹ Volver a ejercicios</button>}
  {tool==='quiet'&&<article className="panel"><h2>Un momento para ti</h2><p>No tienes que hacer nada. Puedes permanecer aquí o salir cuando quieras.</p></article>}
  {tool==='breathing'&&<article className="panel"><h2>Respiración suave</h2><p>Busca una postura que te resulte cómoda. Deja que el aire entre y salga con suavidad, sin forzar ni retener la respiración. Si prestar atención a tu respiración te incomoda o te marea, detente y respira con normalidad.</p>
  <strong aria-live="polite">{phase===0?'Deja entrar el aire a tu ritmo':'Deja salir el aire a tu ritmo'}</strong>
@@ -25,11 +29,11 @@ export function Calm({data,save,busy,readOnly=false}:{data:Data;save:Save;busy:b
  </article>}
  {tool==='grounding'&&<article className="panel"><h2>Anclaje sensorial</h2>{done?<p>Has terminado. Puedes repetirlo, descansar o salir.</p>:<><h3>{senses[sense]![0]}</h3><p>{senses[sense]![1]}</p><button className="primary" onClick={()=>sense===senses.length-1?setDone(true):setSense(s=>s+1)}>{sense===senses.length-1?'Finalizar':'Siguiente o saltar'}</button>{sense>0&&<button onClick={()=>setSense(s=>s-1)}>Anterior</button>}</>}</article>}
  {tool&&<button onClick={()=>open(null)}>Salir del ejercicio</button>}
- {!readOnly&&<details><summary>Personalizar espacio de calma</summary><form key={JSON.stringify(prefs)} onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);void save(dataSchema.parse({...data,prefs:{...data.prefs,calm:{tools:f.getAll('tools'),message:String(f.get('message')),timing:f.get('timing')==='on'}}}));}}>
+ {!readOnly&&!tool&&<details className="calm-customize"><summary>Personalizar espacio de calma</summary><form key={JSON.stringify(prefs)} onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);void save(dataSchema.parse({...data,prefs:{...data.prefs,calm:{tools:f.getAll('tools'),message:String(f.get('message')),timing:f.get('timing')==='on'}}}));}}>
  <fieldset><legend>Herramientas visibles</legend>{Object.entries(toolNames).map(([v,n])=><label className="check" key={v}><input type="checkbox" name="tools" value={v} defaultChecked={prefs.tools.includes(v as typeof prefs.tools[number])}/>{n}</label>)}</fieldset>
  <label>Mensaje personal (opcional)<textarea name="message" maxLength={500} defaultValue={prefs.message}/></label>
  <label className="check"><input type="checkbox" name="timing" defaultChecked={prefs.timing}/>Permitir indicaciones automáticas en respiración (nunca se inician solas)</label><button disabled={busy}>Guardar preferencias de calma</button></form></details>}
- <CalmLibrary data={data} save={save} busy={busy} readOnly={readOnly}/>
+ {!tool&&<CalmLibrary data={data} save={save} busy={busy} readOnly={readOnly}/>}
  </section>
 }
 export function PeriodTracker({data,save,busy}:{data:Data;save:Save;busy:boolean}){

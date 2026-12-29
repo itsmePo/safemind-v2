@@ -30,3 +30,10 @@ El historial de desarrollo anterior se conserva en Git. Mental Health es el proy
 - Nox mantiene su luna en la frente y estrena un pequeño pentagrama invertido dorado en el pecho en todas sus poses.
 - Comprobación de actualizaciones al abrir o recuperar el foco; activación explícita desde la bienvenida cuando no hay otras ventanas.
 - Verificación de portada limpia en Android emulado y comprobación de la compilación publicada.
+
+### T26 — Correcciones tras la prueba real en móvil
+- Cabecera, contenido y barra de navegación en filas independientes: ayuda y companion en la cabecera, sin superponer controles ni duplicar el personaje en Inicio.
+- Inicio vuelve a mostrar los módulos activos por defecto y respeta lista/favoritos, privacidad y baja estimulación.
+- Calendario de 4, 5 o 6 semanas según el mes; controles agrupados y resumen del día.
+- Calma con accesos descriptivos y ejercicios en primer plano, sin huecos en la cuadrícula móvil.
+- PIN opcional de 4 a 8 cifras con el teclado nativo y dos campos compactos de confirmación. Los PIN existentes de seis cifras mantienen la misma derivación; sin migración ni borrado de datos.

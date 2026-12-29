@@ -6,7 +6,7 @@ function record(kind:Entry['kind'],date='2026-12-28',extra={}):Entry{return {kin
 describe('calendario y filtros',()=>{
  it('genera semanas de lunes a domingo, meses y días',()=>{
   expect(calendarDays('2026-12-28','week')).toEqual(['2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03']);
-  const month=calendarDays('2026-12-28','month');expect(month).toHaveLength(42);expect(month[0]).toBe('2026-11-30');expect(month.at(-1)).toBe('2027-01-10');
+  const month=calendarDays('2026-12-28','month');expect(month).toHaveLength(35);expect(month[0]).toBe('2026-11-30');expect(month.at(-1)).toBe('2027-01-03');expect(calendarDays('2026-08-01','month')).toHaveLength(42);expect(calendarDays('2027-02-01','month')).toHaveLength(28);
   expect(calendarDays('2026-12-28','day')).toEqual(['2026-12-28']);
   expect(calendarNavigate('2026-12-31','month',1)).toBe('2027-01-01');expect(calendarNavigate('2026-12-01','week',-1)).toBe('2026-11-24');expect(calendarNavigate('2026-12-31','day',1)).toBe('2027-01-01');
   expect(shiftDate('2024-02-28',1)).toBe('2024-02-29');expect(intervalDays('2026-03-28','2026-03-30')).toBe(3);expect(()=>dateFrom('2026-02-31')).toThrow();expect(()=>dateFrom('')).toThrow();

@@ -46,9 +46,10 @@ export type AccessMode='none'|'pin'|'phrase';
 export type AccessConfig={mode:'none';token:string}|{mode:'pin'|'phrase'};
 const accessSchema=z.discriminatedUnion('mode',[z.object({mode:z.literal('none'),token:z.string().min(32).max(128)}),z.object({mode:z.literal('pin')}),z.object({mode:z.literal('phrase')})]);
 export function makeAccess(mode:AccessMode):AccessConfig{return mode==='none'?{mode,token:b64(random(32))}:{mode};}
+export const isValidPin=(credential:string)=>/^\d{4,8}$/.test(credential);
 export function accessSecret(config:AccessConfig,credential:string):string{
  if(config.mode==='none')return config.token;
- if(config.mode==='pin'){if(!/^\d{6}$/.test(credential))throw Error('Introduce un PIN de seis cifras.');return 'kodama-pin-v1:'+credential;}
+ if(config.mode==='pin'){if(!isValidPin(credential))throw Error('Introduce un PIN de 4 a 8 cifras.');return 'kodama-pin-v1:'+credential;}
  return credential;
 }
 type Row={id:'vault'; envelope:Envelope;access?:AccessConfig};
