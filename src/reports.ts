@@ -7,7 +7,7 @@ export function measurement(entry:Entry):string {
     case 'mood':return entry.rating===undefined?'':`Estado: ${entry.rating}/5`;
     case 'crisis':return [entry.intensity===undefined?'':`Intensidad: ${entry.intensity}/10`,entry.durationSeconds!==undefined?`Duración: ${entry.durationSeconds} s`:entry.duration!==undefined?`Duración: ${entry.duration} min`:''].filter(Boolean).join(' · ');
     case 'cycle':return entry.flow??'';
-    case 'sleep':return entry.minutes===undefined?'':`${entry.minutes} min`;
+    case 'sleep':return entry.minutes===undefined?'':`${entry.minutes} min`+(entry.sleepInterval?' · '+entry.sleepInterval.start+' – '+entry.sleepInterval.end:'');
     case 'habit':return entry.completed?'Hecho':'Sin completar';
     default:return '';
   }

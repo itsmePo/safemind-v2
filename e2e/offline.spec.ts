@@ -14,9 +14,9 @@ test('instala recursos, crea, registra, bloquea y restaura en modo avión',async
   await go(page,'Diario');
   await finishSetup(page,'frase de prueba offline 2026');
   await go(page,'Diario');
-  await page.getByRole('button',{name:'Nuevo registro'}).click();
+  await page.getByRole('button',{name:'Anotar algo'}).click();
   await page.getByText('Detalles opcionales',{exact:true}).click();await page.getByLabel('Título').fill('Prueba offline');
-  await page.getByLabel('Notas (opcional)').fill('Texto local');
+  await page.getByLabel('Lo que quieras contar').fill('Texto local');
   await page.getByRole('button',{name:'Guardar',exact:true}).click();
   await expect(page.getByText('Prueba offline')).toBeVisible();
   await page.getByRole('button',{name:'Bloquear'}).click();
@@ -26,7 +26,7 @@ test('instala recursos, crea, registra, bloquea y restaura en modo avión',async
   await expect(page.getByRole('alert')).toContainText('incorrecta');
   await page.getByLabel('Frase de acceso',{exact:true}).fill('frase de prueba offline 2026');
   await page.getByRole('button',{name:'Abrir',exact:true}).click();
-  await go(page,'Historial');
+  await go(page,'Anotaciones');
   await expect(page.getByText('Prueba offline')).toBeVisible();
   await go(page,'Ajustes');await page.getByRole('button',{name:'Copias y exportaciones',exact:true}).click();
   const download=page.waitForEvent('download');
@@ -39,6 +39,6 @@ test('instala recursos, crea, registra, bloquea y restaura en modo avión',async
   page.once('dialog',async dialog=>{await dialog.accept();});
   await page.getByRole('button',{name:'Restaurar',exact:true}).click();
   await expect(page.locator('.app')).toHaveAttribute('data-page','home');
-  await go(page,'Historial');
+  await go(page,'Anotaciones');
   await expect(page.getByText('Prueba offline')).toBeVisible();
 });

@@ -58,3 +58,5 @@ El historial de desarrollo anterior se conserva en Git. Mental Health es el proy
 - T32: Ajustes por pantallas independientes; calendario general y menstrual con una sola base visual y de navegación; ejercicios de calma centrados en una indicación; historial editable desde la fila y resúmenes visuales con duraciones legibles. Ventanas de registros e intervalos coherentes. Sin cambios de esquema ni funcionalidades nuevas.
 
 - T33: activar y ocultar módulos desde Ajustes en una pulsación; ruta directa desde accesos rápidos, Más y estados vacíos; confirmación por módulo; recuperación de herramientas cuando no hay favoritos. Sin cambios en los registros ni el esquema.
+
+- Estabilización T33/T34: descanso calculado por horarios de sueño y despertar (duración manual opcional), suma diaria, corrección de días menstruales desde el calendario, actividades recientes reutilizables, lenguaje de anotaciones y tratamiento visual de los espacios. Companions sin cambios.

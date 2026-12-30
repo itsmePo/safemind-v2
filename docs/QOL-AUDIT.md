@@ -49,3 +49,10 @@ No incorporar módulos nuevos hasta cerrar los P0. Separar registro real de plan
 - Los accesos rápidos muestran los módulos activos y enlazan directamente a gestionar los demás. Más y los estados vacíos llevan a la misma pantalla. Cuando la vista de favoritos queda vacía, Inicio vuelve a mostrar las herramientas disponibles.
 - El guardado de módulos no restablece un borrador de nombre o las demás preferencias del perfil. Prueba específica con tutorial parcial, registro, ocultación/reactivación y recarga offline.
 - Los recorridos automatizados no sustituyen la comprobación física de ergonomía y vibración en iOS/Android.
+
+## T33/T34 — estabilización (primera intervención)
+- Descanso por hora de dormir y despertar; fecha de despertar, estimación nocturna y siestas, duración manual voluntaria, campos nuevos opcionales compatibles con datos anteriores, suma diaria de anotaciones. Las horas de inicio y fin se conservan en copias e informes.
+- Corrección de un día menstrual desde ambos calendarios; conserva los demás días, separa tramos y advierte si se va a quitar un intervalo con notas.
+- Actividades habituales reutilizables desde el editor, sin volver a escribir. Protección de borradores del plan de apoyo/contactos.
+- Lenguaje de uso cotidiano: Anotar / Anotaciones / Tu día, sin confundir el diario con el historial. Descanso, diario y otros módulos tienen acentos discretos que respetan la paleta y baja estimulación.
+- Los diálogos, personalidades y sprites de companions no se cambian. Queda revisión física, auditoría completa de restantes flujos y consolidación global del CSS; no se declara cerrada la totalidad de T33/T34 por estas correcciones.

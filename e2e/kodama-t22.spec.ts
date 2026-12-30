@@ -6,7 +6,7 @@ test('Android limpio: bienvenida sin versiones, módulo rápido y centro de dato
  await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.reload();
  await context.setOffline(true);
  await page.getByRole('button',{name:'Empezar directamente'}).click();
- await page.getByRole('button',{name:'Registrar',exact:true}).click();
+ await page.getByRole('button',{name:'Anotar',exact:true}).click();
  await page.getByRole('dialog').getByRole('button',{name:'Emociones',exact:true}).click();
  await expect(page.getByRole('dialog',{name:'¿Cómo te sentías?'})).toBeVisible();
  await page.getByRole('dialog').getByRole('button',{name:'Bien',exact:true}).click();

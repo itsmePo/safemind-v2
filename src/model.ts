@@ -17,7 +17,7 @@ export const entrySchema = z.discriminatedUnion('kind', [
   z.object({...common, kind:z.literal('crisis'), intensity:z.number().int().min(1).max(10).optional(), duration:z.number().int().min(0).max(10080).optional(), durationSeconds:z.number().int().min(0).max(604800).optional()}),
   z.object({...common, kind:z.literal('journal')}),
   z.object({...common, kind:z.literal('cycle'), flow:z.enum(['Sin especificar','Manchado','Ligero','Moderado','Abundante']).optional(),temperature:z.number().min(30).max(45).optional(),ovulationTest:z.enum(['Sin registrar','Negativo','Positivo','Incierto']).optional(),sexualActivity:z.enum(['Sin registrar','Sí','No']).optional(),contraception:z.string().max(120).optional(),bleedingAbsent:z.boolean().optional(),discharge:z.enum(['Seco','Acuoso','Cremoso','Elástico','Espeso','Otro']).optional(),coagulos:z.boolean().optional(),cycleMood:labels,pain:z.number().int().min(0).max(10).optional(),libido:z.enum(['Alta','Baja','Sin registrar']).optional(),pillStatus:z.enum(['Tomada','Fuera de horario','Olvidada','Descanso programado']).optional(),pillTime:z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/).optional(),pillName:z.string().max(120).optional()}),
-  z.object({...common, kind:z.literal('sleep'), minutes:z.number().int().min(0).max(1440).optional()}),
+  z.object({...common, kind:z.literal('sleep'), minutes:z.number().int().min(0).max(1440).optional(), sleepInterval:z.object({start:z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/),end:z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/)}).optional()}),
   z.object({...common, kind:z.literal('habit'), completed:z.boolean()})
 ]);
 export type Entry = z.infer<typeof entrySchema>;

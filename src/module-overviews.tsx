@@ -2,10 +2,11 @@ import {useEffect,useState} from 'react';
 import {type Data,type Kind,localDate,names} from './model';
 import {Icon} from './home';
 import {buildId} from './pwa';
+import {sleepMinutesForDay,sleepDurationText} from './sleep';
 const intros:Record<Kind,string>={mood:'Ponle nombre a lo que estás sintiendo, si te apetece.',journal:'Un lugar para escribir lo que quieras, sin una forma correcta de hacerlo.',sleep:'Conoce tus patrones de descanso sin exigencias.',habit:'Elige qué te apetece registrar, sin rachas ni objetivos obligatorios.',crisis:'Puedes registrar lo ocurrido cuando te sientas con espacio para hacerlo.',cycle:'Tu ciclo, a tu ritmo.'};
 export function ModuleOverview({data,kind}:{data:Data;kind:Kind}){
- const records=data.entries.filter(e=>e.kind===kind),today=records.filter(e=>e.date===localDate()),sleep=today.find(e=>e.kind==='sleep'&&e.minutes!==undefined);
- return <article className="module-overview panel"><Icon name={kind}/><div><p>{intros[kind]}</p>{kind==='sleep'&&sleep?.kind==='sleep'?<strong>{Math.floor(sleep.minutes!/60)} h {sleep.minutes!%60} min registrados hoy</strong>:kind==='habit'?<strong>{today.filter(e=>e.kind==='habit'&&e.completed).length} actividades hechas hoy</strong>:kind!=='mood'&&<strong>{today.length?today.length+' registros hoy':'Sin registros hoy'}</strong>}</div></article>;
+ const records=data.entries.filter(e=>e.kind===kind),today=records.filter(e=>e.date===localDate()),sleep=sleepMinutesForDay(data,localDate());
+ return <article className="module-overview panel"><Icon name={kind}/><div><p>{intros[kind]}</p>{kind==='sleep'&&sleep!==null?<strong>{sleepDurationText(sleep)} de descanso anotado hoy</strong>:kind==='habit'?<strong>{today.filter(e=>e.kind==='habit'&&e.completed).length} actividades hechas hoy</strong>:kind!=='mood'&&<strong>{today.length?today.length+' anotaciones hoy':'Aún no has anotado nada hoy'}</strong>}</div></article>;
 }
 export function DataCenter({data,onSettings}:{data:Data;onSettings:()=>void}){
  const [persistent,setPersistent]=useState<boolean|null>(null);

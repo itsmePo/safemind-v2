@@ -532,3 +532,21 @@ header,main{padding-left:max(var(--edge),env(safe-area-inset-left,0px));padding-
 .switch-track{width:36px;height:22px;border:1px solid var(--border);background:var(--bg);border-radius:999px;display:flex;align-items:center;padding:2px;flex:none}.switch-track i{height:16px;width:16px;border-radius:50%;background:var(--text);display:block}.module-switch[aria-checked=true] .switch-track{background:var(--accent);border-color:var(--accent);justify-content:flex-end}.module-switch[aria-checked=true] .switch-track i{background:var(--on)}.module-switch[aria-checked=true]{border-color:var(--accent)}
 .module-status{min-height:1.4em;font-size:.86em}.module-settings+.settings-form{margin-top:12px}.app button,.app label.check{touch-action:manipulation}
 @media(max-width:350px){.module-switch .timeline-icon{display:none}.module-switches .module-switch{gap:6px}.switch-track{width:32px}}
+
+/* T33/T34: notebook spaces use the chosen palette, with quiet module accents. */
+.app{--space-hue:var(--accent)}
+.app[data-page=journal],.entry-journal{--space-hue:#bd9869}
+.app[data-page=sleep],.entry-sleep{--space-hue:#8c91c8}
+.app[data-page=cycle],.cycle-dialog{--space-hue:#c98397}
+.app[data-page=habit],.entry-habit{--space-hue:#83a67c}
+.app[data-page=mood],.entry-mood{--space-hue:#d5ad66}
+.app[data-page=calm]{--space-hue:#80a99b}
+.app:not([data-low=true]):not([data-contrast=true]):not([data-theme=minimal]) :is(.module-overview,.cycle-panel .cycle-current,.calm-practice){background:linear-gradient(125deg,color-mix(in srgb,var(--space-hue) 16%,var(--card)),var(--card));border:1px solid var(--soft-border);border-radius:24px}
+.app:not([data-low=true]):not([data-contrast=true]):not([data-theme=minimal]) .entry-journal .journal-paper{background:color-mix(in srgb,var(--space-hue) 7%,var(--card));border-color:var(--soft-border)}
+.entry-journal .journal-paper{min-height:clamp(170px,30dvh,300px);resize:vertical;line-height:1.75;padding:14px;font-size:1em}
+.entry-journal form>label{font-weight:500}.record-dialog .sleep-clock{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,40%);align-items:center;gap:8px;margin:9px 0}.sleep-clock span{display:flex;align-items:center;gap:8px}.sleep-clock svg{flex:none;color:var(--accent);width:22px;height:22px}.sleep-clock input{min-width:0;font-variant-numeric:tabular-nums}
+.sleep-mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:12px}.sleep-mode button{font-size:.85em;min-height:48px;padding:8px}.sleep-estimate{display:grid;justify-items:center;gap:4px;padding:14px;background:var(--tint);border-radius:var(--radius);margin:12px 0 4px}.sleep-estimate strong{font-size:1.8em;line-height:1.2;font-variant-numeric:tabular-nums}.sleep-estimate small{font-weight:500}.habit-suggestions{display:flex;flex-wrap:wrap;gap:6px}.habit-suggestions button{font-size:.85em;border-radius:20px;max-width:100%;overflow-wrap:anywhere;min-height:48px}
+.record-moods button .mood-face{width:37px;height:37px;border-radius:50%;display:grid;place-items:center}.record-moods button[data-rating="1"] .mood-face{background:#e8bbb9}.record-moods button[data-rating="2"] .mood-face{background:#ecd3ba}.record-moods button[data-rating="3"] .mood-face{background:#e9dfb1}.record-moods button[data-rating="4"] .mood-face{background:#d4e4bc}.record-moods button[data-rating="5"] .mood-face{background:#b4d8c0}
+.app[data-low=true] .record-moods button .mood-face{display:none}.app[data-size=xlarge] .record-dialog .sleep-clock{grid-template-columns:1fr}
+.cycle-day-list .cycle-highlight{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px}.cycle-day-list .cycle-highlight .text-button{min-height:48px}.calendar-popup .calendar-record .text-button{display:block;min-height:48px;text-align:left}
+@media(max-width:350px){.record-dialog .sleep-clock{grid-template-columns:1fr}.sleep-mode button{font-size:.8em}.record-moods button .mood-face{width:32px;height:32px}.record-moods button .mood-face svg{width:25px;height:25px}}

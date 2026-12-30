@@ -27,6 +27,16 @@ export function markMenstrualDay(data:Data,day:string,today=localDate()):Data{
  const next={id:before?.id??after?.id??crypto.randomUUID(),start:before?.start??day,end:after?after.end:day,notes};
  return savePeriod({...data,periods:periods.filter(p=>p.id!==before?.id&&p.id!==after?.id)},next,today);
 }
+/** Remove only the selected day; split a confirmed range without inventing days or duplicating notes. */
+export function unmarkMenstrualDay(data:Data,day:string,today=localDate()):Data{
+ if(day>today)throw Error('No puedes modificar una fecha futura.');
+ const p=periodsOn(data,day,today)[0];if(!p)return data;
+ const next=(data.periods??[]).filter(x=>x.id!==p.id);
+ const before=p.start<day,after=(p.end??today)>day;
+ if(before)next.push({...p,end:shiftDay(day,-1)});
+ if(after)next.push({...p,id:before?crypto.randomUUID():p.id,start:shiftDay(day,1),notes:before?'':p.notes});
+ return dataSchema.parse({...data,periods:next});
+}
 export function saveCycleEvent(data:Data,day:string,draft:Draft,today=localDate()):Data{
  if(day>today||!hasDraft(draft))throw Error('Selecciona una fecha registrada y al menos un dato.');
  const choices=draft.choices,selected=(id:GroupId)=>choices[id]?.[0],flow=selected('flow'),period=selected('period'),pill=selected('pill');

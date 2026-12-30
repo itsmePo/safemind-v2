@@ -22,13 +22,13 @@ test('iPhone: instalación guiada, modo independiente, rotación y registros off
   await expect(page.getByText('Confirma la instalación',{exact:true})).toBeVisible();
   await expect(page.getByText(/espacio local distinto/)).toBeVisible();
   await page.getByRole('button',{name:'Ocultar instrucciones'}).click();await expect(page.locator('#apple-install-steps')).toHaveCount(0);
-  await go(page,'Diario');await page.getByRole('button',{name:'Nuevo registro'}).click();
+  await go(page,'Diario');await page.getByRole('button',{name:'Anotar algo'}).click();
   await page.getByText('Detalles opcionales',{exact:true}).click();await page.getByLabel('Título',{exact:true}).fill('Registro local iOS');await page.getByRole('button',{name:'Guardar',exact:true}).click();
   await expect(page.getByText('Registro local iOS',{exact:true})).toBeVisible();
   await page.evaluate(()=>sessionStorage.setItem('test-installed','yes'));
   await context.setOffline(true);await page.reload();
   await page.getByLabel('Frase de acceso',{exact:true}).fill('frase pruebas iphone');await page.getByRole('button',{name:'Abrir',exact:true}).click();
-  await go(page,'Historial');await expect(page.getByText('Registro local iOS',{exact:true})).toBeVisible();
+  await go(page,'Anotaciones');await expect(page.getByText('Registro local iOS',{exact:true})).toBeVisible();
   await go(page,'Ajustes');await page.getByRole('button',{name:'Instalación y actualizaciones',exact:true}).click();await expect(page.getByText('Abierta como aplicación instalada.')).toBeVisible();await expect(guide).toHaveCount(0);
   await expect(page.getByText('Recursos preparados para usar sin conexión.',{exact:true})).toBeVisible();
   await page.setViewportSize({width:844,height:390});
