@@ -26,12 +26,28 @@ export default defineConfig({
       const version = createHash('sha256');
       files.forEach(p => version.update(readFileSync(p)));
       const cache = 'safemind-v2-' + version.digest('hex').slice(0, 16);
+      const indexHash = createHash('sha256').update(readFileSync(join(root, 'index.html'))).digest('hex');
       const urls = files.map(p => './' + p.slice(root.length + 1));
       writeFileSync(join(root, 'sw.js'), `
 const PREFIX = 'safemind-v2:' + self.registration.scope + ':';
 const CACHE = PREFIX + ${JSON.stringify(cache)};
 const ASSETS = ${JSON.stringify(urls)};
-self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS))));
+const INDEX_HASH = ${JSON.stringify(indexHash)};
+self.addEventListener('install', event => event.waitUntil((async () => {
+  // Bypass the browser HTTP cache; do not activate a partially propagated Pages release.
+  const cache = await caches.open(CACHE);
+  try {
+    await cache.addAll(ASSETS.map(url => new Request(new URL(url, self.registration.scope), {cache:'reload'})));
+    const index = await cache.match('./index.html');
+    if (!index) throw Error('Missing app shell');
+    const digest = await crypto.subtle.digest('SHA-256', await index.arrayBuffer());
+    const actual = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2,'0')).join('');
+    if (actual !== INDEX_HASH) throw Error('App shell does not match this release');
+  } catch (error) {
+    await caches.delete(CACHE);
+    throw error;
+  }
+})()));
 // An explicit update is safe only when this is the sole app window.
 self.addEventListener('message', event => {
   if (event.data?.type !== 'KODAMA_ACTIVATE') return;
