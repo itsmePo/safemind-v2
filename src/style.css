@@ -553,3 +553,6 @@ header,main{padding-left:max(var(--edge),env(safe-area-inset-left,0px));padding-
 
 /* Discreet update notice; uses the selected theme and does not cover controls. */
 .update-notice{display:grid;gap:8px;margin:0 0 16px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card)}.update-notice p{margin:0}.update-notice small{color:var(--muted)}.update-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.update-actions button{min-height:48px}.update-actions .primary{flex:1}
+
+/* Más: clearly separate the settings links from the personal tools. */
+.more-screen>.section-title{margin:24px 0 8px;align-items:center;gap:12px;flex-wrap:wrap}.more-screen>.section-title h2{flex:1;min-width:0;line-height:1.25}.more-screen>.section-title .text-button{min-height:48px;flex:none}.more-screen .more-list button{min-height:52px;line-height:1.35}.settings-menu button>span:nth-child(2)>strong,.settings-menu button>span:nth-child(2)>small{display:block;line-height:1.35}.settings-menu small{margin-top:5px}

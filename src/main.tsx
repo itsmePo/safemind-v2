@@ -22,6 +22,7 @@ import {Home,Icon,DailyMood} from './home';
 import {ModuleOverview,DataCenter} from './module-overviews';
 import {companionContext,expressionFor} from './companion-dialogue';
 import {useForestSecret} from './forest-secrets';
+import {useBackNavigation,backWithinScreen} from './back-navigation';
 import './style.css';
 
 // Keep the existing hosted database identifier for backwards compatibility.
@@ -37,6 +38,7 @@ function App(){
  
  const [accessConfig,setAccessConfig]=useState<AccessConfig>({mode:'phrase'}),[draft,setDraft]=useState(()=>emptyData().prefs),[welcomeStep,setWelcomeStep]=useState(0);
  const [settingsSection,setSettingsSection]=useState(''),settingsDirty=useRef(false);
+ const routeTrail=useRef<string[]>(['home']);
  const [saveFeedback,setSaveFeedback]=useState(false);const feedbackTimer=useRef<number|undefined>(undefined);
  const [ready,setReady]=useState(false),[quick,setQuick]=useState(false),[calendarDraft,setCalendarDraft]=useState<{day:string;kind:Kind;entry:Entry|null;timer?:boolean;fixed?:boolean}|null>(null);const pending=useRef(false);const helpRef=useRef<HTMLDialogElement>(null);const helpTrigger=useRef<HTMLButtonElement>(null);
  useEffect(()=>{const dialog=helpRef.current;if(!help||!dialog)return;if(!dialog.open)dialog.showModal();return()=>{if(dialog.open)dialog.close();helpTrigger.current?.focus();};},[help]); 
@@ -58,7 +60,32 @@ function App(){
  async function rotate(current:string,next:string){if(!session)return false;return run(async()=>{setSession(await changePassphrase(db,session,current,next));});}
  async function erase(){if(!session)return false;return run(async()=>{const current=await db.read();if(!current||current.ciphertext!==session.stamp||current.revision!==session.revision)throw Error('Datos modificados en otro lugar. Vuelve a abrir el espacio.');await db.remove(current);setSession(null);setCalendarDraft(null);setQuick(false);setExists(false);setDraft(emptyData().prefs);setWelcomeStep(0);setAccessConfig({mode:'phrase'});setCanRecover(false);setRecoveryMode(false);setPage('home');setHelp(false);});}
  function focusMain(){requestAnimationFrame(()=>{const main=document.getElementById('main-content');main?.focus({preventScroll:true});main?.scrollTo({top:0,behavior:'auto'});window.scrollTo({top:0,behavior:'auto'});});}
- function navigate(target:string){if(target==='register'){if(settingsDirty.current){if(!confirmDiscard())return;settingsDirty.current=false;setSettingsSection('');}setQuick(true);return;}if(settingsDirty.current&&!confirmDiscard())return;settingsDirty.current=false;setCalendarDraft(null);setQuick(false);setSettingsSection(target.startsWith('settings:')?target.slice(9):'');setPage(target.startsWith('settings:')?'settings':target);focusMain();}
+ function navigate(target:string){
+  if(settingsDirty.current&&!confirmDiscard())return;
+  settingsDirty.current=false;
+  if(target==='register'){setQuick(true);return;}
+  const next=target.startsWith('settings:')?'settings':target;
+  if(next==='home')routeTrail.current=['home'];
+  else if(next!==page){const previous=routeTrail.current.lastIndexOf(next);routeTrail.current=previous>=0?routeTrail.current.slice(0,previous+1):[...routeTrail.current,next];}
+  setCalendarDraft(null);setQuick(false);setSettingsSection(target.startsWith('settings:')?target.slice(9):'');setPage(next);focusMain();
+ }
+ useEffect(()=>{if(page==='home')routeTrail.current=['home'];},[page]);
+ useBackNavigation(()=>{
+  if(boot||busy||pending.current)return true;
+  if(backWithinScreen())return true;
+  if(help){setHelp(false);return true;}
+  if(quick){setQuick(false);return true;}
+  if(calendarDraft){setCalendarDraft(null);return true;}
+  if(!session&&page==='home'&&!exists&&welcomeStep>0){setWelcomeStep(welcomeStep-1);return true;}
+  if(page==='home')return false;
+  if(settingsDirty.current&&!confirmDiscard())return true;
+  settingsDirty.current=false;
+  if(page==='settings'&&settingsSection){setSettingsSection('');focusMain();return true;}
+  const trail=routeTrail.current;
+  if(trail.at(-1)===page)trail.pop();
+  const previous=trail.at(-1)??'home';
+  setSettingsSection('');setPage(previous===page?'home':previous);focusMain();return true;
+ });
  function openEntry(entry:Entry){setCalendarDraft({day:entry.date,kind:entry.kind,entry});}
  function quickRecord(kind:Kind){setQuick(false);setCalendarDraft({day:localDate(),kind,entry:null,timer:kind==='crisis'});}
  async function startSpace(prefs:Data['prefs'],mode:AccessMode,credential:string){await run(async()=>{
@@ -103,7 +130,7 @@ function App(){
  {!d!.prefs.onboarded&&page!=='support'&&page!=='crisis'&&page!=='calm'?<Onboarding data={d!} busy={busy} save={change}/>:<>
  {!d!.prefs.onboarded&&['support','crisis','calm'].includes(page)&&<button onClick={()=>navigate('home')}>Volver al inicio</button>}
  {page==='home'&&<>{!d!.prefs.privateHome&&!d!.prefs.lowStim&&backupDue(d!,localDate(now))&&<button className="pause-action" onClick={()=>navigate('settings:copies')}>Cuando puedas, guarda una copia de tu espacio ›</button>}{!d!.prefs.privateHome&&reminderDue(d!,now)&&<article className="panel"><p>¿Te apetece dedicarte un momento?</p><button disabled={busy} onClick={()=>change({...d!,reminder:{...d!.reminder!,dismissedOn:localDate(now)}})}>Ahora no</button></article>}<Home data={d!} now={now} busy={busy} save={change} navigate={navigate} openEntry={openEntry}/></>}
- {page==='more'&&<section><h1>Tu espacio</h1><div className="more-list">{[['history','Anotaciones'],['stats','Resumen'],['support','Mi apoyo'],['data','Mis datos'],['settings','Ajustes']].map(([id,label])=><button key={id} onClick={()=>navigate(id!)}><Icon name={id!}/>{label}<span aria-hidden="true">›</span></button>)}</div><div className="section-title"><h2>Mis herramientas</h2><button className="text-button" onClick={()=>navigate('settings:modules')}>Personalizar</button></div><div className="more-list">{d!.prefs.modules.map(kind=><button key={kind} onClick={()=>navigate(kind)}><Icon name={kind}/>{names[kind]}<span aria-hidden="true">›</span></button>)}</div></section>}
+ {page==='more'&&<section className="more-screen"><h1>Tu espacio</h1><div className="more-list">{[['history','Anotaciones'],['stats','Resumen'],['support','Mi apoyo'],['data','Mis datos'],['settings','Ajustes']].map(([id,label])=><button key={id} onClick={()=>navigate(id!)}><Icon name={id!}/>{label}<span aria-hidden="true">›</span></button>)}</div><div className="section-title"><h2>Mis herramientas</h2><button className="text-button" onClick={()=>navigate('settings:modules')}>Personalizar</button></div><div className="more-list">{d!.prefs.modules.map(kind=><button key={kind} onClick={()=>navigate(kind)}><Icon name={kind}/>{names[kind]}<span aria-hidden="true">›</span></button>)}</div></section>}
  {page==='calm'&&<Calm data={d!} save={change} busy={busy}/>}
  {page==='cycle'&&<PeriodTracker data={d!} save={change} busy={busy}/>}
  {page==='crisis'&&<CrisisTimer data={d!} save={change} busy={busy}/>}

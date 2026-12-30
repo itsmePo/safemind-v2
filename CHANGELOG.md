@@ -62,3 +62,5 @@ El historial de desarrollo anterior se conserva en Git. Mental Health es el proy
 - Estabilización T33/T34: descanso calculado por horarios de sueño y despertar (duración manual opcional), suma diaria, corrección de días menstruales desde el calendario, actividades recientes reutilizables, lenguaje de anotaciones y tratamiento visual de los espacios. Companions sin cambios.
 
 - Actualizaciones PWA: búsqueda al abrir, recuperar el foco o la conexión y periódicamente en primer plano; aviso discreto en Inicio, acceso y Ajustes; instalación explícita sin borrar datos locales. Descarga nueva sin reutilizar la caché HTTP y validación de la página principal antes de activar la versión. Una versión incompleta no sustituye la anterior. Sigue siendo necesario cerrar otras ventanas de Kodama.
+
+- Navegación móvil: Atrás cierra ventanas o vuelve al paso previo, regresa de subapartados de Ajustes y recorre las pantallas anteriores. En Inicio permite salir tras confirmación. Respeta las comprobaciones existentes para borradores y operaciones en curso. Separación visual explícita entre Ajustes y Mis herramientas en Más.
